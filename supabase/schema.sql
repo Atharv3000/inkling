@@ -25,6 +25,13 @@ create index if not exists results_game_day on public.results (game, day);
 alter table public.profiles enable row level security;
 alter table public.results enable row level security;
 
+-- Table access for the site's visitors. Row level security (below) still decides which rows each person can touch.
+-- (Explicit, so it works even when "Grant API access to new tables automatically" is off.)
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to anon, authenticated;
+grant insert, update on public.profiles to authenticated;
+grant select, insert on public.results to authenticated;
+
 -- Anyone can see usernames; you can only create or change your own.
 drop policy if exists "profiles readable" on public.profiles;
 create policy "profiles readable" on public.profiles for select using (true);
