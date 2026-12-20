@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find the hidden element on the periodic table. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/element/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Element · Inkling">
+<meta property="og:description" content="Find the hidden element on the periodic table. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Element · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.alm-game.el{height:calc(100vh - 58px);height:calc(100dvh - 58px);max-width:780px;padding:10px 14px 12px;gap:9px;overflow:hidden}
+.el-top{display:flex;align-items:center;gap:10px;min-height:30px;flex:none;font-size:14px;font-weight:600;color:var(--muted)}
+.el-top b{color:var(--ink);font-variant-numeric:tabular-nums}
+.el-top .grow{flex:1}
+.el-top .chip{background:var(--game);border-color:transparent;color:#121212}
+.el-dots{display:flex;gap:4px}
+.el-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:block;transition:background .2s}
+.el-dots i.u{background:var(--ink)}
+.el-dots i.h{background:var(--game);border-color:var(--game)}
+#cand{transition:color .2s}
+#cand.pop{animation:pop .3s}
+.el-zoom{display:none;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;font:inherit;font-size:13px;font-weight:700;height:32px;padding:0 12px;cursor:pointer;align-items:center;gap:6px}
+.el-zoom svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.el-zoom[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* the table */
+.el-box{flex:none;position:relative;overflow:hidden;border-radius:4px;overscroll-behavior:contain}
+.el-box.zoom{overflow:auto;touch-action:pan-x pan-y;background:var(--soft)}
+.el-tbl{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 7px repeat(2,auto);gap:2px;width:100%;margin:0 auto;user-select:none;-webkit-user-select:none}
+.el-box.zoom .el-tbl{width:200%;padding:4px}
+.c{position:relative;aspect-ratio:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;padding:0;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;cursor:pointer;transition:opacity .35s,background .2s,border-color .2s,transform .12s}
+.c b{font-family:var(--display);font-weight:700;font-size:clamp(9px,2.6vw,19px);letter-spacing:-.01em}
+.c .n{display:none;font-size:9px;font-weight:600;color:var(--muted);position:absolute;top:2px;left:3px}
+.c:hover{border-color:var(--ink)}
+.c:focus-visible{outline:2px solid var(--accent);outline-offset:1px;z-index:3}
+.c.f{background:var(--soft)}
+.c.ph{border-style:dashed;background:none;cursor:default;font-size:9px;color:var(--muted)}
+.c.x{cursor:default;color:var(--muted);border-style:dotted;background:none;opacity:.45}
+.c.x:hover{border-color:var(--line)}
+.c.out{opacity:.34;border-color:transparent;background:none}
+.c.out:hover{opacity:.55}
+/* once clues are in, the elements still in play get a firm outline so they stand out from the ruled-out ones */
+.el-tbl.narrow button.c:not(.out):not(.gg):not(.gn):not(.gb):not(.sel){border:1.5px solid var(--ink)}
+.el-box:not(.zoom) .el-tbl{touch-action:none}
+/* touch loupe: shows the element under the finger, which covers the cell itself */
+.el-loupe{position:fixed;z-index:60;pointer-events:none;min-width:64px;padding:6px 10px 7px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center;line-height:1.1;transform:translate(-50%,-100%);box-shadow:0 2px 0 var(--ink)}
+.el-loupe b{display:block;font-family:var(--display);font-size:28px}
+.el-loupe span{display:block;font-size:12px;font-weight:700;white-space:nowrap}
+.el-loupe.out{color:var(--muted)}
+.el-loupe.out span:after{content:", ruled out"}
+.el-tbl.over .c.out{opacity:.38}
+.el-tbl .c.sel,.el-tbl .c.sel:hover{opacity:1}
+.c.sel{transition:none;border:2px solid var(--ink);background:var(--game);color:#121212;transform:scale(1.18);z-index:4;opacity:1;box-shadow:0 0 0 2px var(--bg)}
+.c.sel .n{color:#121212}
+.c.gg,.c.gn,.c.gb{opacity:1;color:#fff;border-color:transparent}
+.c.gg{background:var(--good)}
+.c.gn{background:var(--near);color:#121212}
+.c.gb{background:var(--bad)}
+.c.gg .n,.c.gb .n{color:rgba(255,255,255,.8)}.c.gn .n{color:rgba(0,0,0,.6)}
+.c.ans{background:var(--game);color:#121212;border:2px solid var(--ink);opacity:1;z-index:3}
+.c.ans .n{color:#121212}
+.c.land{animation:land .45s cubic-bezier(.3,1.5,.6,1)}
+@keyframes land{0%{transform:scale(1.5)}100%{transform:none}}
+.c.win{animation:win .9s ease}
+@keyframes win{0%,100%{transform:none}30%{transform:scale(1.6)}60%{transform:scale(1.35)}}
+/* the pick row */
+.el-pick{flex:none;display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+.el-pv{width:54px;height:54px;border:1.5px dashed var(--line);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;position:relative;color:var(--muted)}
+.el-pv b{font-family:var(--display);font-size:27px;font-weight:700}
+.el-pv .n{position:absolute;top:3px;left:4px;font-size:10px;font-weight:700}
+.el-pv.on{border:2px solid var(--ink);background:var(--game);color:#121212}
+.el-pv.on.pop{animation:pop .2s}
+.el-pvt{min-width:0;line-height:1.25}
+.el-pvt strong{display:block;font-family:var(--display);font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-pvt span{display:block;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-pvt span.warn{color:var(--ink)}
+.el-pick .btn{min-width:96px}
+.el-type{grid-column:1/4;position:relative}
+.el-type .field{min-height:44px;padding:9px 12px;font-size:16px}
+.el-type .suggest{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;z-index:20;max-height:212px;overflow:auto}
+.el-type .suggest li b{font-family:var(--display);display:inline-block;min-width:28px}
+.el-type .suggest:empty{display:none}
+/* guesses */
+.el-gl{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:3px}
+.el-row{display:grid;grid-template-columns:36px repeat(2,minmax(0,.8fr)) minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:3px;align-items:stretch;min-height:28px;flex:none}
+.el-row.hd{min-height:0;font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+.el-row.hd span:first-child{text-align:left}
+.el-row .t{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:16px;border-radius:3px;color:#fff}
+.el-row .t.gg{background:var(--good)}.el-row .t.gn{background:var(--near);color:#121212}.el-row .t.gb{background:var(--bad)}
+.el-row .k{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700;border-radius:3px;background:var(--soft);color:var(--ink);white-space:nowrap;overflow:hidden;padding:0 3px;font-variant-numeric:tabular-nums}
+.el-row .k.y{background:var(--good);color:#fff}
+.el-row .k i{font-style:normal;font-weight:800;font-size:13px}
+.el-gl .el-row:not(.hd){flex:1 1 0;max-height:40px}
+.el-row.empty{border:1.5px dashed var(--line);border-radius:4px}
+.el-row.empty span{display:none}
+.el-row.hint{grid-template-columns:36px 1fr}
+.el-row.hint .t{background:var(--ink);color:var(--bg)}
+.el-row.hint .t svg{width:17px;height:17px;fill:var(--game);stroke:var(--bg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.el-row.hint .k{justify-content:flex-start;padding:0 10px;font-size:13px}
+.el-row.flip .k,.el-row.flip .t{animation:flip .42s ease both}
+@keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
+/* the reveal */
+.el-rev{flex:none;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;border-top:2px solid var(--ink);padding-top:10px}
+.el-rev .big{grid-row:1/3;width:72px;height:72px;background:var(--game);color:#121212;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;position:relative}
+.el-rev .big b{font-family:var(--display);font-size:34px}
+.el-rev .big .n{position:absolute;top:4px;left:6px;font-size:11px;font-weight:700}
+.el-rev .big small{font-size:9px;font-weight:600;margin-top:4px}
+.el-rev h2{font-size:24px}
+.el-rev h2 small{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.el-rev p{margin:0;font-size:14px;line-height:1.35}
+.el-rev .facts{font-size:13px;color:var(--muted);font-weight:600}
+.el-rev .row{grid-column:1/3;margin-top:6px}
+.el-rev .row .btn{flex:1}
+.el-rev.in{animation:revIn .4s ease-out}
+@keyframes revIn{from{opacity:0;transform:translateY(8px)}}
+[hidden]{display:none!important}
+/* results recap */
+.el-recap{display:block;width:100%;height:auto;margin:12px 0 4px}
+.el-recap rect{stroke:var(--bg);stroke-width:1}
+.el-sq{display:flex;flex-direction:column;align-items:center;gap:3px;margin:6px 0}
+.el-sq div{display:flex;gap:3px;align-items:center}
+.el-sq i{width:18px;height:18px;border-radius:3px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;color:var(--ink)}
+.el-sq i.y{background:var(--good);color:#fff}
+.el-sq b{font-family:var(--display);width:30px;text-align:right;margin-right:4px;font-size:15px}
+.el-help-row{display:grid;grid-template-columns:36px repeat(5,1fr);gap:3px;margin:8px 0 4px}
+.el-help-row span{font-size:12px;font-weight:700;border-radius:3px;background:var(--soft);text-align:center;padding:4px 0}
+.el-help-row span.y{background:var(--good);color:#fff}
+.el-help-row span.t{background:var(--near);color:#121212;font-family:var(--display);font-size:15px}
+.el-help-cap{display:grid;grid-template-columns:36px repeat(5,1fr);gap:3px;font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+@media (min-width:600px){
+  .c .n{display:block}
+  .c b{font-size:clamp(12px,1.9vw,18px);margin-top:6px}
+  .el-row{min-height:32px}.el-row .k{font-size:13.5px}
+}
+@media (max-width:599px){.el-zoom{display:inline-flex}.c{aspect-ratio:.7}}
+@media (min-width:760px){
+  .alm-game.el{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:26px;row-gap:12px;align-content:start}
+  .el-top,.el-box{grid-column:1/3}
+  .el-tbl{max-width:calc((100vh - 400px) * 1.86);max-width:calc((100dvh - 400px) * 1.86)}
+  .el-pick,.el-rev{grid-column:1;grid-row:3;align-self:start}
+  .el-pick{grid-template-columns:auto 1fr;border-top:2px solid var(--ink);padding-top:12px}
+  .el-pick .btn{grid-column:1/3;grid-row:3}
+  .el-type{grid-column:1/3}
+  .el-type .suggest{bottom:auto;top:100%;margin:4px 0 0}
+  .el-rev{grid-template-columns:auto 1fr;padding-top:12px}
+  .el-rev .row{flex-wrap:nowrap}
+  .el-rev .row .btn{padding:0 16px}
+  .el-gl{grid-column:2;grid-row:3;border-top:2px solid var(--ink);padding-top:10px}
+  .el-gl .el-row:not(.hd){max-height:38px}
+}
+@media (max-height:700px) and (max-width:599px){.el-row{min-height:27px}.alm-game.el{gap:7px}}
+</style>
+</head>
+<body data-game="element">
+<main class="alm-game el" id="game">
+  <div class="el-top">
+    <span id="mode"></span><span id="no">No.</span><span class="el-dots" id="dots" aria-hidden="true"></span>
+    <span class="grow"></span>
+    <span><b id="cand">103</b> possible</span>
+    <button class="el-zoom" id="zoom" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg><span>Zoom</span></button>
+  </div>
+  <div class="el-box" id="box"><div class="el-tbl" id="tbl" role="group" aria-label="Periodic table"></div></div>
+  <div class="el-pick" id="pick">
+    <div class="el-pv" id="pv" aria-hidden="true"><b>?</b></div>
+    <div class="el-pvt" id="pvt" aria-live="polite"><strong>Pick an element</strong><span>Tap the table or type below</span></div>
+    <button class="btn primary" id="go" type="button" disabled>Guess</button>
+    <div class="el-type">
+      <label class="sr" for="inp">Type an element name or symbol</label>
+      <input class="field" id="inp" type="text" placeholder="Type a name or symbol" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <ul class="suggest" id="sug" role="listbox"></ul>
+    </div>
+  </div>
+  <div class="el-rev" id="rev" hidden></div>
+  <div class="el-gl" id="gl" role="group" aria-label="Your guesses"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "element", MAX = 6;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CATS = {alkali: "Alkali metal", alkaline: "Alkaline earth metal", transition: "Transition metal", post: "Post-transition metal", metalloid: "Metalloid", nonmetal: "Nonmetal", halogen: "Halogen", noble: "Noble gas", lanthanide: "Lanthanide", actinide: "Actinide"};
+const SHORT = {alkali: "Alkali", alkaline: "Alk. earth", transition: "Transition", post: "Post-trans.", metalloid: "Metalloid", nonmetal: "Nonmetal", halogen: "Halogen", noble: "Noble gas", lanthanide: "Lanthanide", actinide: "Actinide"};
+const STATE = {solid: "Solid", liquid: "Liquid", gas: "Gas"};
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/><path d="M9.5 19h5"/></svg>';
+
+let E = [], BY = {}, PLAY = [], POOL = [];
+let G = null; /* {mode, ans, moves:[{z}|{h:"p"|"c"}], sel, phase} */
+let busy = false;
+
+/* ---------- the daily answer: a fixed, shuffled deck per cycle so common elements come up more often but never back to back ---------- */
+function deck(cycle) {
+  const r = A.rng("element:deck:" + cycle), d = [];
+  POOL.forEach(e => { for (let i = 0; i < e.w; i++) d.push(e.z); });
+  const s = A.shuffle(d, r);
+  for (let i = 1; i < s.length; i++) for (let k = 1; k <= 12 && i - k >= 0; k++) if (s[i] === s[i - k]) {
+    for (let j = i + 1; j < s.length; j++) { const ok = [1,2,3,4,5,6,7,8,9,10,11,12].every(m => s[i - m] !== s[j] && s[j + m] !== s[i]); if (ok) { [s[i], s[j]] = [s[j], s[i]]; break; } }
+    break;
+  }
+  return s;
+}
+const deckCache = {};
+function answerFor(day) {
+  const L = POOL.reduce((n, e) => n + e.w, 0), c = Math.floor((day - 1) / L);
+  const d = deckCache[c] || (deckCache[c] = deck(c));
+  return d[(day - 1) % L];
+}
+function randomAnswer() { const tot = POOL.reduce((n, e) => n + e.w, 0); let x = Math.random() * tot; for (const e of POOL) { x -= e.w; if (x < 0) return e.z; } return POOL[0].z; }
+
+/* ---------- feedback ---------- */
+const sameGroup = (a, b) => a.g === b.g; /* f-block elements (no group) match each other */
+function fb(g, a) {
+  return {g: sameGroup(g, a), p: g.p === a.p, z: g.z === a.z ? 0 : a.z > g.z ? 1 : -1, c: g.cat === a.cat, s: g.st === a.st, hit: g.z === a.z};
+}
+const close = f => f.hit ? "gg" : (f.g || f.p) ? "gn" : "gb";
+function fits(e, moves, ans) {
+  for (const m of moves) {
+    if (m.h === "p") { if (e.p !== ans.p) return false; continue; }
+    if (m.h === "c") { if (e.cat !== ans.cat) return false; continue; }
+    const g = BY[m.z]; if (e.z === g.z) return false;
+    const f = fb(g, ans);
+    if (sameGroup(e, g) !== f.g || (e.p === g.p) !== f.p || (e.cat === g.cat) !== f.c || (e.st === g.st) !== f.s) return false;
+    if (f.z > 0 && e.z <= g.z) return false; if (f.z < 0 && e.z >= g.z) return false;
+  }
+  return true;
+}
+const ansEl = () => BY[G.ans];
+const guesses = () => G.moves.filter(m => m.z);
+const hintsTaken = () => G.moves.filter(m => m.h).length;
+const used = () => G.moves.length;
+const solved = () => G.moves.some(m => m.z === G.ans);
+const candidates = () => PLAY.filter(e => fits(e, G.moves, ansEl()));
+
+/* ---------- table ---------- */
+function buildTable() {
+  const t = $("tbl"); let h = "";
+  E.forEach(e => {
+    const gr = e.r <= 7 ? e.r : e.r + 1, pos = `grid-row:${gr};grid-column:${e.c}`;
+    if (e.z > 103) h += `<div class="c x" style="${pos}" title="${A.esc(e.n)}: not in play" aria-hidden="true"><span class="n">${e.z}</span><b>${A.esc(e.s)}</b></div>`;
+    else h += `<button class="c${e.r > 7 ? " f" : ""}" type="button" style="${pos}" data-z="${e.z}" tabindex="-1"><span class="n">${e.z}</span><b>${A.esc(e.s)}</b><span class="sr">, ${A.esc(e.n)}</span></button>`;
+  });
+  h += `<div class="c ph" style="grid-row:6;grid-column:3" aria-hidden="true"></div><div class="c ph" style="grid-row:7;grid-column:3" aria-hidden="true"></div>`;
+  t.innerHTML = h;
+  cell(1).tabIndex = 0;
+}
+const cell = z => $("tbl").querySelector(`.c[data-z="${z}"]`);
+function paint(lastZ) {
+  const a = ansEl(), live = new Set(candidates().map(e => e.z)), over = G.phase === "end";
+  const marks = {}; guesses().forEach(m => marks[m.z] = close(fb(BY[m.z], a)));
+  $("tbl").querySelectorAll("button.c").forEach(b => {
+    const z = +b.dataset.z, mk = marks[z];
+    b.classList.remove("gg", "gn", "gb", "ans", "sel");
+    if (mk) b.classList.add(mk);
+    if (over && z === G.ans && !mk) b.classList.add("ans");
+    b.classList.toggle("out", !mk && !live.has(z) && !(over && z === G.ans));
+    b.classList.toggle("sel", !over && z === G.sel);
+    const sr = b.querySelector(".sr"); if (sr) sr.textContent = `, ${BY[z].n}${mk ? ", guessed" : !live.has(z) ? ", ruled out" : ""}`;
+  });
+  if (lastZ && !reduce) { const c = cell(lastZ); c.classList.remove("land"); void c.offsetWidth; c.classList.add("land"); }
+  const n = live.size, cd = $("cand");
+  if (cd.textContent !== String(n)) { cd.textContent = n; cd.classList.remove("pop"); void cd.offsetWidth; cd.classList.add("pop"); }
+  $("cand").parentElement.hidden = over; $("tbl").classList.toggle("over", over); $("tbl").classList.toggle("narrow", !over && G.moves.length > 0);
+}
+
+/* ---------- selection ---------- */
+function select(z, quiet) {
+  if (!G || G.phase !== "play") return;
+  const e = BY[z]; if (!e || e.z > 103) return;
+  G.sel = z; paint();
+  const pv = $("pv"); pv.className = "el-pv on"; pv.innerHTML = `<span class="n">${e.z}</span><b>${A.esc(e.s)}</b>`;
+  if (!reduce) { void pv.offsetWidth; pv.classList.add("pop"); }
+  const done = G.moves.some(m => m.z === z), live = fits(e, G.moves, ansEl());
+  $("pvt").innerHTML = `<strong>${A.esc(e.n)}</strong><span class="${done || !live ? "warn" : ""}">${done ? "Already guessed" : !live ? "Ruled out by your clues" : `${A.esc(CATS[e.cat])}, period ${e.p}${e.g ? ", group " + e.g : ""}`}</span>`;
+  $("go").disabled = done; $("go").textContent = "Guess";
+  if (!quiet) A.sound("tap");
+  save();
+}
+function clearSel() {
+  if (G) G.sel = null;
+  $("pv").className = "el-pv"; $("pv").innerHTML = "<b>?</b>";
+  $("pvt").innerHTML = G && G.moves.length ? `<strong>Pick another</strong><span>Faded elements are ruled out</span>` : `<strong>Pick an element</strong><span>Tap the table or type below</span>`;
+  $("go").disabled = true;
+}
+
+/* ---------- guessing ---------- */
+function guess(z) {
+  if (!G || G.phase !== "play" || busy) return;
+  const e = BY[z];
+  if (!e || e.z > 103) return;
+  if (G.moves.some(m => m.z === z)) { A.toast(`You’ve already tried ${e.n}`); shake(); return; }
+  G.moves.push({z}); G.sel = null; save();
+  const f = fb(e, ansEl());
+  drawGuesses(G.moves.length - 1); clearSel(); paint(z); drawDots(); setHint();
+  $("inp").value = ""; closeSug();
+  A.sound(f.hit ? "good" : "flip");
+  if (f.hit || used() >= MAX) end(true);
+}
+function shake() { const p = $("pick"); p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake"); A.sound("bad"); }
+
+/* ---------- guess list ---------- */
+function rowHTML(m, i, fresh) {
+  if (m.h) {
+    const a = ansEl(), txt = m.h === "p" ? `Hint: it’s in period ${a.p}` : `Hint: it’s a${/^[aeiou]/i.test(CATS[a.cat]) ? "n" : ""} ${CATS[a.cat].toLowerCase()}`;
+    return `<div class="el-row hint${fresh ? " flip" : ""}"><span class="t">${BULB}</span><span class="k">${A.esc(txt)}</span></div>`;
+  }
+  const e = BY[m.z], f = fb(e, ansEl()), d = (k) => fresh && !reduce ? ` style="animation-delay:${k * 90}ms"` : "";
+  const arrow = f.z > 0 ? `<i aria-hidden="true">↑</i>` : f.z < 0 ? `<i aria-hidden="true">↓</i>` : "";
+  const az = f.z > 0 ? "answer is higher" : f.z < 0 ? "answer is lower" : "correct";
+  return `<div class="el-row${fresh ? " flip" : ""}" role="listitem" aria-label="${A.esc(e.n)}: group ${f.g ? "match" : "no match"}, period ${f.p ? "match" : "no match"}, number ${az}, category ${f.c ? "match" : "no match"}, state ${f.s ? "match" : "no match"}">
+    <span class="t ${close(f)}"${d(0)}>${A.esc(e.s)}</span>
+    <span class="k${f.g ? " y" : ""}"${d(1)}>${e.g || "f"}</span>
+    <span class="k${f.p ? " y" : ""}"${d(2)}>${e.p}</span>
+    <span class="k${f.hit ? " y" : ""}"${d(3)}>${e.z}${arrow}</span>
+    <span class="k${f.c ? " y" : ""}"${d(4)}>${A.esc(SHORT[e.cat])}</span>
+    <span class="k${f.s ? " y" : ""}"${d(5)}>${STATE[e.st]}</span></div>`;
+}
+function drawGuesses(fresh = -1) {
+  let h = `<div class="el-row hd" aria-hidden="true"><span></span><span>Group</span><span>Period</span><span>Number</span><span>Type</span><span>State</span></div>`;
+  for (let i = 0; i < MAX; i++) h += i < G.moves.length ? rowHTML(G.moves[i], i, i === fresh) : `<div class="el-row empty" aria-hidden="true"><span></span></div>`;
+  $("gl").innerHTML = h; $("gl").setAttribute("role", "list");
+}
+function drawDots() {
+  $("dots").innerHTML = Array.from({length: MAX}, (_, i) => `<i class="${i < G.moves.length ? (G.moves[i].h ? "h" : "u") : ""}"></i>`).join("");
+  $("dots").parentElement.setAttribute("aria-label", `${MAX - used()} guesses left`);
+}
+
+/* ---------- hints: each uses up one of the six guesses ---------- */
+function setHint() {
+  if (!G || G.phase !== "play") return A.hint(null);
+  const k = hintsTaken(), left = MAX - used();
+  if (k >= 2) return A.hint({label: "No more hints for this element", left: 0, use: () => {}});
+  if (left < 2) return A.hint({label: "Hints can’t use your last guess", left: 0, use: () => {}});
+  const nextP = !G.moves.some(m => m.h === "p");
+  A.hint({label: nextP ? "Reveal the period (row) of the hidden element" : "Reveal the category of the hidden element", cost: "Uses up one of your six guesses", left: 2 - k, counts: G.mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!G || G.phase !== "play" || hintsTaken() >= 2 || MAX - used() < 2) return;
+  const p = !G.moves.some(m => m.h === "p"), a = ansEl();
+  G.moves.push({h: p ? "p" : "c"}); save();
+  drawGuesses(G.moves.length - 1); paint(); drawDots(); setHint();
+  if (G.sel) select(G.sel, true); else clearSel();
+  A.sound("flip");
+  return p ? `It’s in period ${a.p}, row ${a.p} of the table${a.r > 7 ? ` (the ${a.cat === "lanthanide" ? "lanthanides" : "actinides"} row below)` : ""}.` : `It’s a${/^[aeiou]/i.test(CATS[a.cat]) ? "n" : ""} ${CATS[a.cat].toLowerCase()}.`;
+}
+
+/* ---------- end ---------- */
+function end(fresh) {
+  G.phase = "end"; A.hint(null); busy = false;
+  const won = solved(), a = ansEl();
+  if (G.mode === "daily") recordDaily();
+  paint();
+  if (fresh && !reduce) { const c = cell(a.z); setTimeout(() => { c.classList.remove("land"); c.classList.add("win"); }, 420); }
+  $("pick").hidden = true;
+  const rv = $("rev"); rv.hidden = false; rv.classList.toggle("in", !!fresh && !reduce);
+  rv.innerHTML = `<div class="big"><span class="n">${a.z}</span><b>${A.esc(a.s)}</b><small>${A.esc(a.m.replace(/[\[\]]/g, ""))}</small></div>
+    <h2>${A.esc(a.n)}<small>${won ? `found in ${used()}` : "was the answer"}</small></h2>
+    <div><p class="facts">${A.esc(CATS[a.cat])}, ${a.st} at 20°C, period ${a.p}${a.g ? ", group " + a.g : ""}</p></div>
+    <p style="grid-column:1/3">${A.esc(a.f || "")}</p>
+    <div class="row">${G.mode === "daily" ? `<button class="btn" type="button" data-act="practice">Practice</button><button class="btn primary" type="button" data-act="results">See results</button>` : `<button class="btn" type="button" data-act="daily">${A.archive ? "Back to No. " + A.day() : "Daily puzzle"}</button><button class="btn primary" type="button" data-act="again">New element</button>`}</div>`;
+  rv.querySelectorAll("[data-act]").forEach(b => b.onclick = () => ({practice: () => start("practice"), results: showResults, daily: () => start("daily", A.loadState(SLUG)), again: () => start("practice")})[b.dataset.act]());
+  if (fresh) {
+    A.sound(won ? "win" : "bad");
+    setTimeout(() => { if (G && G.phase === "end") G.mode === "daily" ? showResults() : showPractice(); }, reduce ? 300 : 1500);
+  }
+}
+function recordDaily() {
+  if (A.result(SLUG)) return;
+  const won = solved();
+  A.record(SLUG, {won, score: won ? MAX + 1 - used() : 0, bucket: won ? String(used()) : "X", detail: {z: G.ans, n: used(), g: guesses().map(m => m.z)}});
+}
+function recapSVG() {
+  const s = 10, w = 18 * s, h = 9 * s + 3, a = ansEl(), marks = {}, order = {};
+  guesses().forEach((m, i) => { marks[m.z] = close(fb(BY[m.z], a)); order[m.z] = i + 1; });
+  let r = "";
+  E.forEach(e => { if (e.z > 103) return; const x = (e.c - 1) * s, y = (e.r <= 7 ? e.r - 1 : e.r - .7) * s, mk = marks[e.z];
+    const fill = e.z === a.z ? "var(--game)" : mk === "gn" ? "var(--near)" : mk === "gb" ? "var(--bad)" : "var(--soft)";
+    r += `<rect x="${x}" y="${y.toFixed(1)}" width="${s}" height="${s}" rx="1" style="fill:${fill}${e.z === a.z ? ";stroke:var(--ink);stroke-width:1.2" : ""}"/>`;
+    if (mk || e.z === a.z) r += `<text x="${x + s / 2}" y="${(y + s * .72).toFixed(1)}" style="font:700 6.5px var(--body);text-anchor:middle;fill:${mk === "gn" || e.z === a.z ? "#121212" : "#fff"}">${e.z === a.z && !mk ? "?" : order[e.z]}</text>`;
+  });
+  return `<svg class="el-recap" viewBox="-1 -1 ${w + 2} ${h + 2}" role="img" aria-label="Your guesses on the periodic table">${r}</svg>`;
+}
+function squares() {
+  const a = ansEl();
+  return G.moves.map(m => {
+    if (m.h) return `<div><b></b><i style="width:auto;padding:0 8px">${m.h === "p" ? "Period hint" : "Category hint"}</i></div>`;
+    const e = BY[m.z], f = fb(e, a);
+    return `<div><b>${A.esc(e.s)}</b>${[f.g, f.p, f.hit, f.c, f.s].map((v, k) => `<i class="${v ? "y" : ""}">${k === 2 && !f.hit ? (f.z > 0 ? "↑" : "↓") : ""}</i>`).join("")}</div>`;
+  }).join("");
+}
+function shareText() {
+  const a = ansEl(), won = solved();
+  const lines = G.moves.map(m => {
+    if (m.h) return "💡";
+    const f = fb(BY[m.z], a), q = v => v ? "🟩" : "⬜";
+    return q(f.g) + q(f.p) + (f.hit ? "🟩" : f.z > 0 ? "⬆️" : "⬇️") + q(f.c) + q(f.s);
+  });
+  return `Element No. ${A.day()}  ${won ? used() : "X"}/${MAX}\n` + lines.join("\n");
+}
+const titleFor = () => !solved() ? "Still hidden" : ["", "Straight in", "Brilliant", "Sharp deduction", "Well reasoned", "Got there", "Just in time"][used()];
+function showResults() {
+  if (!G || G.mode !== "daily") return;
+  const a = ansEl(), won = solved();
+  A.results({title: titleFor(), big: `${won ? used() : "X"}/${MAX}`, sub: won ? `You found ${a.n} (${a.s}).` : `The element was ${a.n} (${a.s}).`, shareText: shareText(), extra: recapSVG() + `<div class="el-sq">${squares()}</div>`});
+}
+function showPractice() {
+  const a = ansEl(), won = solved();
+  const m = A.modal({title: titleFor(), body: `<div class="res-big">${won ? used() : "X"}/${MAX}</div><p class="res-sub">${won ? "You found" : "It was"} ${A.esc(a.n)} (${A.esc(a.s)}).</p>${recapSVG()}<div class="el-sq">${squares()}</div><div class="row center" style="margin-top:14px"><button class="btn primary" data-again>New element</button></div>`});
+  m.el.querySelector("h2").classList.add("res-title");
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); start("practice"); };
+}
+
+/* ---------- state ---------- */
+function save() { if (G && G.mode === "daily") A.saveState(SLUG, {moves: G.moves, sel: G.sel || null}); }
+function start(mode, saved) {
+  G = {mode, ans: mode === "daily" ? answerFor(A.day()) : randomAnswer(), moves: [], sel: null, phase: "play"};
+  if (saved && Array.isArray(saved.moves)) G.moves = saved.moves.filter(m => (m.z && BY[m.z] && m.z <= 103) || m.h === "p" || m.h === "c").slice(0, MAX);
+  $("mode").innerHTML = mode === "practice" ? `<span class="chip">Practice</span>` : "";
+  $("no").textContent = mode === "practice" ? "" : `No. ${A.day()}`;
+  $("pick").hidden = false; $("rev").hidden = true; $("tbl").querySelectorAll(".win,.land").forEach(c => c.classList.remove("win", "land"));
+  $("inp").value = ""; closeSug();
+  drawGuesses(); drawDots(); clearSel(); paint();
+  if (mode === "daily" && A.result(SLUG) && !(solved() || used() >= MAX)) { G.phase = "end"; $("pick").hidden = true; A.hint(null); return A.results({title: "Already played", big: A.result(SLUG).bucket + "/6", sub: "You finished this puzzle on another device."}); }
+  if (solved() || used() >= MAX) return end(false);
+  setHint();
+  if (saved && saved.sel) select(saved.sel, true);
+}
+
+/* ---------- typing ---------- */
+let sugList = [], sugIdx = 0;
+function match(q) {
+  q = A.norm(q); if (!q) return [];
+  const sym = PLAY.filter(e => e.s.toLowerCase() === q), name = PLAY.filter(e => A.norm(e.n).startsWith(q) || (q.length > 2 && ALT[e.z] && ALT[e.z].some(a => a.startsWith(q))));
+  const out = []; [...sym, ...name].forEach(e => { if (!out.includes(e)) out.push(e); });
+  return out.slice(0, 6);
+}
+const ALT = {13: ["aluminum"], 55: ["cesium"], 16: ["sulphur"], 78: [], 26: [], 80: ["quicksilver"]};
+function closeSug() { $("sug").innerHTML = ""; sugList = []; $("inp").setAttribute("aria-expanded", "false"); }
+function drawSug() {
+  $("sug").innerHTML = sugList.map((e, i) => `<li role="option" id="s${i}" aria-selected="${i === sugIdx}" data-z="${e.z}"><span><b>${A.esc(e.s)}</b> ${A.esc(e.n)}</span><small>${e.z}</small></li>`).join("");
+  $("inp").setAttribute("aria-expanded", sugList.length ? "true" : "false");
+  if (sugList.length) $("inp").setAttribute("aria-activedescendant", "s" + sugIdx); else $("inp").removeAttribute("aria-activedescendant");
+}
+$("inp").addEventListener("input", () => { sugList = match($("inp").value); sugIdx = 0; drawSug(); });
+$("inp").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && sugList.length) { sugIdx = (sugIdx + 1) % sugList.length; drawSug(); e.preventDefault(); }
+  else if (e.key === "ArrowUp" && sugList.length) { sugIdx = (sugIdx + sugList.length - 1) % sugList.length; drawSug(); e.preventDefault(); }
+  else if (e.key === "Escape") closeSug();
+  else if (e.key === "Enter") {
+    e.preventDefault();
+    if (sugList.length) { const z = sugList[sugIdx].z; closeSug(); select(z, true); guess(z); }
+    else if ($("inp").value.trim()) { A.toast("No element by that name or symbol"); shake(); }
+    else if (G && G.sel) guess(G.sel);
+  }
+});
+$("sug").addEventListener("pointerdown", e => { const li = e.target.closest("li"); if (!li) return; e.preventDefault(); const z = +li.dataset.z; closeSug(); $("inp").value = ""; select(z); $("go").focus({preventScroll: true}); });
+$("inp").addEventListener("blur", () => setTimeout(closeSug, 120));
+
+/* ---------- table input ---------- */
+/* touch: press and slide across the table; a loupe above the finger shows which element is under it, and lifting selects it */
+let slide = null;
+const loupe = document.createElement("div"); loupe.className = "el-loupe"; loupe.hidden = true; loupe.setAttribute("aria-hidden", "true"); document.body.appendChild(loupe);
+function under(x, y) { const t = document.elementFromPoint(x, y); const b = t && t.closest && t.closest("#tbl button.c"); return b || null; }
+function showLoupe(b) {
+  if (!b) { loupe.hidden = true; return; }
+  const e = BY[+b.dataset.z], r = b.getBoundingClientRect();
+  loupe.innerHTML = `<b>${A.esc(e.s)}</b><span>${A.esc(e.n)}</span>`;
+  loupe.classList.toggle("out", b.classList.contains("out"));
+  loupe.style.left = Math.min(innerWidth - 50, Math.max(50, r.left + r.width / 2)) + "px"; loupe.style.top = (r.top - 10) + "px";
+  loupe.hidden = false;
+}
+$("tbl").addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" || !G || G.phase !== "play" || $("box").classList.contains("zoom")) return;
+  const b = under(e.clientX, e.clientY); slide = {id: e.pointerId, start: b, cur: b, moved: false}; showLoupe(b);
+});
+$("tbl").addEventListener("pointermove", e => {
+  if (!slide || e.pointerId !== slide.id) return;
+  const b = under(e.clientX, e.clientY);
+  if (b && b !== slide.cur) { slide.cur = b; slide.moved = true; showLoupe(b); }
+});
+function endSlide(e, cancel) {
+  if (!slide || e.pointerId !== slide.id) return;
+  const s = slide; slide = null; loupe.hidden = true;
+  if (!cancel && s.moved && s.cur && G && G.phase === "play") { roving(s.cur); select(+s.cur.dataset.z); suppressClick = performance.now(); }
+}
+let suppressClick = 0;
+$("tbl").addEventListener("pointerup", e => endSlide(e, false));
+$("tbl").addEventListener("pointercancel", e => endSlide(e, true));
+$("tbl").addEventListener("click", e => {
+  if (performance.now() - suppressClick < 400) return;
+  const b = e.target.closest("button.c"); if (!b || !G || G.phase !== "play") return;
+  const z = +b.dataset.z;
+  roving(b);
+  if (G.sel === z && !$("go").disabled) guess(z); else select(z);
+});
+function roving(b) { $("tbl").querySelectorAll('button.c[tabindex="0"]').forEach(x => x.tabIndex = -1); b.tabIndex = 0; }
+function nearest(from, dr, dc) {
+  const f = BY[from]; let best = null, bd = 1e9;
+  PLAY.forEach(e => { const vr = e.r - f.r, vc = e.c - f.c;
+    if (dr && Math.sign(vr) !== dr) return; if (dc && (Math.sign(vc) !== dc || vr !== 0)) return;
+    const d = dr ? Math.abs(vr) * 100 + Math.abs(vc) : Math.abs(vc); if (d < bd) { bd = d; best = e; } });
+  return best;
+}
+$("tbl").addEventListener("keydown", e => {
+  const b = e.target.closest("button.c"); if (!b) return;
+  const z = +b.dataset.z, mv = {ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]}[e.key];
+  if (mv) { const n = nearest(z, mv[0], mv[1]); if (n) { const c = cell(n.z); roving(c); c.focus(); revealCell(c); } e.preventDefault(); }
+  else if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { $("inp").focus(); }
+});
+function revealCell(c) {
+  const box = $("box"); if (!box.classList.contains("zoom")) return;
+  const br = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  box.scrollBy({left: cr.left - br.left - (br.width - cr.width) / 2, top: cr.top - br.top - (br.height - cr.height) / 2, behavior: reduce ? "auto" : "smooth"});
+}
+$("go").addEventListener("click", () => { if (G && G.sel) guess(G.sel); });
+$("zoom").addEventListener("click", () => {
+  const box = $("box"), on = !box.classList.contains("zoom");
+  if (on) box.style.height = box.offsetHeight + "px"; else box.style.height = "";
+  box.classList.toggle("zoom", on); $("zoom").setAttribute("aria-pressed", on); $("zoom").querySelector("span").textContent = on ? "Full table" : "Zoom";
+  if (on) { const c = (G && G.sel && cell(G.sel)) || (G && G.moves.length && cell(candidates()[0] ? candidates()[0].z : 1)) || cell(26); box.scrollLeft = 0; box.scrollTop = 0; requestAnimationFrame(() => { const br = box.getBoundingClientRect(), cr = c.getBoundingClientRect(); box.scrollLeft = cr.left - br.left - (br.width - cr.width) / 2; box.scrollTop = cr.top - br.top - (br.height - cr.height) / 2; }); }
+  A.sound("tap");
+});
+
+/* ---------- help ---------- */
+A.statsOpts[SLUG] = {buckets: ["1", "2", "3", "4", "5", "6", "X"], bucketLabel: k => k === "X" ? "Missed" : k, distTitle: "Guess distribution", scoreUnit: "", showScore: false};
+A.help(SLUG, `<p>Find the hidden element in six guesses. Tap an element on the table (tap again or press <b>Guess</b> to confirm), or type its name or symbol.</p>
+  <p>Each guess tells you whether the hidden element shares its:</p>
+  <ul><li><b>Group</b> (column) and <b>period</b> (row). The lanthanides and actinides count as one group, shown as “f”.</li>
+  <li><b>Number</b>: an arrow shows whether the hidden atomic number is higher ↑ or lower ↓.</li>
+  <li><b>Type</b>: alkali metal, alkaline earth metal, transition metal, post-transition metal, metalloid, nonmetal (H, C, N, O, P, S, Se), halogen, noble gas, lanthanide or actinide.</li>
+  <li><b>State</b> at 20°C: solid, liquid or gas.</li></ul>
+  <h3>Example</h3>
+  <p>The hidden element is calcium. You guess iron:</p>
+  <div class="el-help-cap"><span></span><span>Group</span><span>Period</span><span>Number</span><span>Type</span><span>State</span></div>
+  <div class="el-help-row"><span class="t">Fe</span><span>8</span><span class="y">4</span><span>26 ↓</span><span>Transition</span><span class="y">Solid</span></div>
+  <p>So: period 4, not group 8, atomic number below 26, not a transition metal, and a solid. Iron turns amber on the table because it shares a row or column with the answer (green is the answer, red shares neither). Everything those clues rule out fades, so you can see what’s left.</p>
+  <p><b>Hints</b> (the bulb) reveal the period, then the category. Each one uses up one of your six guesses.</p>
+  <p class="note" style="text-align:left">On a phone, <b>Zoom</b> enlarges the table; drag to move around it. Elements 104 to 118 are never the answer.</p>`);
+
+/* ---------- boot ---------- */
+window.__test = {get G() { return G; }, ans: () => G && G.ans, answerFor: d => answerFor(d), cand: () => G && candidates().map(e => e.z), BY: () => BY, start: m => start(m)};
+fetch("elements.json").then(r => { if (!r.ok) throw new Error("load"); return r.json(); }).then(data => {
+  E = data; E.forEach(e => BY[e.z] = e); PLAY = E.filter(e => e.z <= 103); POOL = E.filter(e => e.w);
+  buildTable();
+  const saved = A.loadState(SLUG);
+  A.splash({onPlay: () => start("daily", saved), onPractice: () => start("practice"), onResults: () => { start("daily", saved); setTimeout(() => { if (G && G.phase === "end") showResults(); }, 250); }});
+}).catch(e => { $("pvt").innerHTML = "<strong>Could not load the table</strong><span>Please reload the page.</span>"; console.warn(e); });
+})();
+</script>
+</body>
+</html>

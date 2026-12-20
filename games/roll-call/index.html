@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="description" content="Name every country in a region against the clock. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/roll-call/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Roll Call · Inkling">
+<meta property="og:description" content="Name every country in a region against the clock. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Roll Call · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.rc{max-width:1120px;height:calc(100vh - 58px);height:calc(100dvh - 58px);padding:10px 12px 10px;gap:8px;overflow:hidden}
+.rc-head{display:flex;align-items:center;gap:10px}
+.rc-region{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.1;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-region small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-left:8px;vertical-align:1px}
+.rc-count{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.rc-count b{color:var(--ink);font-size:16px}
+.rc-clock{font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.rc-clock.low{color:var(--bad)}
+.rc-bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:none}
+.rc-bar i{display:block;height:100%;background:var(--ink);transform-origin:left center;transition:transform .25s linear}
+.rc-bar.low i{background:var(--bad)}
+.rc-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.rc-map{flex:1 1 auto;min-height:120px;border:1px solid var(--line);transition:flex-basis .2s}
+.rc-map svg{position:absolute;inset:0;width:100%;height:100%}
+.rc-side{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:6px}
+.rc-tray{display:flex;flex-direction:column;min-height:0;flex:0 1 auto;border-top:1px solid var(--line)}
+.rc-trayhead{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;border:0;background:none;padding:0 2px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);text-align:left}
+.rc-trayhead .lft{flex:1;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.rc-trayhead .tg2{display:inline-flex;align-items:center;gap:4px}
+.rc-trayhead svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.rc-tray.open .rc-trayhead svg{transform:rotate(180deg)}
+.rc-entry{display:flex;gap:8px}
+.rc-entry .field{flex:1;min-width:0;padding:10px 12px}
+.rc-entry .btn{flex:none;min-height:46px;padding:0 16px}
+.rc-entry .btn.armed{border-color:var(--bad);color:var(--bad)}
+.rc-msg{min-height:20px;font-size:14px;font-weight:600;text-align:center;color:var(--muted);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-msg.good{color:var(--ink)}
+#guess.bad{border-color:var(--bad)}
+.rc-msg.good:before{content:"\2713  ";color:var(--good)}
+.rc-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0 2px 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 8px;align-content:start}
+.rc-list li{font-size:13px;line-height:1.3;padding:4px 6px;border-radius:var(--radius);cursor:pointer;border:1px solid transparent;min-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-list li:hover{background:var(--soft)}
+.rc-list li.sel{border-color:var(--ink);background:var(--soft)}
+.rc-list li.h{grid-column:1/-1;cursor:default;font-size:13px;font-weight:700;color:var(--muted);padding:8px 2px 0;min-height:0}
+.rc-list li.h:hover{background:none}
+.rc-list .bl{display:inline}
+.rc-list .bl .w{display:inline-flex;align-items:flex-end;gap:3px;white-space:nowrap;margin-right:9px;height:14px;vertical-align:-1px}
+.rc-list .bl i{display:inline-block;width:7px;height:100%;border-bottom:1.5px solid var(--muted)}
+.rc-list .bl em{font-style:normal;color:var(--muted);font-size:11px;line-height:1}
+.rc-list .ln{font-size:12px;color:var(--muted);font-weight:600}
+.rc-list .bl i.r{font-style:normal;font-size:11px;font-weight:800;color:var(--ink);line-height:1;text-align:center;width:auto;min-width:7px}
+.rc-list .ln b{color:var(--ink);font-weight:800}
+.rc-list li.hinted:not(.on):not(.miss){background:color-mix(in srgb,var(--game) 30%,transparent)}
+.rc-map .tg.hinted:not(.on):not(.miss){fill:color-mix(in srgb,var(--game) 40%,var(--bg));stroke-width:1.6}
+.rc-map .mk.hinted:not(.on):not(.miss){fill:color-mix(in srgb,var(--game) 40%,var(--bg))}
+
+.rc-list li.on{font-weight:700}
+.rc-list li.on:before{content:"\2713  ";color:var(--good)}
+.rc-list li.miss{color:var(--bad);font-weight:700}
+.rc-list li.miss:before{content:"\2715  "}
+.rc-list li.pop{animation:pop .25s}
+.rc-map .land{stroke-width:.6;vector-effect:non-scaling-stroke}
+.rc-map .tg{fill:var(--bg);stroke:var(--ink);stroke-width:.9;vector-effect:non-scaling-stroke;cursor:pointer;transform-box:fill-box;transform-origin:center;transition:fill .2s}
+.rc-map .tg.on{fill:var(--game)}
+.rc-map .tg.miss,.rc-map .mk.miss{fill:var(--bad);animation:rcflash .32s ease-in-out 5 alternate}
+.rc-map .tg.sel,.rc-map .mk.sel{stroke:var(--accent);stroke-width:2.6}
+.rc-map .tg.pop{animation:rcpop .45s ease}
+.rc-map .mk{fill:var(--bg);stroke:var(--ink);stroke-width:1.2;pointer-events:none;transition:fill .2s}
+.rc-map .mk.on{fill:var(--game)}
+.rc-map .mk.pop{animation:rcmk .45s ease;transform-box:fill-box;transform-origin:center}
+.rc-map .hit{fill:transparent;cursor:pointer}
+.rc-map .lb{font:700 11px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
+.rc-map .lb.miss{fill:var(--bad)}
+.rc-map svg.hidelabels .lb{display:none}
+@keyframes rcpop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes rcmk{40%{transform:scale(1.8)}}
+@keyframes rcflash{from{fill:var(--bg)}to{fill:var(--bad)}}
+.rc-reset{position:absolute;right:6px;top:6px;background:var(--bg);border:1px solid var(--line);width:34px;height:34px}
+.rc-reset[hidden]{display:none}
+.rc-hint{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--muted);pointer-events:none}
+.rc-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rc-pick .btn{white-space:normal;line-height:1.15;padding:6px 10px;font-size:14px;flex-direction:column;gap:0}
+.rc-pick .btn span{font-size:12px;font-weight:500;color:var(--muted)}
+.rc-pick .btn.world{grid-column:1/-1}
+.rc-missed{font-size:14px;text-align:center;margin:10px 0 0}
+.rc-missed b{color:var(--bad)}
+.rc-recap{margin:14px 0 4px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--soft)}
+.rc-recap svg{display:block;width:100%;height:auto}
+.rc-recap .on{fill:var(--game);stroke:var(--ink);stroke-width:.5}
+.rc-recap .miss{fill:var(--bad);stroke:var(--ink);stroke-width:.5}
+.rc-recap circle.on,.rc-recap circle.miss{stroke-width:1}
+.rc-key{display:flex;justify-content:center;gap:16px;font-size:13px;font-weight:600;margin:8px 0 0}
+.rc-key i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rc-key .k1{background:var(--game)}
+.rc-key .k2{background:var(--bad)}
+.rc-demo{display:flex;flex-direction:column;gap:4px;margin:8px 0 12px;font-size:14px}
+.rc-demo span{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.rc-demo b:before{content:"\2713  ";color:var(--good)}
+/* phone and tablet: map on top, then the input, then a compact checklist that can be opened */
+@media (max-width:859px){
+  .rc-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;max-height:clamp(0px,calc(100dvh - 58px - 480px),110px)}
+  .rc-list li{font-size:12px;padding:2px 4px;min-height:22px}
+  .rc-tray:not(.open) .rc-list .bl{display:none}
+  .rc-tray:not(.open) .rc-list .ln{display:block;border-bottom:1.5px solid var(--line);line-height:1.25;text-align:right;padding-right:2px;font-size:11px}
+  .rc-region small{display:none}
+  .rc-tray.open .rc-list li{min-height:30px;padding:5px 6px}
+  .rc-tray.open .rc-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rc-list li.h{font-size:12px;padding:6px 2px 0}
+  .rc-tray.open{flex:1 1 auto}
+  .rc-tray.open .rc-list{max-height:none}
+  .rc-body.listopen .rc-side{flex:1 1 auto}
+  .rc-body.listopen .rc-map{flex:0 0 32%}
+}
+@media (max-width:859px) and (max-height:520px){
+  .rc-tray:not(.open) .rc-list{display:none}
+}
+@media (min-width:860px){
+  .rc{padding:16px 20px 18px}
+  .rc-body{flex-direction:row;gap:16px}
+  .rc-map{flex:1 1 auto}
+  .rc-side{flex:0 0 360px}
+  .rc-tray{flex:1 1 auto}
+  .rc-trayhead{cursor:default}
+  .rc-trayhead .tg2{display:none}
+  .rc-region{font-size:26px}
+  .rc-clock{font-size:30px}
+}
+</style>
+</head>
+<body data-game="roll-call">
+<main class="alm-game rc" id="game">
+  <div class="rc-head">
+    <div class="rc-region" id="region">Roll Call</div>
+    <div class="rc-count" id="count" aria-live="off"></div>
+    <div class="rc-clock" id="clock" role="timer" aria-label="Time left">0:00</div>
+  </div>
+  <div class="rc-bar" id="bar"><i></i></div>
+  <div class="rc-body">
+    <div class="map-wrap rc-map" id="map">
+      <svg id="svg" role="img" aria-label="Map of the region"></svg>
+      <button class="ibtn rc-reset" id="reset" aria-label="Reset zoom" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <span class="rc-hint" id="hint">Pinch or scroll to zoom</span>
+    </div>
+    <div class="rc-side">
+      <div class="rc-entry">
+        <label class="sr" for="guess">Type a country name</label>
+        <input class="field" id="guess" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Type a country name" disabled>
+        <button class="btn" id="giveup" type="button" disabled>Give up</button>
+      </div>
+      <div class="rc-msg" id="msg" aria-live="polite"></div>
+      <div class="rc-tray" id="tray">
+        <button class="rc-trayhead" id="trayBtn" type="button" aria-expanded="false" aria-controls="list"><span id="trayName">Checklist</span><span class="lft" id="left"></span><span class="tg2"><span id="trayLbl">Show all</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></button>
+        <ol class="rc-list" id="list" aria-label="Countries to find"></ol>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "roll-call";
+const $ = id => document.getElementById(id);
+
+/* Regions: every country in countries.json belongs to exactly one. bbox = [west, south, east, north] view window, rot = centre longitude. */
+const REGIONS = [
+  {id:"sam", name:"South America", subs:["South America"], bbox:[-82,-56,-34,13]},
+  {id:"nca", name:"North and Central America", subs:["North America","Central America"], bbox:[-128,7,-60,57]},
+  {id:"car", name:"The Caribbean", subs:["Caribbean"], bbox:[-85.5,9.8,-59.2,27.2]},
+  {id:"wne", name:"Western and Northern Europe", subs:["Western Europe","Northern Europe"], bbox:[-25,41,32,71]},
+  {id:"sbe", name:"Southern Europe and the Balkans", subs:["Southern Europe","Southeast Europe"], bbox:[-10,34.4,35,48.4]},
+  {id:"cee", name:"Central and Eastern Europe", subs:["Central Europe","Eastern Europe"], bbox:[9,43,56,61]},
+  {id:"waf", name:"West Africa", subs:["Western Africa"], bbox:[-25.6,3.8,16.2,28]},
+  {id:"nma", name:"North and Central Africa", subs:["Northern Africa","Middle Africa"], bbox:[-18,-18.5,38,37.5]},
+  {id:"esa", name:"East and Southern Africa", subs:["Eastern Africa","Southern Africa"], bbox:[11,-35,58,18.5]},
+  {id:"mde", name:"The Middle East", subs:["Western Asia"], bbox:[25.5,11.8,60.5,43.8]},
+  {id:"sas", name:"South Asia", subs:["Southern Asia"], bbox:[43.5,-1,97.5,39.8]},
+  {id:"eca", name:"East and Central Asia", subs:["Eastern Asia","Central Asia"], bbox:[46,18,146,56]},
+  {id:"sea", name:"Southeast Asia", subs:["South-Eastern Asia"], bbox:[92,-11.5,141.5,28.5]},
+  {id:"oce", name:"Oceania", subs:["Australia and New Zealand","Melanesia","Micronesia","Polynesia"], bbox:[112,-48,190,15], rot:152}
+];
+const WORLD = {id:"world", name:"Whole world", world:true};
+const EXTRA = {FSM:["federated states of micronesia"],VCT:["saint vincent and the grenadines","st vincent and the grenadines"],KNA:["st kitts and nevis","st kitts nevis","saint kitts nevis"],
+  ATG:["antigua"],STP:["sao tome and principe","sao tome principe"],KOR:["republic of korea"],PRK:["dprk"],COD:["democratic republic of congo","congo drc","drc congo"],
+  COG:["congo republic"],PSE:["state of palestine","palestinian territories"],LAO:["lao","lao pdr"],CIV:["cote d ivoire"],BIH:["bosnia herzegovina"],GBR:["great britain"],
+  VAT:["vatican city state"],TLS:["timor leste"],MKD:["fyrom"]};
+const SHAPE_ALIAS = {"Somaliland":"706","N. Cyprus":"196"};
+
+let countries, idx, keys, world, byNum = {};
+let G = null;          // current game
+let proj, path, zoom, zt = d3ident();
+let pending = null, msgTimer = null, ticker = null, lastT = 0, lastSave = 0, giveArm = null;
+
+function d3ident(){ return {k:1, x:0, y:0, apply: p => p}; }
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const limitFor = (r, n) => r.world ? 900 : Math.min(240, n * 12);
+const letters = s => s.replace(/[^\p{L}]/gu, "").length;
+const HINT_COST = 20, HINT_MAX = 3, GOAL = .7;
+const goalOf = n => { let k = 0; while (k < n && Math.round(100 * k / n) < GOAL * 100) k++; return k; }; // same rule as the win check in finish()
+
+/* ---------- daily region: a seeded shuffle of all regions each 14-day cycle ---------- */
+function cyclePerm(c){ return A.shuffle(REGIONS.map(r => r.id), A.rng("roll-call:cycle:" + c)); }
+function dailyRegion(){
+  const d = A.day() - 1, n = REGIONS.length, c = Math.floor(d / n);
+  const perm = cyclePerm(c);
+  if (c > 0) { const prev = cyclePerm(c - 1); if (perm[0] === prev[n - 1]) [perm[0], perm[1]] = [perm[1], perm[0]]; }
+  return REGIONS.find(r => r.id === perm[((d % n) + n) % n]);
+}
+const regionById = id => id === "world" ? WORLD : REGIONS.find(r => r.id === id);
+const targetsOf = r => r.world ? countries.slice() : countries.filter(c => r.subs.includes(c.sub));
+
+/* ---------- help ---------- */
+A.help(SLUG, `<p>Name every country in today’s region before the clock runs out.</p>
+<ul><li>Just type. As soon as your text matches a country in the region it is ticked off and coloured in on the map. No need to press Enter.</li>
+<li>The list shows a blank for each country with its letter count:</li></ul>
+<div class="rc-demo"><span>_ _ _ _ _ (5)</span><span>_ _ _ _ _ &nbsp;_ _ _ _ _ _ _ (5,7)</span><b>Chile</b></div>
+<ul><li>Tap a blank shape on the map to see its entry in the list, or tap an entry to find it on the map.</li>
+<li>Common short forms work: <i>USA</i>, <i>UK</i>, <i>DRC</i>, <i>Ivory Coast</i>.</li>
+<li>You get 12 seconds per country, up to 4 minutes. Find 70% or more to win and keep your streak.</li>
+<li>On a phone, tap <b>Show all</b> to open the full checklist.</li>
+<li>Stuck? The lightbulb reveals the first letter of a country you haven’t named and shows it on the map. Each hint costs 20 seconds of clock, up to 3 a round.</li></ul>
+<p class="note">Practice lets you pick any region, or try the whole world in 15 minutes.</p>`);
+A.statsOpts[SLUG] = {buckets:["0-49","50-69","70-89","90-99","100"], bucketLabel: k => k + "%", distTitle:"Score distribution", scoreUnit:"%", showScore:true};
+const bucketOf = p => p >= 100 ? "100" : p >= 90 ? "90-99" : p >= 70 ? "70-89" : p >= 50 ? "50-69" : "0-49";
+
+/* ---------- map ---------- */
+const mapEl = $("map"), svgEl = $("svg");
+function drawMap(){
+  const w = Math.max(200, mapEl.clientWidth), h = Math.max(150, mapEl.clientHeight), r = G.region;
+  const svg = d3.select(svgEl).attr("viewBox", `0 0 ${w} ${h}`);
+  svg.selectAll("*").remove();
+  const pad = 8;
+  if (r.world) proj = d3.geoNaturalEarth1().fitExtent([[pad, pad], [w - pad, h - pad]], {type:"Sphere"});
+  else {
+    const [x0, y0, x1, y1] = r.bbox; proj = d3.geoMercator().rotate([-(r.rot || 0), 0]);
+    proj.fitExtent([[pad, pad], [w - pad, h - pad]], {type:"MultiPoint", coordinates:[[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1]]});
+  }
+  path = d3.geoPath(proj);
+  const zg = svg.append("g").attr("class", "zg");
+  const tset = new Set(G.targets.map(c => c.num));
+  const ctx = zg.append("g"), tg = zg.append("g");
+  world.features.forEach(f => {
+    const num = f.id != null ? String(f.id).padStart(3, "0") : SHAPE_ALIAS[f.properties && f.properties.name];
+    if (!num || !tset.has(num)) { ctx.append("path").attr("class", "land").attr("d", path(f)); return; }
+  });
+  G.areas = {};
+  G.targets.forEach(c => {
+    const fs = world.features.filter(f => (f.id != null ? String(f.id).padStart(3, "0") : SHAPE_ALIAS[f.properties && f.properties.name]) === c.num);
+    let area = 0;
+    fs.forEach(f => {
+      const polys = f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+      polys.forEach(p => { const g = {type:"Polygon", coordinates:p}, d = path(g); if (!d) return; area += path.area(g);
+        tg.append("path").attr("class", "tg").attr("data-c", c.code).attr("d", d).on("click", () => select(c.code, true)); });
+    });
+    G.areas[c.code] = area;
+  });
+  const ov = svg.append("g").attr("class", "ov");
+  G.small = G.targets.filter(c => G.areas[c.code] < (r.world ? 3 : 45));
+  ov.selectAll(".mk").data(G.small).enter().append("circle").attr("class", "mk").attr("data-c", c => c.code).attr("r", r.world ? 3 : 5);
+  ov.selectAll(".hit").data(G.small).enter().append("circle").attr("class", "hit").attr("r", 12).on("click", (e, c) => select(c.code, true));
+  ov.append("g").attr("class", "labels");
+  zoom = d3.zoom().scaleExtent([1, r.world ? 16 : 10]).translateExtent([[0, 0], [w, h]]).extent([[0, 0], [w, h]])
+    .on("zoom", e => { zt = e.transform; zg.attr("transform", zt); place(); $("reset").hidden = zt.k < 1.05; svg.classed("hidelabels", r.world && zt.k < 2.5); });
+  svg.call(zoom).on("dblclick.zoom", null);
+  if (zt.k !== 1) svg.call(zoom.transform, d3.zoomIdentity.translate(zt.x, zt.y).scale(zt.k)); else zt = d3.zoomIdentity;
+  svg.classed("hidelabels", r.world && zt.k < 2.5);
+  paintAll(); drawLabels(); place();
+  $("hint").hidden = G.over;
+}
+function pt(c){ const p = proj([c.lng, c.lat]); return p ? zt.apply(p) : [-99, -99]; }
+function place(){
+  d3.select(svgEl).selectAll(".mk,.hit").attr("cx", c => pt(c)[0]).attr("cy", c => pt(c)[1]);
+  const w = mapEl.clientWidth, h = mapEl.clientHeight;
+  d3.select(svgEl).selectAll(".lb").attr("x", c => Math.min(w - 40, Math.max(40, pt(c)[0]))).attr("y", c => Math.min(h - 8, Math.max(14, pt(c)[1] + (G.small.includes(c) ? -9 : 4))));
+}
+function drawLabels(){
+  if (!G.over) return;
+  const miss = G.targets.filter(c => !G.found.has(c.code));
+  const lg = d3.select(svgEl).select(".labels"); lg.selectAll("*").remove();
+  lg.selectAll(".lb").data(miss).enter().append("text").attr("class", "lb miss").text(c => c.n);
+  place();
+}
+const shapes = code => d3.select(svgEl).selectAll(`[data-c="${code}"]`).filter(function(){ return !this.classList.contains("hit"); });
+function paint(code, anim){
+  const s = shapes(code), on = G.found.has(code), miss = G.over && !on;
+  s.classed("on", on).classed("miss", miss).classed("hinted", G.hinted.includes(code));
+  if (anim) s.classed("pop", false).each(function(){ void this.getBoundingClientRect(); }).classed("pop", true);
+}
+function paintAll(){ G.targets.forEach(c => paint(c.code, false)); if (G.sel) shapes(G.sel).classed("sel", true); }
+$("reset").onclick = () => d3.select(svgEl).transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+
+/* ---------- checklist ---------- */
+const listEl = $("list");
+function blanks(name, reveal){
+  const words = name.split(/\s+/);
+  let first = !!reveal;
+  const b = words.map(wd => `<span class="w" aria-hidden="true">${[...wd].map(ch => { if (!/\p{L}/u.test(ch)) return `<em>${A.esc(ch)}</em>`; if (first) { first = false; return `<i class="r">${A.esc(ch.toUpperCase())}</i>`; } return "<i></i>"; }).join("")}</span>`).join("");
+  const counts = words.map(wd => wd.split("-").map(letters).join("-")).join(",");
+  return `<span class="bl">${b}</span><span class="ln">${reveal ? `<b>${A.esc(name[0].toUpperCase())}</b> ` : ""}(${counts})</span>`;
+}
+function itemHTML(c){
+  if (G.found.has(c.code)) return A.esc(c.n);
+  if (G.over) return A.esc(c.n);
+  return blanks(c.n, G.hinted.includes(c.code));
+}
+function drawList(){
+  const order = G.targets.slice().sort((a, b) => (G.region.world ? a.region.localeCompare(b.region) : 0) || letters(a.n) - letters(b.n) || a.n.localeCompare(b.n));
+  let html = "", grp = null;
+  order.forEach(c => {
+    if (G.region.world && c.region !== grp) { grp = c.region; html += `<li class="h" aria-hidden="true">${A.esc(grp)}</li>`; }
+    html += `<li data-c="${c.code}" tabindex="-1">${itemHTML(c)}</li>`;
+  });
+  listEl.innerHTML = html;
+  G.targets.forEach(c => fillItem(c.code, false));
+  listEl.querySelectorAll("li[data-c]").forEach(li => li.onclick = () => select(li.dataset.c, false));
+}
+function fillItem(code, anim){
+  const li = listEl.querySelector(`li[data-c="${code}"]`); if (!li) return;
+  const c = G.byCode[code], on = G.found.has(code), miss = G.over && !on;
+  li.innerHTML = itemHTML(c); li.classList.toggle("on", on); li.classList.toggle("miss", miss); li.classList.toggle("sel", G.sel === code); li.classList.toggle("hinted", G.hinted.includes(code));
+  li.setAttribute("aria-label", on ? c.n + ", found" : miss ? c.n + ", missed" : letters(c.n) + " letters" + (G.hinted.includes(code) ? ", starts with " + c.n[0] : "") + ", not found yet");
+  if (anim) { li.classList.remove("pop"); void li.offsetWidth; li.classList.add("pop"); }
+}
+function select(code, fromMap){
+  if (G.sel) { shapes(G.sel).classed("sel", false); const o = listEl.querySelector(`li[data-c="${G.sel}"]`); if (o) o.classList.remove("sel"); }
+  if (G.sel === code) { G.sel = null; offerHint(); return; }
+  G.sel = code; shapes(code).classed("sel", true).raise();
+  const li = listEl.querySelector(`li[data-c="${code}"]`);
+  if (li) { li.classList.add("sel"); const t = li.offsetTop - listEl.offsetTop; if (t < listEl.scrollTop || t + li.offsetHeight > listEl.scrollTop + listEl.clientHeight) listEl.scrollTop = t - listEl.clientHeight / 2 + li.offsetHeight / 2; }
+  A.sound("tap"); offerHint();
+  const c = G.byCode[code];
+  if (fromMap && !G.over && !G.found.has(code)) say(G.hinted.includes(code) ? `Starts with ${c.n[0]}, ${letters(c.n)} letters` : `That one has ${letters(c.n)} letters`);
+  else if (fromMap) say(c.n);
+}
+
+/* ---------- checklist tray (collapsible on phones) ---------- */
+function setTray(open){
+  $("tray").classList.toggle("open", open); $("map").parentElement.classList.toggle("listopen", open);
+  $("trayBtn").setAttribute("aria-expanded", open ? "true" : "false"); $("trayLbl").textContent = open ? "Show less" : "Show all";
+}
+$("trayBtn").onclick = () => { if (matchMedia("(min-width:860px)").matches) return; setTray(!$("tray").classList.contains("open")); A.sound("tap"); };
+
+/* ---------- typing ---------- */
+const input = $("guess"), msgEl = $("msg");
+function say(t, cls){ msgEl.textContent = t; msgEl.className = "rc-msg" + (cls ? " " + cls : ""); clearTimeout(msgTimer); msgTimer = setTimeout(() => { msgEl.textContent = ""; msgEl.className = "rc-msg"; }, 2600); }
+const isOpen = c => G.byCode[c.code] && !G.found.has(c.code);
+function extended(key, c, onlyOpen){
+  for (const k of keys) if (k.length > key.length && k.startsWith(key) && idx[k] !== c && (!onlyOpen || isOpen(idx[k]))) return true;
+  return false;
+}
+/* after a short form is accepted (e.g. "Antigua"), swallow the rest of the full name if the player keeps typing it */
+let carry = null;
+const namesOf = c => keys.filter(k => idx[k] === c);
+function swallow(){
+  if (!carry || !input.value) return false;
+  if (performance.now() - carry.t < 2500) {
+    const raw = carry.raw + input.value, comb = A.norm(raw), base = A.norm(carry.raw);
+    if (comb.length >= base.length && namesOf(carry.c).some(n => n.length > base.length && n.startsWith(comb))) { carry.raw = raw; carry.t = performance.now(); input.value = ""; return true; }
+  }
+  carry = null; return false;
+}
+function onType(){
+  clearTimeout(pending); input.classList.remove("bad"); if (!G || G.over) return;
+  if (swallow()) return;
+  const key = A.norm(input.value); if (!key) return;
+  const c = A.findCountry(idx, input.value);
+  if (c && isOpen(c) && !extended(key, c, true)) return accept(c);
+  if (c) pending = setTimeout(() => judge(false), 850);
+  /* a dead end: no country name starts like this, so say so instead of silently waiting */
+  else if (key.length >= 3 && !keys.some(k => k.startsWith(key))) pending = setTimeout(() => { if (!G.over && A.norm(input.value) === key) { input.classList.add("bad"); say(`No country name starts with “${input.value.trim()}”`); } }, 700);
+}
+function judge(enter){
+  clearTimeout(pending); if (!G || G.over) return;
+  const key = A.norm(input.value); if (!key) return;
+  const c = A.findCountry(idx, input.value);
+  if (!c) { if (enter) { shake(); say(`“${input.value.trim()}” isn’t a country name we know`); A.sound("bad"); input.value = ""; input.classList.remove("bad"); } return; }
+  if (isOpen(c)) return accept(c);
+  input.value = "";
+  if (G.found.has(c.code)) { say(`Already got ${c.n}`); A.sound("flip"); }
+  else { say(`${c.n} is not in this region`); shake(); A.sound("bad"); }
+}
+function shake(){ input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); }
+function accept(c){
+  carry = {c, raw: input.value, t: performance.now()};
+  G.found.add(c.code); input.value = ""; A.sound("good");
+  say(c.n, "good"); paint(c.code, true); fillItem(c.code, true); counts(); save(true);
+  if (G.mode === "daily" && G.found.size === goalOf(G.targets.length) && G.found.size < G.targets.length) setTimeout(() => { if (!G.over) say(`${c.n}. That’s ${Math.round(GOAL * 100)}%, a win. Keep going!`, "good"); }, 10);
+  if (G.sel === c.code || hintTarget() === null) offerHint();
+  if (G.found.size === G.targets.length) finish(false);
+}
+input.addEventListener("input", onType);
+input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); judge(true); } });
+
+/* ---------- clock ---------- */
+function counts(){
+  const goal = goalOf(G.targets.length), need = goal - G.found.size;
+  $("count").innerHTML = `<b>${G.found.size}</b>/${G.targets.length}`;
+  const togo = G.targets.length - G.found.size;
+  $("left").textContent = G.over ? `${G.found.size} of ${G.targets.length} found` : !togo ? "All found" : `${togo} to go` + (G.mode !== "daily" ? "" : need > 0 ? `, ${need} more to win` : ", already a win");
+  const left = Math.max(0, G.limit - G.elapsed), low = left <= 15 && !G.over;
+  $("clock").textContent = fmt(Math.ceil(left - 1e-6)); $("clock").classList.toggle("low", low); $("bar").classList.toggle("low", low);
+  $("bar").firstElementChild.style.transform = `scaleX(${left / G.limit})`;
+}
+function tick(){
+  if (!G || G.over) return;
+  const now = performance.now(); G.elapsed += Math.min(2, (now - lastT) / 1000); lastT = now;
+  if (G.elapsed >= G.limit) { G.elapsed = G.limit; counts(); return finish(false); }
+  counts(); if (now - lastSave > 2000) save(true);
+  if (hintOn && G.limit - G.elapsed < HINT_COST + 5) offerHint();
+}
+function startClock(){ clearInterval(ticker); lastT = performance.now(); ticker = setInterval(tick, 200); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) save(true); else lastT = performance.now(); });
+window.addEventListener("pagehide", () => save(true));
+
+/* ---------- game flow ---------- */
+function save(quiet){
+  if (!G || G.mode !== "daily") return; lastSave = performance.now();
+  A.saveState(SLUG, {region: G.region.id, found: [...G.found], elapsed: Math.round(G.elapsed * 10) / 10, over: G.over, gaveUp: G.gaveUp, hinted: G.hinted});
+}
+function setup(mode, region, saved){
+  clearInterval(ticker); clearTimeout(pending);
+  const t = targetsOf(region);
+  G = {mode, region, targets: t, byCode: Object.fromEntries(t.map(c => [c.code, c])), found: new Set(saved ? saved.found : []),
+    elapsed: saved ? saved.elapsed : 0, limit: limitFor(region, t.length), over: saved ? !!saved.over : false, gaveUp: saved ? !!saved.gaveUp : false, sel: null,
+    hinted: saved && Array.isArray(saved.hinted) ? saved.hinted.filter(c => t.some(x => x.code === c)) : []};
+  zt = d3.zoomIdentity;
+  $("region").innerHTML = A.esc(region.name) + (mode === "practice" ? "<small>Practice</small>" : "");
+  $("trayName").textContent = mode === "practice" ? "Practice" : "Checklist";
+  drawList(); drawMap(); counts(); setControls(); input.value = ""; msgEl.textContent = "";
+  offerHint();
+}
+/* ---------- hints: first letter of an unnamed country, shown on the map; costs clock time ---------- */
+let hintOn = false;
+function hintTarget(){
+  const open = G.targets.filter(c => !G.found.has(c.code) && !G.hinted.includes(c.code));
+  if (G.sel && open.some(c => c.code === G.sel)) return G.byCode[G.sel];
+  return open.sort((a, b) => (b.pop || 0) - (a.pop || 0))[0] || null;
+}
+function offerHint(){
+  const left = HINT_MAX - G.hinted.length;
+  hintOn = !!(G && !G.over && left > 0 && hintTarget() && G.limit - G.elapsed >= HINT_COST + 5);
+  if (!hintOn) { A.hint(G && !G.over && left <= 0 ? {label: "Reveal the first letter of a country you haven’t named", left: 0, use(){}} : null); return; }
+  A.hint({label: G.sel && !G.found.has(G.sel) && !G.hinted.includes(G.sel) ? "Reveal the first letter of the country you selected" : "Reveal the first letter of a country you haven’t named and show it on the map",
+    cost: `Costs ${HINT_COST} seconds of clock`, left, counts: G.mode === "daily", use: useHint});
+}
+function useHint(){
+  if (!G || G.over) return;
+  const c = hintTarget(); if (!c) return;
+  G.hinted.push(c.code); G.elapsed = Math.min(G.limit - 1, G.elapsed + HINT_COST); lastT = performance.now();
+  paint(c.code, true); fillItem(c.code, true);
+  if (G.sel !== c.code) select(c.code, false);
+  counts(); save(true); offerHint();
+  say(`Starts with ${c.n[0]}, ${letters(c.n)} letters`);
+  setTimeout(() => input.focus({preventScroll: true}), 60);
+}
+function setControls(){
+  const gb = $("giveup");
+  input.disabled = G.over; gb.disabled = false; gb.classList.remove("armed");
+  gb.textContent = G.over ? "Practice" : "Give up";
+  input.placeholder = G.over ? (G.mode === "daily" ? (A.archive ? "Puzzle finished" : "Done for today") : "Round over") : "Type a country name";
+}
+function play(mode, region, saved){
+  setup(mode, region, saved);
+  if (!G.over) { startClock(); setTimeout(() => input.focus({preventScroll: true}), 300); if (mode === "daily") save(true); }
+}
+$("giveup").onclick = () => {
+  const gb = $("giveup");
+  if (!G) return;
+  if (G.over) return picker();
+  if (!gb.classList.contains("armed")) { gb.classList.add("armed"); gb.textContent = "Confirm"; say("Tap Confirm to end the round and see the answers"); clearTimeout(giveArm); giveArm = setTimeout(() => { if (!G.over) { gb.classList.remove("armed"); gb.textContent = "Give up"; } }, 3000); return; }
+  clearTimeout(giveArm); finish(true);
+};
+function finish(gaveUp){
+  if (G.over) return;
+  clearInterval(ticker); clearTimeout(pending);
+  G.over = true; G.gaveUp = gaveUp; input.value = ""; input.blur(); A.hint(null); hintOn = false;
+  const n = G.found.size, total = G.targets.length, all = n === total;
+  if (all) { A.sound("win"); say("Every one. Well done!", "good"); }
+  else { A.sound(gaveUp ? "flip" : "bad"); say(gaveUp ? "The ones you missed are in red" : "Time is up. The ones you missed are in red"); }
+  $("reset").click();
+  G.targets.forEach(c => { paint(c.code, false); fillItem(c.code, false); });
+  drawLabels(); counts(); setControls(); $("hint").hidden = true;
+  if (G.mode === "daily") {
+    save(true);
+    const pct = Math.round(100 * n / total);
+    A.record(SLUG, {won: pct >= 70, score: pct, bucket: bucketOf(pct), detail: {r: G.region.id, f: n, t: total, s: Math.round(G.elapsed), h: G.hinted.length}});
+    setTimeout(showResults, all ? 1300 : 2300);
+  } else setTimeout(practiceEnd, all ? 1300 : 2300);
+}
+function summary(){
+  const n = G.found.size, total = G.targets.length, pct = Math.round(100 * n / total);
+  const missed = G.targets.filter(c => !G.found.has(c.code)).map(c => c.n).sort();
+  const extra = recapMap() + (missed.length ? `<p class="rc-missed">Missed: <b>${missed.slice(0, 40).map(A.esc).join(", ")}${missed.length > 40 ? ` and ${missed.length - 40} more` : ""}</b></p>` : `<p class="rc-missed">You named every country.</p>`);
+  return {n, total, pct, extra, title: pct === 100 ? "Full house" : pct >= 90 ? "Superb" : pct >= 70 ? "Well done" : G.gaveUp ? (A.archive ? "Better luck next time" : "Better luck tomorrow") : "Time’s up"};
+}
+/* a small static map of the region for the results card: found in the game colour, missed in red */
+function recapMap(){
+  try {
+    const r = G.region, W = 440, H = r.world ? 230 : 280, pad = 6;
+    let pj;
+    if (r.world) pj = d3.geoNaturalEarth1().fitExtent([[pad, pad], [W - pad, H - pad]], {type:"Sphere"});
+    else { const [x0, y0, x1, y1] = r.bbox; pj = d3.geoMercator().rotate([-(r.rot || 0), 0]).fitExtent([[pad, pad], [W - pad, H - pad]], {type:"MultiPoint", coordinates:[[x0, y0], [x1, y0], [x0, y1], [x1, y1], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1]]}); }
+    pj.clipExtent([[0, 0], [W, H]]);
+    const pa = d3.geoPath(pj), tset = {}; G.targets.forEach(c => tset[c.num] = c);
+    let land = "", tg = "";
+    world.features.forEach(f => {
+      const num = f.id != null ? String(f.id).padStart(3, "0") : SHAPE_ALIAS[f.properties && f.properties.name];
+      const d = pa(f); if (!d) return;
+      const c = num && tset[num];
+      if (c) tg += `<path class="${G.found.has(c.code) ? "on" : "miss"}" d="${d}"/>`; else land += `<path class="land" d="${d}"/>`;
+    });
+    const dots = (G.small || []).map(c => { const p = pj([c.lng, c.lat]); return p ? `<circle class="${G.found.has(c.code) ? "on" : "miss"}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r.world ? 2.2 : 3.6}"/>` : ""; }).join("");
+    const n = G.found.size, m = G.targets.length - n;
+    return `<div class="rc-recap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${A.esc(r.name)}: ${n} found, ${m} missed">${land}${tg}${dots}</svg></div><div class="rc-key" aria-hidden="true"><span><i class="k1"></i>Found ${n}</span>${m ? `<span><i class="k2"></i>Missed ${m}</span>` : ""}</div>`;
+  } catch (e) { return ""; }
+}
+function shareText(){
+  const s = summary(), order = [...listEl.querySelectorAll("li[data-c]")].map(li => G.found.has(li.dataset.c) ? "🟩" : "⬜");
+  const rows = []; const per = order.length > 13 ? Math.ceil(order.length / 2) : order.length;
+  for (let i = 0; i < order.length; i += per) rows.push(order.slice(i, i + per).join(""));
+  const h = G.hinted.length;
+  return `Roll Call No. ${A.day()}\n${G.region.name} ${s.n}/${s.total} in ${fmt(G.elapsed)}${h ? " " + "💡".repeat(h) : ""}\n${rows.join("\n")}`;
+}
+function showResults(){
+  const s = summary();
+  const h = G.hinted.length;
+  A.results({title: s.title, big: `${s.n}/${s.total}`, sub: `${s.pct}% of ${G.region.name} in ${fmt(G.elapsed)}${h ? `, including ${h * HINT_COST} seconds spent on hints` : ""}`, shareText: shareText(), extra: s.extra, slug: SLUG});
+}
+function practiceEnd(){
+  const s = summary();
+  const m = A.modal({title: s.title, body: `<div class="res-big">${s.n}/${s.total}</div><p class="res-sub">${s.pct}% of ${A.esc(G.region.name)} in ${fmt(G.elapsed)}</p>${s.extra}
+    <div class="row center" style="margin-top:16px"><button class="btn primary" data-again>Play again</button><button class="btn" data-other>Other region</button></div>`});
+  m.body.querySelector("[data-again]").onclick = () => { const r = G.region; m.close(true); play("practice", r); };
+  m.body.querySelector("[data-other]").onclick = () => { m.close(true); picker(); };
+}
+function picker(){
+  let chosen = false;
+  const body = `<p class="note" style="text-align:left">Pick a region. Practice rounds don’t count toward your stats.</p><div class="rc-pick">${REGIONS.map(r => { const n = targetsOf(r).length; return `<button class="btn" data-r="${r.id}">${A.esc(r.name)}<span>${n} countries in ${fmt(limitFor(r, n))}</span></button>`; }).join("")}
+    <button class="btn world" data-r="world">Whole world<span>${countries.length} countries in 15:00</span></button></div>`;
+  const m = A.modal({title: "Practice", body, onClose: () => { if (!chosen && !G) splash(); }});
+  m.body.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { chosen = true; m.close(true); play("practice", regionById(b.dataset.r)); });
+}
+function finishedBoard(){
+  const st = A.loadState(SLUG), rec = A.result(SLUG);
+  const r = regionById((st && st.region) || (rec && rec.detail && rec.detail.r) || dailyRegion().id) || dailyRegion();
+  setup("daily", r, st ? {...st, over: true} : {found: [], elapsed: rec && rec.detail ? rec.detail.s || 0 : 0, over: true});
+  drawLabels(); showResults();
+}
+function splash(){
+  const r = dailyRegion(), n = targetsOf(r).length;
+  A.splash({
+    subtitle: `${A.archive ? "No. " + A.day() : "Today"}: ${r.name}. Name all ${n} countries in ${fmt(limitFor(r, n))}.`,
+    onPlay: () => { const st = A.loadState(SLUG); if (st && st.region === r.id) play("daily", r, st); else play("daily", r); },
+    onPractice: picker,
+    onResults: finishedBoard
+  });
+}
+
+/* ---------- resize ---------- */
+let rs = null, lastW = 0, lastH = 0;
+new ResizeObserver(() => { const w = mapEl.clientWidth, h = mapEl.clientHeight; if (!G || (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 2)) return; lastW = w; lastH = h;
+  clearTimeout(rs); rs = setTimeout(() => { zt = d3.zoomIdentity; drawMap(); }, 120); }).observe(mapEl);
+
+/* ---------- test hook ---------- */
+window.__test = {
+  state: () => G && ({mode: G.mode, region: G.region.id, name: G.region.name, targets: G.targets.map(c => c.n), found: [...G.found], over: G.over, elapsed: G.elapsed, limit: G.limit, hinted: G.hinted.slice()}),
+  daily: () => dailyRegion().id
+};
+
+/* ---------- boot ---------- */
+Promise.all([A.data("countries.json"), A.world("50m")]).then(([cs, wd]) => {
+  countries = cs; world = wd;
+  idx = A.countryIndex(countries);
+  countries.forEach(c => (EXTRA[c.code] || []).forEach(a => idx[A.norm(a)] = c));
+  keys = Object.keys(idx);
+  splash();
+}).catch(e => { console.error(e); $("msg").textContent = "Could not load the map. Please reload."; });
+})();
+</script>
+</body>
+</html>

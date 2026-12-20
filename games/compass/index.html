@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aim across the map from one city to another, then guess how far. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/compass/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Compass · Inkling">
+<meta property="og:description" content="Aim across the map from one city to another, then guess how far. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Compass · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.alm-game.cp{height:calc(100vh - 58px);height:calc(100dvh - 58px);padding:10px 14px 12px;gap:8px;overflow:hidden;max-width:620px}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;flex:none}
+.cp-pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.cp-pips li{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,color .25s}
+.cp-pips li.now{border:2px solid var(--ink);color:var(--ink)}
+.cp-pips li.s-good{background:var(--good);border-color:var(--good);color:#fff}
+.cp-pips li.s-near{background:var(--near);border-color:var(--near);color:#121212}
+.cp-pips li.s-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.cp-pips li.pop{animation:pop .25s}
+.cp-total{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cp-total b{font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.cp-total .chip{margin-right:4px;background:var(--game);border-color:transparent;color:#121212}
+.cp-q{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:0;align-items:baseline;line-height:1.15}
+.cp-q .k{font-size:14px;font-weight:600;color:var(--muted);text-align:right}
+.cp-q .c{font-family:var(--display);font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cp-q .c small{font-family:var(--body);font-size:14px;font-weight:600;color:var(--muted);margin-left:7px}
+.cp-q .c .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:2px;border:2px solid var(--ink)}
+.cp-q .c .dot.a{background:var(--ink)}
+.cp-q .c .dot.b{background:var(--game)}
+.cp-q.pop .c{animation:cpIn .3s ease-out}
+@keyframes cpIn{from{opacity:0;transform:translateX(8px)}}
+/* the map */
+.cp-mapbox{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.cp-map{display:block;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;outline:none;max-width:100%}
+.cp-map:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cp-map.done{cursor:default}
+.cp-sea{fill:var(--soft)}
+@supports (color:color-mix(in srgb,red,blue)){.cp-sea{fill:color-mix(in srgb,var(--game) 28%,var(--bg))}}
+.cp-map .land{vector-effect:non-scaling-stroke;stroke-width:.6}
+.cp-grat{fill:none;stroke:var(--ink);stroke-opacity:.08;stroke-width:1;vector-effect:non-scaling-stroke}
+.cp-frame{fill:none;stroke:var(--line);stroke-width:1}
+.cp-quad{fill:var(--game);opacity:.55}
+.cp-quadl{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3;opacity:.7}
+.cp-band{fill:var(--game);fill-opacity:.6;fill-rule:evenodd;stroke:var(--ink);stroke-opacity:.6;stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.cp-arrow{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.cp-halo{fill:none;stroke:var(--bg);stroke-width:6;stroke-linecap:round;stroke-opacity:.75}
+.cp-head{fill:var(--ink);stroke:var(--bg);stroke-width:1.2;stroke-linejoin:round}
+.cp-yours{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;stroke-linecap:round;opacity:.75}
+.cp-yhead{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round;opacity:.85}
+.cp-miss{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:1.5 3.5;stroke-linecap:round;opacity:.6}
+.cp-route{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round}
+.cp-wedge{fill:var(--game);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;fill-opacity:.85}
+.cp-bpt{fill:var(--game);stroke:var(--ink);stroke-width:2.2}
+.cp-apt{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.cp-lab{font-family:var(--body);font-weight:700;font-size:12.5px;fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.cp-in{transform-box:fill-box;transform-origin:center;animation:cpGrow .38s cubic-bezier(.3,1.6,.6,1) both}
+.cp-fade{animation:cpFade .35s ease-out both}
+@keyframes cpGrow{from{transform:scale(.2);opacity:0}}
+@keyframes cpFade{from{opacity:0}}
+.cp-note{flex:none;min-height:36px;font-size:14px;color:var(--muted);text-align:center;line-height:1.3;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.cp-note b{color:var(--ink)}
+/* controls */
+.cp-ctrl [hidden]{display:none!important}
+.cp-ctrl{flex:none;display:flex;flex-direction:column;gap:6px}
+.cp-steps{display:grid;grid-template-columns:repeat(2,minmax(44px,58px)) 1fr repeat(2,minmax(44px,58px));gap:6px;align-items:center}
+.cp-steps button{height:42px;border:1.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:0;font-variant-numeric:tabular-nums;transition:transform .08s}
+.cp-steps button:hover{background:var(--soft)}
+.cp-steps button:active{transform:scale(.95)}
+.cp-steps button:disabled{opacity:.35;cursor:default}
+.cp-read{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1;min-width:0}
+.cp-read svg{width:34px;height:34px;flex:none}
+.cp-read b{font-family:var(--display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.cp-read span{font-size:13px;font-weight:700;color:var(--muted)}
+.cp-rose circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.cp-rose .tk{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.cp-rose .nd{fill:var(--ink)}
+.cp-rose .nd2{fill:var(--bg);stroke:var(--ink);stroke-width:1}
+.cp-rose .nn{font-family:var(--body);font-weight:800;font-size:7px;fill:var(--ink);text-anchor:middle}
+.cp-rose.off .nd,.cp-rose.off .nd2{opacity:0}
+.cp-dist{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px}
+.cp-dist label{font-size:14px;font-weight:600;color:var(--muted)}
+.cp-dist label small{font-size:12px;font-weight:600;margin-left:4px}
+.cp-dist output small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin:0 10px 0 6px}
+.cp-dist output .p{font-family:var(--body);font-size:14px;font-weight:800;border-radius:3px;padding:1px 7px;vertical-align:3px}
+.cp-dist output{font-family:var(--display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;grid-column:3}
+.cp-track{grid-column:1/4;position:relative;height:34px}
+.cp-kband{position:absolute;top:12px;height:10px;background:var(--game);border-radius:3px;pointer-events:none;display:none}
+.cp-kband.on{display:block}
+.cp-true{position:absolute;top:-2px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--ink);transform:translateX(-7px);display:none;pointer-events:none}
+.cp-true.on{display:block}
+.cp-range{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:34px;margin:0;background:transparent;cursor:pointer;touch-action:none}
+.cp-range:focus{outline:none}
+.cp-range:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.cp-range::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+.cp-range::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+.cp-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink);margin-top:-11px}
+.cp-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.cp-range:disabled{cursor:default}
+.cp-scale{grid-column:1/4;position:relative;height:14px;margin-top:-6px;font-size:11px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.cp-scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cp-scale span:first-child{transform:none}
+.cp-scale span:last-child{transform:translateX(-100%)}
+.cp-res{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:baseline;font-size:14px;min-height:42px}
+.cp-res .l{color:var(--muted);font-weight:600}
+.cp-res .v{font-family:var(--display);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp-res .v small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
+.cp-res .p{font-weight:800;border-radius:3px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.tag.s-good{background:var(--good);color:#fff}.tag.s-near{background:var(--near);color:#121212}.tag.s-bad{background:var(--bad);color:#fff}
+.cp-bar{flex:none;display:flex;gap:8px;justify-content:center}
+.cp-bar .btn{flex:1;max-width:260px}
+/* results */
+.cp-recap{display:block;width:100%;height:auto;margin:12px 0 2px;border-radius:6px}
+.cp-recap .land{stroke-width:.5;vector-effect:non-scaling-stroke}
+.cp-list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.cp-list li{display:grid;grid-template-columns:20px 1fr auto 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cp-list .n{font-weight:700;color:var(--muted)}
+.cp-list .c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.cp-list .c small{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.cp-list .k{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;font-size:13px;line-height:1.25}
+.cp-list .p{font-weight:800;text-align:center;border-radius:3px;font-variant-numeric:tabular-nums;padding:1px 0}
+.cp-num{font-family:var(--body);font-weight:800;font-size:10px;text-anchor:middle;pointer-events:none}
+.cp-help-ex{display:flex;gap:14px;align-items:center;margin:6px 0 12px}
+.cp-help-ex svg{width:120px;height:84px;flex:none;border-radius:4px}
+.cp-help-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.cp-help-tbl td{padding:4px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cp-help-tbl td:last-child{text-align:right;font-weight:700}
+@media (max-width:520px){.cp-steps{grid-template-columns:repeat(2,46px) 1fr repeat(2,46px);gap:5px}.cp-read{gap:6px}.cp-read b{font-size:26px}.cp-read svg{width:30px;height:30px}.cp-ctrl.done .cp-dist label small{display:none}}
+@media (max-width:380px){.cp-q .c{font-size:21px}.cp-read b{font-size:24px}.cp-read svg{width:28px;height:28px}}
+@media (max-height:660px){.cp-note{min-height:20px;font-size:13px}.cp-q .c{font-size:21px}}
+</style>
+</head>
+<body data-game="compass">
+<main class="alm-game cp" id="game">
+  <div class="cp-top">
+    <ol class="cp-pips" id="pips" aria-label="Rounds"></ol>
+    <div class="cp-total"><span id="mode"></span>Total <b id="total">0</b><span>/ 500</span></div>
+  </div>
+  <div class="cp-q" id="q" aria-live="polite">
+    <span class="k">From</span><span class="c" id="ca">&nbsp;</span>
+    <span class="k">to</span><span class="c" id="cb">&nbsp;</span>
+  </div>
+  <div class="cp-mapbox" id="box">
+    <svg class="cp-map" id="map" tabindex="0" role="slider" aria-label="World map. Drag from the first city to aim. Left and right arrow keys turn the arrow by 1 degree, with Shift by 10; up and down change the distance." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+      <g id="world"></g><g id="ov"></g>
+    </svg>
+  </div>
+  <div class="cp-note" id="note" aria-live="polite"></div>
+  <div class="cp-ctrl" id="ctrl">
+    <div class="cp-steps" id="steps">
+      <button type="button" data-d="-10" aria-label="Turn 10 degrees anticlockwise">−10°</button>
+      <button type="button" data-d="-1" aria-label="Turn 1 degree anticlockwise">−1°</button>
+      <div class="cp-read" id="read" aria-hidden="true"></div>
+      <button type="button" data-d="1" aria-label="Turn 1 degree clockwise">+1°</button>
+      <button type="button" data-d="10" aria-label="Turn 10 degrees clockwise">+10°</button>
+    </div>
+    <div class="cp-res" id="dirres" hidden></div>
+    <div class="cp-dist">
+      <label for="km">Distance<small>as the crow flies</small></label>
+      <output id="kmout" for="km">&nbsp;</output>
+      <div class="cp-track"><div class="cp-kband" id="kband"></div><input class="cp-range" id="km" type="range" min="0" max="1000" step="1" value="500"><div class="cp-true" id="truek"></div></div>
+      <div class="cp-scale" id="scale" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="cp-bar" id="bar"><button class="btn primary" id="go" type="button" disabled>Check</button></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "compass", ROUNDS = 5, SAVE_V = 2;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- cities: well-known places ---------- */
+const CITY_NAMES = ["London","Paris","Berlin","Madrid","Rome","Moscow","Istanbul","Athens","Stockholm","Lisbon","Reykjavík","Oslo","Warsaw","Vienna","Dublin","Helsinki","Saint Petersburg","Amsterdam","Prague","Kyiv","Edinburgh",
+  "Cairo","Lagos","Nairobi","Johannesburg","Cape Town","Casablanca","Dakar","Addis Ababa","Kinshasa","Algiers","Khartoum","Dar es Salaam","Antananarivo","Accra",
+  "Tokyo","Beijing","Shanghai","Seoul","Singapore","Bangkok","Mumbai","New Delhi","Karachi","Dubai","Tehran","Riyadh","Jakarta","Manila","Ho Chi Minh City","Dhaka","Kolkata","Tashkent","Ulan Bator","Almaty","Kathmandu","Kabul","Baghdad","Taipei","Osaka","Hanoi","Kuala Lumpur","Novosibirsk","Vladivostok",
+  "New York City","Los Angeles","Chicago","Toronto","Vancouver","Mexico City","Havana","Lima","Bogotá","Buenos Aires","São Paulo","Rio de Janeiro","Santiago","Caracas","Miami","Houston","Seattle","Quito","San Francisco","Washington, D.C.","Montréal","Denver",
+  "Sydney","Melbourne","Perth","Auckland","Port Moresby","Wellington","Brisbane"];
+const SHOW = {"Ulan Bator": "Ulaanbaatar"};
+
+/* ---------- the flat map: Mercator from 60°S to 84°N ----------
+   Unit coordinates: x runs 0..1 across the map, y runs down from 84°N, in map widths.
+   A straight line on this map keeps one compass heading (a rhumb line), so its angle is the answer. */
+const rad = Math.PI / 180, TAU = 2 * Math.PI;
+const merc = lat => Math.log(Math.tan(Math.PI / 4 + lat * rad / 2));
+const YN = merc(84), YS = -merc(-60), UH = (YN + YS) / TAU;    /* UH: map height in map widths */
+const toU = ll => [(ll[0] + 180) / 360, (YN - merc(ll[1])) / TAU];
+const fromU = u => [u[0] * 360 - 180, (2 * Math.atan(Math.exp(YN - u[1] * TAU)) - Math.PI / 2) / rad];
+const angOf = (p, q) => (Math.atan2(q[0] - p[0], -(q[1] - p[1])) / rad + 360) % 360;
+const angDiff = (x, y) => { const d = Math.abs(((x - y) % 360 + 360) % 360); return d > 180 ? 360 - d : d; };
+const kmLL = (a, b) => A.km({lng: a[0], lat: a[1]}, {lng: b[0], lat: b[1]});
+const POINTS16 = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+const WORDS16 = ["north","north-north-east","north-east","east-north-east","east","east-south-east","south-east","south-south-east","south","south-south-west","south-west","west-south-west","west","west-north-west","north-west","north-north-west"];
+const pt16 = d => Math.round(d / 22.5) % 16;
+const QUADS = ["north-east", "south-east", "south-west", "north-west"];
+
+/* the point along the arrow at deg whose crow-flies distance from a is km (stops at the map edge) */
+function along(a, deg, km) {
+  const p = toU(a), dx = Math.sin(deg * rad), dy = -Math.cos(deg * rad);
+  const ts = [dx > 1e-9 ? (1 - p[0]) / dx : dx < -1e-9 ? -p[0] / dx : Infinity, dy > 1e-9 ? (UH - p[1]) / dy : dy < -1e-9 ? -p[1] / dy : Infinity];
+  const tmax = Math.min(...ts) * .995, N = 260;
+  let prev = {u: p, km: 0};
+  for (let i = 1; i <= N; i++) {
+    const t = tmax * i / N, u = [p[0] + dx * t, p[1] + dy * t], k = kmLL(a, fromU(u));
+    if (k >= km) { const f = (km - prev.km) / (k - prev.km || 1), uu = [prev.u[0] + (u[0] - prev.u[0]) * f, prev.u[1] + (u[1] - prev.u[1]) * f]; return {u: uu, km}; }
+    if (k < prev.km) break;
+    prev = {u, km: k};
+  }
+  return prev;
+}
+
+/* ---------- scoring ---------- */
+const dirPts = e => e <= 2 ? 60 : e >= 90 ? 0 : Math.round(60 * Math.pow(1 - (e - 2) / 88, 1.5));
+const LN25 = Math.log(2.5);
+const distPts = (g, t) => { const r = Math.abs(Math.log(Math.max(g, 1) / t)); return r <= .05 ? 40 : r >= LN25 ? 0 : Math.round(40 * (1 - (r - .05) / (LN25 - .05))); };
+const HINT_COST = [15, 10];
+const tier = p => p >= 80 ? "good" : p >= 50 ? "near" : "bad";
+const bucketOf = t => t >= 450 ? "450-500" : t >= 400 ? "400-449" : t >= 300 ? "300-399" : t >= 200 ? "200-299" : "0-199";
+
+/* ---------- distance slider: log scale from 200 to 20,000 km ---------- */
+const KMIN = 200, KMAX = 20000, LR = Math.log(KMAX / KMIN);
+const vToKm = v => { const k = KMIN * Math.exp(LR * v / 1000); return k < 2000 ? Math.round(k / 50) * 50 : k < 10000 ? Math.round(k / 100) * 100 : Math.round(k / 250) * 250; };
+const kmToV = k => Math.round(1000 * Math.log(Math.max(KMIN, Math.min(KMAX, k)) / KMIN) / LR);
+const pct = k => (100 * Math.log(Math.max(KMIN, Math.min(KMAX, k)) / KMIN) / LR);
+const fmt = k => A.num(k);
+const fmtKm = k => fmt(k < 1000 ? Math.round(k / 10) * 10 : Math.round(k / 50) * 50);
+
+/* ---------- daily pairs ---------- */
+let CITIES = [], COUNTRY = {}, PAIRS = null;
+function prep(cities, countries) {
+  countries.forEach(c => COUNTRY[c.code] = c);
+  CITIES = CITY_NAMES.map(n => { const c = cities.find(x => x.n === n); return c && {name: SHOW[n] || n, c: c.c, lat: c.lat, lng: c.lng, ll: [c.lng, c.lat]}; }).filter(Boolean);
+  PAIRS = {easy: [], mid: [], long: [], ew: [], ns: []};
+  for (let i = 0; i < CITIES.length; i++) for (let j = 0; j < CITIES.length; j++) {
+    const a = CITIES[i], b = CITIES[j]; if (i === j || a.c === b.c) continue;
+    const dl = b.lng - a.lng; if (Math.abs(dl) > 150) continue;        /* the line never needs to wrap round the map */
+    const pa = toU(a.ll), pb = toU(b.ll); if (Math.hypot(pb[0] - pa[0], pb[1] - pa[1]) < .1) continue;   /* long enough to see */
+    const d = A.km(a, b), p = [i, j];
+    const ew = Math.abs(b.lat - a.lat) <= 2.5 && d >= 3500 && d <= 14000, ns = Math.abs(dl) <= 4 && d >= 3000;
+    if (ew) PAIRS.ew.push(p);
+    if (ns) PAIRS.ns.push(p);
+    if (ew || ns) continue;
+    if (d >= 2000 && d <= 6500) PAIRS.easy.push(p);
+    if (d >= 5000 && d <= 10000) PAIRS.mid.push(p);
+    if (d >= 9000 && d <= 14000) PAIRS.long.push(p);   /* not near-antipodal */
+  }
+}
+/* a warm-up, a middling one, a "due south / due east" surprise, a long one, then a surprise or a middling one */
+function makeSet(r) {
+  const used = new Set(), out = [], tw = r() < .5 ? ["ns", "ew"] : ["ew", "ns"];
+  ["easy", "mid", tw[0], "long", r() < .5 ? tw[1] : "mid"].forEach(kind => {
+    const list = PAIRS[kind].filter(([i, j]) => !used.has(i) && !used.has(j));
+    const p = A.pick(list, r); used.add(p[0]); used.add(p[1]); out.push(p);
+  });
+  return out;
+}
+const cname = c => COUNTRY[c.c] ? COUNTRY[c.c].n : "";
+function truth(p) { const a = CITIES[p[0]], b = CITIES[p[1]]; return {a, b, deg: angOf(toU(a.ll), toU(b.ll)), km: A.km(a, b)}; }
+
+/* ---------- state ---------- */
+let G = null;   /* {mode, set, rounds:[{deg, km, ll, h}], cur:{deg, want, km, ll, h}, idx, phase} */
+function roundScore(i) {
+  const r = G.rounds[i], t = truth(G.set[i]), e = angDiff(r.deg, t.deg), dp = dirPts(e), kp = distPts(r.km, t.km);
+  const cost = (r.h >= 1 ? HINT_COST[0] : 0) + (r.h >= 2 ? HINT_COST[1] : 0);
+  return {t, e, dp, kp, cost, p: Math.max(0, dp + kp - cost)};
+}
+const total = () => G.rounds.reduce((s, _, i) => s + roundScore(i).p, 0);
+function save() { if (G.mode === "daily") A.saveState(SLUG, {v: SAVE_V, rounds: G.rounds, h: G.cur.h}); }
+/* saves from the old compass-dial version (no v) are dropped: their rounds belong to different pairs */
+function validSave(s) {
+  if (!s || s.v !== SAVE_V || !Array.isArray(s.rounds)) return null;
+  const ok = s.rounds.every(r => r && isFinite(r.deg) && isFinite(r.km) && Array.isArray(r.ll) && r.ll.length === 2 && r.ll.every(isFinite));
+  return ok ? s : null;
+}
+
+/* ---------- map drawing ---------- */
+const svg = $("map"), NS = "http://www.w3.org/2000/svg";
+let world = null, MW = 0, MH = 0, V = {k: 1, x: 0, y: 0};
+const f1 = n => n.toFixed(1);
+const S = u => [u[0] * MW * V.k + V.x, u[1] * MW * V.k + V.y];     /* unit -> screen */
+function layout() {
+  const box = $("box"), bw = box.clientWidth, bh = box.clientHeight;
+  if (!bw || !bh) return;
+  let w = Math.min(bw, bh / UH), h = w * UH; w = Math.floor(w); h = Math.floor(h);
+  if (w === MW && h === MH) return;
+  MW = w; MH = h;
+  svg.setAttribute("width", w); svg.setAttribute("height", h); svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const g = $("world"); g.innerHTML = "";
+  let land = "";
+  if (world && window.d3) {
+    const pj = d3.geoMercator().scale(w / TAU).translate([w / 2, w * YN / TAU]).clipExtent([[-1, -1], [w + 1, h + 1]]).precision(.4);
+    land = d3.geoPath(pj)({type: "FeatureCollection", features: world.features}) || "";
+    layout.pj = pj;
+  }
+  let grat = "";
+  for (let lng = -150; lng < 180; lng += 30) { const x = f1((lng + 180) / 360 * w); grat += `M${x} 0V${h}`; }
+  [60, 30, 0, -30].forEach(lat => { const y = f1(toU([0, lat])[1] * w); grat += `M0 ${y}H${w}`; });
+  g.innerHTML = `<rect class="cp-sea" width="${w}" height="${h}"/><path class="cp-grat" d="${grat}"/><path class="land" d="${land}"/><g id="hg"></g>`;
+  V = viewFor();
+  applyV(); drawHintBand(); render();
+}
+function applyV() { $("world").setAttribute("transform", `translate(${f1(V.x)},${f1(V.y)}) scale(${V.k.toFixed(4)})`); }
+/* the view: the whole world while aiming; zoomed to the two cities and your arrow at the reveal */
+function viewFor() {
+  if (!G || G.phase === "aim" || !G.rounds[G.idx]) return {k: 1, x: 0, y: 0};
+  const r = G.rounds[G.idx], t = truth(G.set[G.idx]), pts = [toU(t.a.ll), toU(t.b.ll), toU(r.ll)];
+  const xs = pts.map(p => p[0] * MW), ys = pts.map(p => p[1] * MW), pad = Math.min(64, MW * .14);
+  const bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+  let k = Math.min(3.2, (MW - 2 * pad) / Math.max(bw, 1), (MH - 2 * pad) / Math.max(bh, 1));
+  if (k < 1.15) return {k: 1, x: 0, y: 0};
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const x = Math.min(0, Math.max(MW - MW * k, MW / 2 - cx * k)), y = Math.min(0, Math.max(MH - MH * k, MH / 2 - cy * k));
+  return {k, x, y};
+}
+let animId = 0;
+function zoomTo(to, ms, done) {
+  const from = Object.assign({}, V), id = ++animId;
+  if (reduce || !ms || (Math.abs(from.k - to.k) < .01 && Math.abs(from.x - to.x) < 1 && Math.abs(from.y - to.y) < 1)) { V = to; applyV(); render(); done && done(); return; }
+  const t0 = performance.now();
+  const step = now => {
+    if (id !== animId) return;
+    const f = Math.min(1, (now - t0) / ms), e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+    /* interpolate the zoom geometrically so it feels even */
+    const k = from.k * Math.pow(to.k / from.k, e);
+    const w = (k - from.k) / ((to.k - from.k) || 1), ww = Math.abs(to.k - from.k) < .01 ? e : w;
+    V = {k, x: from.x + (to.x - from.x) * ww, y: from.y + (to.y - from.y) * ww};
+    applyV(); render();
+    if (f < 1) requestAnimationFrame(step); else { V = to; applyV(); render(); done && done(); }
+  };
+  requestAnimationFrame(step);
+}
+function arrowHead(tip, deg, len, wid) {
+  const dx = Math.sin(deg * rad), dy = -Math.cos(deg * rad), nx = -dy, ny = dx, bx = tip[0] - dx * len, by = tip[1] - dy * len;
+  return `M${f1(tip[0])} ${f1(tip[1])}L${f1(bx + nx * wid)} ${f1(by + ny * wid)}L${f1(bx - nx * wid)} ${f1(by - ny * wid)}Z`;
+}
+function line(p, q) { return `M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}`; }
+function sector(c, r, d0, d1) {
+  const p0 = [c[0] + r * Math.sin(d0 * rad), c[1] - r * Math.cos(d0 * rad)], p1 = [c[0] + r * Math.sin(d1 * rad), c[1] - r * Math.cos(d1 * rad)];
+  return `M${f1(c[0])} ${f1(c[1])}L${f1(p0[0])} ${f1(p0[1])}A${f1(r)} ${f1(r)} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${f1(p1[0])} ${f1(p1[1])}Z`;
+}
+function label(at, text, away, cls = "cp-lab") {
+  /* put the name on the side away from the line, but never off the map */
+  let right = away;
+  const room = text.length * 7.4 + 14;
+  if (at[0] > MW - room) right = false; else if (at[0] < room) right = true;
+  /* pushed to the line's side by the map edge: lift it above the point instead */
+  const forced = right !== away, up = forced ? (at[1] < 24 ? 20 : -11) : at[1] > MH - 18 ? -8 : at[1] < 14 ? 14 : 4.5;
+  const dx = forced ? (right ? -4 : 4) : right ? 10 : -10;
+  return `<text class="${cls}" x="${f1(at[0] + dx)}" y="${f1(at[1] + up)}" text-anchor="${right ? "start" : "end"}">${A.esc(text)}</text>`;
+}
+/* everything drawn on top of the land, in screen pixels so markers stay crisp at any zoom */
+function render(anim) {
+  const ov = $("ov");
+  if (!G || !MW || !G.set) { ov.innerHTML = ""; return; }
+  const t = truth(G.set[G.idx]), a = S(toU(t.a.ll)), out = [];
+  const aim = G.phase === "aim", r = aim ? null : G.rounds[G.idx];
+  const deg = aim ? G.cur.deg : r && r.deg, tipLL = aim ? G.cur.ll : r && r.ll;
+  if (aim && G.cur.h >= 1) {
+    const q = Math.floor(t.deg / 90) * 90, R = MW * 2.2;
+    out.push(`<path class="cp-quad" d="${sector(a, R, q, q + 90)}"/>`, `<path class="cp-quadl" d="${line(a, [a[0] + R * Math.sin(q * rad), a[1] - R * Math.cos(q * rad)])}${line(a, [a[0] + R * Math.sin((q + 90) * rad), a[1] - R * Math.cos((q + 90) * rad)])}"/>`);
+  }
+  let labelRight = true;
+  if (!aim && r) {
+    const b = S(toU(t.b.ll)), tip = S(toU(r.ll)), e = angDiff(r.deg, t.deg);
+    if (e >= 1.5) {
+      let d0 = r.deg, d1 = t.deg; if (((d1 - d0 + 360) % 360) > 180) [d0, d1] = [d1, d0];
+      out.push(`<path class="cp-wedge${anim ? " cp-fade" : ""}" style="${anim ? "animation-delay:.75s" : ""}" d="${sector(a, Math.max(40, Math.min(64, Math.hypot(b[0] - a[0], b[1] - a[1]) * .45)), d0, d0 + (d1 - d0 + 360) % 360)}"/>`);
+    }
+    out.push(`<path class="cp-miss" d="${line(tip, b)}"/>`);
+    out.push(`<path class="cp-yours" d="${line(a, tip)}"/>`);
+    if (Math.hypot(tip[0] - a[0], tip[1] - a[1]) > 14) out.push(`<path class="cp-yhead" d="${arrowHead(tip, r.deg, 10, 5)}"/>`);
+    out.push(`<path class="cp-halo" d="${line(a, b)}" id="halo"/><path class="cp-route" d="${line(a, b)}" id="route"/>`);
+    out.push(`<g class="${anim ? "cp-in" : ""}" style="${anim ? "animation-delay:.8s" : ""}"><circle class="cp-bpt" r="7" cx="${f1(b[0])}" cy="${f1(b[1])}"/>${label(b, t.b.name, b[0] >= a[0])}</g>`);
+    labelRight = b[0] < a[0];
+  } else if (aim && deg != null && tipLL) {
+    const tip = S(toU(tipLL)), L = Math.hypot(tip[0] - a[0], tip[1] - a[1]);
+    const dx = Math.sin(deg * rad), dy = -Math.cos(deg * rad), end = L > 12 ? [tip[0] - dx * 8, tip[1] - dy * 8] : tip;
+    out.push(`<path class="cp-halo" d="${line(a, end)}"/><path class="cp-arrow" d="${line(a, end)}"/><path class="cp-head" d="${arrowHead(tip, deg, 13, 6.5)}"/>`);
+    labelRight = dx < .35;
+  }
+  out.push(`<circle class="cp-apt" r="6" cx="${f1(a[0])}" cy="${f1(a[1])}"/>${label(a, t.a.name, labelRight)}`);
+  out.push(`<rect class="cp-frame" x=".5" y=".5" width="${MW - 1}" height="${MH - 1}" rx="6"/>`);
+  ov.innerHTML = out.join("");
+  if (anim && !reduce) {
+    const len = Math.hypot(...[0, 1].map(i => S(toU(t.b.ll))[i] - a[i]));
+    ["route", "halo"].forEach(id => { const el = $(id); el.style.strokeDasharray = len + 1; el.style.strokeDashoffset = len + 1; el.getBoundingClientRect(); el.style.transition = "stroke-dashoffset .6s cubic-bezier(.3,.7,.4,1) .15s"; el.style.strokeDashoffset = 0; });
+  }
+}
+/* hint 2: the band of places between the two distances, drawn on the globe and projected */
+function drawHintBand() {
+  const hg = $("hg"); if (!hg) return; hg.innerHTML = "";
+  if (!G || G.phase !== "aim" || G.cur.h < 2 || !layout.pj || !window.d3) return;
+  const t = truth(G.set[G.idx]), lo = Math.floor(t.km / 1000) * 1000, hi = lo + 1000;
+  const ring = km => d3.geoCircle().center(t.a.ll).radius(km / 6371 / rad).precision(2)().coordinates[0];
+  const outer = ring(hi), geo = lo > 0 ? {type: "Polygon", coordinates: [outer, ring(lo).slice().reverse()]} : {type: "Polygon", coordinates: [outer]};
+  const p = document.createElementNS(NS, "path"); p.setAttribute("class", "cp-band"); p.setAttribute("d", d3.geoPath(layout.pj)(geo) || ""); hg.appendChild(p);
+}
+
+/* ---------- controls ---------- */
+let lastTick = 0;
+function tick() { const n = performance.now(); if (n - lastTick > 70) { lastTick = n; A.sound("flip"); } }
+function readout() {
+  const d = G.cur.deg, rose = $("read");
+  const nd = d == null ? 0 : d;
+  rose.innerHTML = `<svg class="cp-rose${d == null ? " off" : ""}" viewBox="-17 -17 34 34"><circle r="15"/><path class="tk" d="M0-15v4M15 0h-3M0 15v-3M-15 0h3"/><g transform="rotate(${f1(nd)})"><path class="nd2" d="M-3.2 0L0 10L3.2 0Z"/><path class="nd" d="M-3.2 0L0-11L3.2 0Z"/></g></svg>` +
+    (d == null ? `<b>–</b>` : `<b>${Math.round(d) % 360}°</b><span>${POINTS16[pt16(d)]}</span>`);
+  svg.setAttribute("aria-valuenow", d == null ? 0 : Math.round(d) % 360);
+  svg.setAttribute("aria-valuetext", d == null ? "Not aimed yet" : `${Math.round(d) % 360} degrees, ${WORDS16[pt16(d)]}, ${fmtKm(G.cur.km)} kilometres`);
+  const k = G.cur.km;
+  $("km").value = kmToV(k); $("kmout").textContent = fmtKm(k) + " km";
+  $("km").setAttribute("aria-valuetext", fmtKm(k) + " kilometres");
+  const go = $("go"); if (go) go.disabled = d == null;
+}
+function aimAtU(u) {
+  const t = truth(G.set[G.idx]), pa = toU(t.a.ll);
+  u = [Math.max(.002, Math.min(.998, u[0])), Math.max(.002, Math.min(UH - .002, u[1]))];
+  if (Math.hypot((u[0] - pa[0]) * MW, (u[1] - pa[1]) * MW) < 6) return;
+  const old = G.cur.deg, deg = angOf(pa, u), ll = fromU(u), km = kmLL(t.a.ll, ll);
+  G.cur.deg = deg; G.cur.ll = ll; G.cur.km = km; G.cur.want = km;
+  if (old == null || Math.floor(old / 10) !== Math.floor(deg / 10)) tick();
+  readout(); render(); setNote();
+}
+function aimAlong(deg, want) {
+  const t = truth(G.set[G.idx]);
+  deg = ((deg % 360) + 360) % 360;
+  const p = along(t.a.ll, deg, Math.max(KMIN / 2, want));
+  G.cur.deg = deg; G.cur.want = want; G.cur.ll = fromU(p.u); G.cur.km = p.km;
+  readout(); render(); setNote();
+}
+const turn = d => { if (!G || G.phase !== "aim") return; aimAlong(G.cur.deg == null ? 0 : Math.round(G.cur.deg) + d, G.cur.want); };
+function setWant(km) {
+  if (G.cur.deg == null) { G.cur.want = km; G.cur.km = km; readout(); return; }
+  aimAlong(G.cur.deg, km);
+}
+function drawScale() { $("scale").innerHTML = [200, 1000, 5000, 20000].map(k => `<span style="left:${pct(k).toFixed(2)}%">${fmt(k)}</span>`).join(""); }
+function showKBand(on) {
+  const b = $("kband"); b.classList.toggle("on", !!on); if (!on) return;
+  const t = truth(G.set[G.idx]), lo = Math.floor(t.km / 1000) * 1000, hi = lo + 1000;
+  /* the thumb travels 26px less than the track width */
+  b.style.left = `calc(13px + (100% - 26px) * ${(pct(Math.max(lo, KMIN)) / 100).toFixed(4)})`;
+  b.style.width = `calc((100% - 26px) * ${((pct(hi) - pct(Math.max(lo, KMIN))) / 100).toFixed(4)})`;
+}
+const quadText = deg => { const q = Math.floor(deg / 90); return `between ${q * 90}° and ${q * 90 + 90}° (${QUADS[q]})`; };
+const bandText = km => { const lo = Math.floor(km / 1000) * 1000; return `between ${fmt(lo)} and ${fmt(lo + 1000)} km`; };
+
+/* ---------- rounds ---------- */
+function drawPips(popAt) {
+  $("pips").innerHTML = G.set.map((_, i) => {
+    const done = i < G.rounds.length, s = done ? roundScore(i) : null, now = i === G.idx && G.phase === "aim";
+    return `<li class="${done ? "s-" + tier(s.p) : now ? "now" : ""}${i === popAt ? " pop" : ""}" aria-label="Round ${i + 1}: ${done ? s.p + " points" : now ? "current" : "not played"}">${done ? s.p : i + 1}</li>`;
+  }).join("");
+}
+function countTo(to) {
+  const el = $("total"), from = +el.textContent || 0;
+  if (reduce || from === to) { el.textContent = to; return; }
+  const t0 = performance.now(), step = now => { const f = Math.min(1, (now - t0) / 650); el.textContent = Math.round(from + (to - from) * (1 - (1 - f) ** 3)); if (f < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+}
+function cityHTML(c, cls) { return `<span class="dot ${cls}" aria-hidden="true"></span>${A.esc(c.name)}${cname(c) !== c.name ? `<small>${A.esc(cname(c))}</small>` : ""}`; }
+function setQ(t) {
+  $("ca").innerHTML = cityHTML(t.a, "a"); $("cb").innerHTML = cityHTML(t.b, "b");
+  const q = $("q"); q.classList.remove("pop"); void q.offsetWidth; if (!reduce) q.classList.add("pop");
+}
+function setHint() {
+  if (!G || G.phase !== "aim") return A.hint(null);
+  const h = G.cur.h, counts = G.mode === "daily";
+  if (h === 0) A.hint({label: "Shade the quarter of the map to aim into", cost: `Costs ${HINT_COST[0]} points this round`, left: 2, counts, use: useHint});
+  else if (h === 1) A.hint({label: "Show the distance to within 1,000 km", cost: `Costs ${HINT_COST[1]} points this round`, left: 1, counts, use: useHint});
+  else A.hint({label: "No more hints this round", left: 0, counts, use: () => {}});
+}
+function useHint() {
+  if (!G || G.phase !== "aim" || G.cur.h >= 2) return;
+  const t = truth(G.set[G.idx]); G.cur.h++; save(); A.sound("flip");
+  let msg;
+  if (G.cur.h === 1) msg = `On the map, ${t.b.name} lies ${quadText(t.deg)} of ${t.a.name}. That quarter is shaded.`;
+  else { showKBand(true); drawHintBand(); msg = `${t.b.name} is ${bandText(t.km)} from ${t.a.name} as the crow flies. The band is shaded on the map and the slider.`; }
+  render(); setNote(); setHint(); return msg;
+}
+function setNote(html) {
+  if (html != null) { $("note").innerHTML = `<span>${html}</span>`; return; }
+  if (!G || G.phase !== "aim") return;
+  const t = truth(G.set[G.idx]), bits = [];
+  if (G.cur.h >= 1) bits.push(`Aim ${quadText(t.deg)}`);
+  if (G.cur.h >= 2) bits.push(bandText(t.km));
+  let txt;
+  if (bits.length) txt = A.esc(bits.join(", ")) + ".";
+  else if (G.cur.deg == null) txt = `Drag from <b>${A.esc(t.a.name)}</b> to where you think <b>${A.esc(t.b.name)}</b> is.`;
+  else txt = G.idx === 0 && !G.rounds.length ? "Fine-tune with the buttons and the distance slider, then press Check." : "Adjust the arrow or the distance, then press Check.";
+  $("note").innerHTML = `<span>${txt}</span>`;
+}
+function setCtrl(aim) {
+  $("steps").hidden = !aim; $("dirres").hidden = aim; $("km").disabled = !aim;
+  $("steps").querySelectorAll("button").forEach(b => b.disabled = !aim);
+  svg.classList.toggle("done", !aim); $("ctrl").classList.toggle("done", !aim);
+}
+function start(mode, saved) {
+  const r = mode === "daily" ? A.dailyRng(SLUG, "flat") : A.rng((Math.random() * 4294967296) >>> 0);
+  saved = mode === "daily" ? validSave(saved) : null;
+  G = {mode, set: makeSet(r), rounds: [], cur: {deg: null, want: 2000, km: 2000, ll: null, h: 0}, idx: 0, phase: "aim"};
+  if (saved) G.rounds = saved.rounds.slice(0, ROUNDS);
+  $("mode").innerHTML = mode === "practice" ? `<span class="chip">Practice</span>` : "";
+  $("total").textContent = total();
+  if (G.rounds.length >= ROUNDS) return finish(false);
+  if (mode === "daily" && A.result(SLUG)) return doneElsewhere();
+  G.idx = G.rounds.length;
+  beginRound(saved && saved.h || 0);
+}
+function beginRound(h) {
+  G.phase = "aim"; G.cur = {deg: null, want: 2000, km: 2000, ll: null, h: Math.min(2, h || 0)};
+  setCtrl(true); $("truek").classList.remove("on");
+  const t = truth(G.set[G.idx]); setQ(t);
+  readout(); showKBand(G.cur.h >= 2); drawHintBand();
+  setNote(); drawPips(); setHint();
+  setBar([{label: "Check", primary: true, id: "go", on: check}]); $("go").disabled = true;
+  zoomTo({k: 1, x: 0, y: 0}, V.k > 1.01 ? 450 : 0);
+  render();
+}
+function setBar(list) {
+  const box = $("bar"); box.innerHTML = "";
+  list.forEach(b => { const e = document.createElement("button"); e.type = "button"; e.className = "btn" + (b.primary ? " primary" : ""); e.textContent = b.label; if (b.id) e.id = b.id; e.onclick = b.on; box.appendChild(e); });
+}
+function check() {
+  if (!G || G.phase !== "aim" || G.cur.deg == null) return;
+  G.phase = "reveal"; A.hint(null);
+  const c = G.cur;
+  G.rounds.push({deg: Math.round(c.deg * 10) / 10, km: Math.round(c.km), ll: [Math.round(c.ll[0] * 100) / 100, Math.round(c.ll[1] * 100) / 100], h: c.h});
+  G.cur.h = 0; save();
+  const last = G.rounds.length === ROUNDS;
+  if (last && G.mode === "daily") recordDaily();
+  showResult(G.idx, true);
+  setBar([{label: last ? "See all five" : "Next round", primary: true, on: () => { if (last) finish(true); else { G.idx++; beginRound(0); } }}]);
+  setTimeout(() => { const b = $("bar").querySelector(".btn"); if (b) b.focus({preventScroll: true}); }, 50);
+}
+function verdict(s) {
+  const t = s.t, d = t.deg, w = WORDS16[pt16(d)];
+  const due = ["north", "east", "south", "west"].find((_, i) => angDiff(d, i * 90) <= 4);
+  let lead = s.e <= 3 ? "<b>Spot on.</b> " : s.e <= 10 ? "<b>Very close.</b> " : "";
+  if (due) lead += `${A.esc(t.b.name)} is almost due ${due} of ${A.esc(t.a.name)}${due === "east" || due === "west" ? ", on nearly the same latitude" : ""}.`;
+  else lead += `${A.esc(t.b.name)} is ${w} of ${A.esc(t.a.name)} on the map.`;
+  if (s.e > 3) lead += ` You were ${Math.round(s.e)}° off.`;
+  if (s.cost) lead += ` Hints −${s.cost}.`;
+  return lead;
+}
+function showResult(i, animate) {
+  const r = G.rounds[i], s = roundScore(i), t = s.t;
+  setCtrl(false); showKBand(r.h >= 2); drawHintBand();
+  const dirTxt = `${Math.round(t.deg) % 360}°<small>you ${Math.round(r.deg) % 360}°</small>`;
+  $("dirres").innerHTML = `<span class="l">Direction</span><span class="v">${dirTxt}</span><span class="p tag s-${s.dp >= 45 ? "good" : s.dp >= 25 ? "near" : "bad"}">+${s.dp}</span>`;
+  $("kmout").innerHTML = `${fmt(t.km)} km<small>you ${fmtKm(r.km)}</small><span class="p tag s-${s.kp >= 30 ? "good" : s.kp >= 15 ? "near" : "bad"}">+${s.kp}</span>`;
+  $("km").value = kmToV(r.km);
+  const tk = $("truek"); tk.style.left = `calc(13px + (100% - 26px) * ${(pct(t.km) / 100).toFixed(4)})`; tk.classList.add("on");
+  setNote(verdict(s));
+  const to = viewFor();
+  if (animate) {
+    render();
+    zoomTo(to, 600, () => render(true));
+    A.sound(s.p >= 80 ? "good" : s.p >= 50 ? "flip" : "bad");
+    drawPips(i); countTo(total());
+  } else { animId++; V = to; applyV(); render(); drawPips(); $("total").textContent = total(); }
+}
+function recordDaily() {
+  const tot = total(), sc = G.rounds.map((_, i) => roundScore(i));
+  A.record(SLUG, {won: tot >= 300, score: tot, bucket: bucketOf(tot), detail: {p: sc.map(s => s.p), d: sc.map(s => Math.round(s.e)), h: G.rounds.reduce((n, r) => n + (r.h || 0), 0)}});
+}
+function title(t) { return t >= 450 ? "True north" : t >= 380 ? "Excellent bearings" : t >= 300 ? "Well navigated" : t >= 200 ? "Off course, a little" : "Lost at sea"; }
+function finish(fresh) {
+  G.phase = "end"; G.idx = ROUNDS - 1; A.hint(null);
+  if (G.mode === "daily" && !A.result(SLUG)) recordDaily();
+  showResult(ROUNDS - 1, false);
+  const tot = total(); $("total").textContent = tot; drawPips();
+  const daily = G.mode === "daily";
+  if (daily) setBar([{label: "Practice", on: () => start("practice")}, {label: "See results", primary: true, on: showResults}]);
+  else setBar([{label: A.archive ? `Back to No. ${A.day()}` : "Daily puzzle", on: () => start("daily", A.loadState(SLUG))}, {label: "Play again", primary: true, on: () => start("practice")}]);
+  if (fresh) A.sound(tot >= 300 ? "win" : "flip");
+  setTimeout(() => { if (G && G.phase === "end") daily ? showResults() : showPractice(); }, fresh ? 500 : 200);
+}
+
+/* ---------- results ---------- */
+function recapMap() {
+  if (!world || !window.d3) return "";
+  const w = 600, h = Math.round(w * UH), U = ll => toU(ll).map(v => v * w);
+  if (!recapMap.land) { const pj = d3.geoMercator().scale(w / TAU).translate([w / 2, w * YN / TAU]).clipExtent([[0, 0], [w, h]]).precision(.6); recapMap.land = d3.geoPath(pj)({type: "FeatureCollection", features: world.features}); }
+  const sc = G.rounds.map((_, i) => roundScore(i));
+  /* frame the five routes (and your arrows) rather than the whole world */
+  const pts = []; sc.forEach((x, i) => pts.push(U(x.t.a.ll), U(x.t.b.ll), U(G.rounds[i].ll)));
+  const RA = 1.7, pad = 34, x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  let vw = Math.max(x1 - x0 + 2 * pad, (y1 - y0 + 2 * pad) * RA, 260); vw = Math.min(vw, w, h * RA);
+  const vh = vw / RA, vx = Math.max(0, Math.min(w - vw, (x0 + x1) / 2 - vw / 2)), vy = Math.max(0, Math.min(h - vh, (y0 + y1) / 2 - vh / 2)), z = vw / w;
+  const yours = G.rounds.map((r, i) => { const a = U(sc[i].t.a.ll), g = U(r.ll); return `<path d="${line(a, g)}" style="fill:none;stroke:var(--ink);stroke-width:${f1(1.6 * z * 1.6)};stroke-dasharray:${f1(4 * z * 1.6)} ${f1(3 * z * 1.6)};opacity:.55"/>`; }).join("");
+  const routes = sc.map(s => `<path d="${line(U(s.t.a.ll), U(s.t.b.ll))}" style="fill:none;stroke:var(--bg);stroke-width:${f1(5 * z * 1.6)};stroke-linecap:round;opacity:.7"/><path d="${line(U(s.t.a.ll), U(s.t.b.ll))}" style="fill:none;stroke:var(--ink);stroke-width:${(2.4 * z * 1.6).toFixed(2)};stroke-linecap:round"/>`).join("");
+  const pins = sc.map((s, i) => { const a = U(s.t.a.ll), b = U(s.t.b.ll), tr = tier(s.p);
+    return `<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="${(4 * z * 1.6).toFixed(2)}" style="fill:var(--ink);stroke:var(--bg);stroke-width:${(1.5 * z * 1.6).toFixed(2)}"/><g transform="translate(${f1(b[0])},${f1(b[1])}) scale(${(z * 1.6).toFixed(3)})"><circle r="9" style="fill:var(--${tr});stroke:var(--ink);stroke-width:1.5"/><text class="cp-num" y="3.5" style="fill:${tr === "near" ? "#121212" : "#fff"}">${i + 1}</text></g>`; }).join("");
+  return `<svg class="cp-recap" viewBox="${f1(vx)} ${f1(vy)} ${f1(vw)} ${f1(vh)}" role="img" aria-label="Flat map of the five routes"><rect class="cp-sea" width="${w}" height="${h}"/><path class="land" d="${recapMap.land}"/>${yours}${routes}${pins}<rect x="${f1(vx)}" y="${f1(vy)}" width="${f1(vw)}" height="${f1(vh)}" style="fill:none;stroke:var(--line);stroke-width:${f1(2 * z)}"/></svg>`;
+}
+function listHTML() {
+  const rows = G.rounds.map((r, i) => { const s = roundScore(i);
+    return `<li><span class="n">${i + 1}</span><span class="c">${A.esc(s.t.a.name)}<small>to ${A.esc(s.t.b.name)}</small></span><span class="k">${Math.round(s.t.deg) % 360}°, ${fmt(s.t.km)} km<br>you ${Math.round(r.deg) % 360}°, ${fmtKm(r.km)} km</span><span class="p tag s-${tier(s.p)}">${s.p}${r.h ? "*" : ""}</span></li>`; }).join("");
+  return `<ol class="cp-list">${rows}</ol>${G.rounds.some(r => r.h) ? `<p class="note" style="text-align:left;margin-top:6px">* Hint used</p>` : ""}`;
+}
+function shareText() {
+  const sc = G.rounds.map((_, i) => roundScore(i)), hints = G.rounds.reduce((n, r) => n + (r.h || 0), 0);
+  const sq = (v, a, b) => v >= a ? "🟩" : v >= b ? "🟨" : "⬜";
+  return `Compass No. ${A.day()}  ${total()}/500\nDirection ${sc.map(s => sq(s.dp, 45, 25)).join("")}\nDistance  ${sc.map(s => sq(s.kp, 30, 15)).join("")}` + (hints ? `\n💡 ${hints}` : "");
+}
+function showResults() {
+  if (!G || G.mode !== "daily") return;
+  const tot = total(), sc = G.rounds.map((_, i) => roundScore(i)), avg = Math.round(sc.reduce((s, x) => s + x.e, 0) / sc.length);
+  A.results({title: title(tot), big: `${tot}/500`, sub: `Average direction error ${avg}°. ${tot >= 300 ? "That counts as a win." : "300 points wins."}`, shareText: shareText(), extra: recapMap() + listHTML()});
+}
+function showPractice() {
+  const tot = total();
+  const m = A.modal({title: "Practice round", body: `<div class="res-big">${tot}/500</div><p class="res-sub">${A.esc(title(tot))}</p>${recapMap()}${listHTML()}<div class="row center" style="margin-top:16px"><button class="btn primary" data-again>Play again</button></div>`});
+  m.el.querySelector("h2").classList.add("res-title");
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); start("practice"); };
+}
+function doneElsewhere() {
+  const r = A.result(SLUG); G.phase = "end"; A.hint(null);
+  $("pips").innerHTML = ""; $("total").textContent = r.score || 0; $("ov").innerHTML = "";
+  $("ca").textContent = " "; $("cb").textContent = " "; setCtrl(false); $("dirres").hidden = true;
+  setNote("You’ve finished this puzzle.");
+  setBar([{label: "Practice", primary: true, on: () => start("practice")}]);
+  A.results({title: title(r.score || 0), big: `${r.score || 0}/500`, sub: "Your result for this puzzle"});
+}
+
+/* ---------- input ---------- */
+function uAt(e) {
+  const b = svg.getBoundingClientRect(), sx = (e.clientX - b.left) * MW / b.width, sy = (e.clientY - b.top) * MH / b.height;
+  return [(sx - V.x) / V.k / MW, (sy - V.y) / V.k / MW];
+}
+let dragging = false;
+svg.addEventListener("pointerdown", e => { if (!G || G.phase !== "aim" || !MW) return; dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} aimAtU(uAt(e)); e.preventDefault(); });
+svg.addEventListener("pointermove", e => { if (dragging && G && G.phase === "aim") aimAtU(uAt(e)); });
+const endDrag = () => { dragging = false; };
+svg.addEventListener("pointerup", endDrag); svg.addEventListener("pointercancel", endDrag);
+svg.addEventListener("keydown", e => {
+  if (!G) return;
+  if (e.key === "Enter") { const b = $("bar").querySelector(".btn.primary"); if (b && !b.disabled) { b.click(); e.preventDefault(); } return; }
+  if (G.phase !== "aim") return;
+  const big = e.shiftKey ? 10 : 1, d = {ArrowRight: big, ArrowLeft: -big, PageUp: 10, PageDown: -10}[e.key];
+  if (d) { turn(d); e.preventDefault(); }
+  else if (e.key === "ArrowUp" || e.key === "ArrowDown") { const v = Math.max(0, Math.min(1000, kmToV(G.cur.km) + (e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 100 : 20))); setWant(vToKm(v)); e.preventDefault(); }
+  else if (e.key === "Home") { aimAlong(0, G.cur.want); e.preventDefault(); }
+});
+$("steps").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (!b || !G || G.phase !== "aim") return; turn(+b.dataset.d); A.sound("tap"); });
+$("km").addEventListener("input", () => { if (G && G.phase === "aim") setWant(vToKm(+$("km").value)); });
+if (window.ResizeObserver) new ResizeObserver(() => layout()).observe($("box")); else addEventListener("resize", layout);
+
+/* ---------- help + stats ---------- */
+A.statsOpts[SLUG] = {buckets: ["0-199", "200-299", "300-399", "400-449", "450-500"], bucketLabel: k => k.replace("-", "–"), distTitle: "Score distribution", scoreUnit: "pts", showScore: true};
+const exSvg = `<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" class="cp-sea"/><path d="M10 0V84M40 0V84M70 0V84M100 0V84M0 20H120M0 62H120" class="cp-grat"/><path d="M96 41V12" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2;opacity:.7"/><text x="96" y="9" style="font:800 8px var(--body);fill:var(--ink);text-anchor:middle">N</text><path d="M96 41L96 26A15 15 0 1 1 81 41Z" style="fill:var(--game);stroke:var(--ink);stroke-width:1"/><path d="M96 41L33 39.3" style="stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/><path d="M25 39L34 35L34 43.5Z" style="fill:var(--ink)"/><circle cx="96" cy="41" r="4" class="cp-apt"/><circle cx="21" cy="39" r="4" class="cp-bpt" style="stroke-width:1.5"/><text x="96" y="62" style="font:700 9px var(--body);fill:var(--ink);text-anchor:middle">Madrid</text><text x="24" y="60" style="font:700 9px var(--body);fill:var(--ink);text-anchor:middle">New York</text></svg>`;
+A.help(SLUG, `<p>Five rounds. Each names two cities. On the flat world map, draw an arrow from the first city to where you think the second one is.</p>
+  <div class="cp-help-ex">${exSvg}<p style="margin:0"><b>Example:</b> from Madrid to New York. They sit on almost the same latitude, so the straight line on the map runs due west: <b>270°</b>. They are about <b>5,800 km</b> apart.</p></div>
+  <ul><li><b>Aim</b> by dragging from the first city across the map. Fine-tune with the ±1° and ±10° buttons, or the arrow keys (Shift for 10°).</li>
+  <li><b>Distance</b> is as the crow flies: the shortest distance over the Earth’s surface, as a flight would quote it. Where your arrow ends sets it, and the slider fine-tunes it. The flat map stretches the far north and south, so an arrow up there covers fewer kilometres than it looks.</li>
+  <li>Press <b>Check</b> to see the true line, the city and how far off you were.</li>
+  <li><b>Hints</b> (the bulb): first the quarter of the map to aim into (−${HINT_COST[0]}), then the distance to within 1,000 km (−${HINT_COST[1]}).</li></ul>
+  <h3>Scoring</h3>
+  <table class="cp-help-tbl">${[[2, "Direction within 2°"], [10, "10° off"], [20, "20° off"], [45, "45° off"], [90, "90° or more off"]].map(([e, l]) => `<tr><td>${l}</td><td>${dirPts(e)} pts</td></tr>`).join("")}
+  ${[[1.05, "Distance within 5%"], [1.25, "25% off"], [1.5, "50% off"], [2.5, "2.5 times off"]].map(([f, l]) => `<tr><td>${l}</td><td>${distPts(1000 * f, 1000)} pts</td></tr>`).join("")}</table>
+  <p>Up to 100 a round, 500 in all. Score 300 or more to win. Directions are measured clockwise from north (straight up the map): 90° is east, 180° south.</p>
+  <p class="note" style="text-align:left">A new set every day, from a warm-up to long hauls, with a city or two that sits further north or south than you might think. Practice deals a random set.</p>`);
+
+/* ---------- boot ---------- */
+window.__test = {get G() { return G; }, truth: () => G && truth(G.set[G.idx]),
+  set: () => G.set.map(p => { const t = truth(p); return `${t.a.name} > ${t.b.name} ${Math.round(t.deg)}° ${Math.round(t.km)} km`; }),
+  /* page coordinates of a point at the given map angle and crow-flies distance from the current start city */
+  pageAt: (deg, km) => { const t = truth(G.set[G.idx]), p = along(t.a.ll, deg, km), s = S(p.u), b = svg.getBoundingClientRect(); return {x: b.left + s[0] * b.width / MW, y: b.top + s[1] * b.height / MH, km: p.km}; },
+  pageOfA: () => { const t = truth(G.set[G.idx]), s = S(toU(t.a.ll)), b = svg.getBoundingClientRect(); return {x: b.left + s[0] * b.width / MW, y: b.top + s[1] * b.height / MH}; },
+  kmToV, vToKm, V: () => V, pairs: () => Object.fromEntries(Object.entries(PAIRS).map(([k, v]) => [k, v.length])),
+  makeSet: s => makeSet(A.rng(s)).map(p => { const t = truth(p); return `${t.a.name} > ${t.b.name}`; })};
+Promise.all([A.data("cities.json"), A.data("countries.json"), A.world("110m")]).then(([cities, countries, w]) => {
+  world = w; prep(cities, countries); drawScale(); MW = 0; layout();
+  let saved = A.loadState(SLUG);
+  if (saved && !validSave(saved)) { A.saveState(SLUG, null); saved = null; }   /* an unfinished game from the old dial version */
+  A.splash({onPlay: () => start("daily", saved), onPractice: () => start("practice"), onResults: () => start("daily", saved)});
+}).catch(e => { $("note").textContent = "Could not load the map. Please reload."; console.warn(e); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guess the five-letter place in six tries. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/placeword/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Placeword · Inkling">
+<meta property="og:description" content="Guess the five-letter place in six tries. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Placeword · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.plw{--t:min(60px, calc((100dvh - 58px - 300px) / 6.5), calc((100vw - 56px) / 5));height:calc(100dvh - 58px);min-height:470px;padding:10px 12px 10px;gap:8px;max-width:520px}
+.pw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.pw-top .lft{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:700;color:var(--muted)}
+.pw-top .rgt{display:flex;align-items:center;gap:8px}
+.linkbtn{border:0;background:none;padding:2px 0;font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.clues{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:0}
+.clues:empty{display:none}
+.clues .lead{font-size:14px;color:var(--muted);text-align:center;line-height:1.35}
+.clues .lead b{color:var(--ink)}
+.clue{font-size:13px;font-weight:700;background:var(--game);color:#121212;border-radius:999px;padding:3px 10px;line-height:18px}
+.clue.pop{animation:pop .3s}
+.plw .tile.ghost{color:var(--muted);border-style:dashed}
+.sw{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.sw .trk{width:30px;height:18px;border-radius:9px;background:var(--line);position:relative;transition:background .15s}
+.sw .trk:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:left .15s}
+.sw[aria-checked="true"] .trk{background:var(--ink)}
+.sw[aria-checked="true"] .trk:after{left:14px}
+.sw[aria-disabled="true"]{opacity:.55;cursor:default}
+
+.board{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.brow{display:grid;grid-template-columns:repeat(5,var(--t));gap:5px}
+.plw .tile{position:relative;width:var(--t);height:var(--t);font-size:calc(var(--t) * .52);font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1}
+.plw .tile.filled{border-color:var(--muted)}
+.plw .tile.good,.plw .tile.near,.plw .tile.absent{color:#fff}
+.plw .tile.good{background:var(--good);border-color:var(--good)}
+.plw .tile.near{background:var(--near);border-color:var(--near)}
+.plw .tile.absent{background:var(--muted);border-color:var(--muted)}
+:root[data-theme="dark"] .plw .tile.absent{background:var(--line);border-color:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plw .tile.absent{background:var(--line);border-color:var(--line)}}
+/* small corner marks so colour is never the only signal: filled dot = right place, ring = wrong place */
+.plw .tile.good:after,.plw .tile.near:after,.ex .tile.good:after,.ex .tile.near:after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%}
+.plw .tile.good:after,.ex .tile.good:after{background:#fff}
+.plw .tile.near:after,.ex .tile.near:after{border:1.5px solid #fff;width:5px;height:5px}
+.tile.flip{animation:flip .5s ease-in-out both}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+.tile.win{animation:hop .55s ease both}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}70%{transform:translateY(3px)}}
+
+#kbd{padding-bottom:2px}
+#kbd button{height:min(56px,7.6dvh);transition:background .25s,color .25s}
+#kbd button:active{transform:scale(.96)}
+#kbd button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#kbd button.good{background:var(--good);color:#fff}
+#kbd button.near{background:var(--near);color:#fff}
+#kbd button.absent{background:var(--muted);color:#fff}
+:root[data-theme="dark"] #kbd button.absent{background:var(--line);color:#bbb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #kbd button.absent{background:var(--line);color:#bbb}}
+#kbd .gap{flex:.5;max-width:20px}
+
+.reveal{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:12px;animation:rin .25s ease both}
+@keyframes rin{from{opacity:0}}
+.place{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.place.nomap{grid-template-columns:1fr}
+.place .map-wrap{border:1px solid var(--line)}
+.place .map-wrap .hl{fill:var(--game);stroke:var(--ink);stroke-width:.6}
+.place .map-wrap .dot{fill:var(--bad);stroke:var(--bg);stroke-width:1.2}
+.place .map-wrap .ring{fill:none;stroke:var(--bad);stroke-width:1.2}
+.place .kind{font-size:14px;font-weight:600;color:var(--muted)}
+.place .pname{font-family:var(--display);font-size:28px;font-weight:700;line-height:1.05;margin:2px 0 4px}
+.place .fact{font-size:14px;margin:0;line-height:1.35}
+.reveal .row .btn{flex:1;min-width:0;max-width:220px}
+.alm-modal .place{margin:4px 0 8px;text-align:left}
+.recap{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0 6px}
+.recap .rr{display:flex;gap:4px}
+.recap .tile{position:relative;width:30px;height:30px;font-size:15px;border-width:0;color:#fff;font-family:var(--body)}
+.recap .tile.good{background:var(--good)}.recap .tile.near{background:var(--near)}.recap .tile.absent{background:var(--muted)}
+:root[data-theme="dark"] .recap .tile.absent{background:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .recap .tile.absent{background:var(--line)}}
+.recap .hard{font-size:13px;color:var(--muted);margin-top:4px}
+.ex{display:flex;gap:4px;margin:8px 0 4px}
+.ex .tile{position:relative;width:36px;height:36px;font-size:19px;background:var(--bg)}
+.ex .tile.good{background:var(--good);border-color:var(--good);color:#fff}
+.ex .tile.near{background:var(--near);border-color:var(--near);color:#fff}
+.ex .tile.absent{background:var(--muted);border-color:var(--muted);color:#fff}
+@media (max-height:600px){.place{grid-template-columns:96px 1fr}.place .pname{font-size:22px}}
+</style>
+</head>
+<body data-game="placeword">
+<main class="alm-game plw" id="game">
+  <div class="pw-top">
+    <div class="lft"><span id="label">No. –</span><span id="modeSwitch"></span></div>
+    <div class="rgt"><button class="sw" id="hard" role="switch" aria-checked="false" aria-label="Hard mode"><span class="trk"></span>Hard mode</button></div>
+  </div>
+  <div class="clues" id="clues" aria-live="polite"></div>
+  <div class="board" id="board" role="group" aria-label="Guesses"></div>
+  <div id="dock"><div class="kbd" id="kbd" aria-label="Keyboard"></div></div>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "placeword";
+const SCORES = [100, 80, 60, 40, 25, 10];
+const PRAISE = ["Brilliant", "Magnificent", "Impressive", "Splendid", "Great", "Phew"];
+const HINT = {"Country":"a country","Capital city":"a capital city","City":"a city","River":"a river","Mountain range":"a mountain range","Mountain":"a mountain","Region":"a region","Sea":"a sea","Lake":"a lake","Island":"an island","Desert":"a desert","Landmark":"a landmark"};
+const STATE_WORD = {good:"right place", near:"wrong place", absent:"not in word"};
+const $ = id => document.getElementById(id);
+
+A.statsOpts[SLUG] = {buckets:["1","2","3","4","5","6","X"], bucketLabel:k => k, distTitle:"Guess distribution", scoreUnit:"pts", showScore:true};
+A.help(SLUG, `<p>Guess today’s <b>five-letter place</b> in six tries. It might be a country, a city, a river, an island, a region or a mountain range.</p>
+<ul><li>Each guess must be a real five-letter word or place name.</li><li>After each guess the tiles show how close you were.</li></ul>
+<div class="ex" aria-hidden="true"><div class="tile good">P</div><div class="tile">A</div><div class="tile">R</div><div class="tile">I</div><div class="tile">S</div></div>
+<p><b>P</b> is in the place and in the right spot (green, filled dot).</p>
+<div class="ex" aria-hidden="true"><div class="tile">C</div><div class="tile near">H</div><div class="tile">I</div><div class="tile">L</div><div class="tile">E</div></div>
+<p><b>H</b> is in the place but in another spot (yellow, ring).</p>
+<div class="ex" aria-hidden="true"><div class="tile">R</div><div class="tile">H</div><div class="tile">I</div><div class="tile absent">N</div><div class="tile">E</div></div>
+<p><b>N</b> is not in the place at all (grey).</p>
+<p>Stuck? The lightbulb gives up to three hints, in order: what kind of place it is, where it is, then one letter in its right spot. Each hint costs 10 points. <b>Hard mode</b>: every revealed letter must be used in later guesses.</p>
+<p>Scoring: 100 points for a first-guess solve, then 80, 60, 40, 25 and 10, minus 10 for each hint (a solve always scores at least 5). A new place every day. <b>Practice</b> gives unlimited random ones.</p>`);
+
+/* ---------------- state ---------------- */
+let PLACES = [], BYWORD = {}, VALID = new Set(), ORDER = [], DAILY = null;
+let mode = "daily", ans = null, guesses = [], cur = "", over = false, busy = false, hard = A.get("pw:hard", false), hints = 0;
+const HINT_COST = 10, HINT_MAX = 3;
+const NOT_DAILY = new Set("ADANA ADIGE AJMAN AJMER AKITA AKRON AKSUM ALAND ALTAI ANZIO AOSTA AQABA ARICA ARLES ARRAN AVILA BAGAN BAHIA BEIRA BELEM BIHAR BIOKO BLOIS BOHOL BONDI BOYNE BREDA BURSA CHACO CHIBA CHIOS CLARE COLON CONWY DAEGU DALAT DAVAO DELOS DOURO EILAT ENUGU EPSOM ERBIL ESSEN EVIAN EVORA GALLE GINZA HALLE HAMPI HEFEI HEKLA HERAT HESSE HUBEI HUNAN HYDRA ISLAY JAFFA JAMMU JEREZ JINAN KAROO KAUAI KAZAN KERRY KHIVA KIROV KITWE KOCHI KONYA KOTOR KURSK LAZIO LECCE LEYTE LIEGE LOGAN LUCCA LUTON MAINZ MARNE MEDAN MEUSE MONZA NAJAF NAMIB NAMUR NARVA NATAL NAXOS NEVIS NIKKO NUBIA OHRID ONEGA OSTIA OTAGO PAROS PATNA PECOS PENZA POOLE PRAIA PROVO RIOJA RONDA SABAH SAKAI SALTA SAMAR SAMOS SAONE SELMA SIDON SINDH SITKA SLIGO SUCRE SUMER SURAT SUWON TABUK TAGUS TAMAR TARTU TATRA TAUPO TAXCO TEIDE TOMSK TOURS TRENT TRIER TRURO TURKU TWEED ULSAN VARNA VISBY WELLS WHITE WORMS ZADAR ZARIA".split(" "));
+const pts = (n, h) => Math.max(5, SCORES[n - 1] - HINT_COST * h);
+let worldP = null, DAILY_HL = null, started = false;
+
+/* ---------------- board + keyboard ---------------- */
+const rows = [];
+function buildBoard() {
+  const b = $("board"); b.innerHTML = "";
+  for (let r = 0; r < 6; r++) {
+    const row = A.el(`<div class="brow" role="group" aria-label="Guess ${r + 1}"></div>`), tiles = [];
+    for (let c = 0; c < 5; c++) { const t = A.el(`<div class="tile" role="img" aria-label="empty"></div>`); row.appendChild(t); tiles.push(t); }
+    b.appendChild(row); rows.push({el: row, tiles});
+  }
+}
+const keyEls = {};
+function buildKbd() {
+  const k = $("kbd"); k.innerHTML = "";
+  ["qwertyuiop", "asdfghjkl", "+zxcvbnm-"].forEach((line, i) => {
+    const kr = A.el(`<div class="kr"></div>`);
+    if (i === 1) kr.appendChild(A.el(`<span class="gap"></span>`));
+    for (const ch of line) {
+      let b;
+      if (ch === "+") b = A.el(`<button type="button" class="wide" data-k="Enter">Enter</button>`);
+      else if (ch === "-") b = A.el(`<button type="button" class="wide" data-k="Backspace" aria-label="Delete"><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg></button>`);
+      else { b = A.el(`<button type="button" data-k="${ch}" aria-label="${ch.toUpperCase()}">${ch}</button>`); keyEls[ch] = b; }
+      kr.appendChild(b);
+    }
+    if (i === 1) kr.appendChild(A.el(`<span class="gap"></span>`));
+    k.appendChild(kr);
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest("#kbd button"); if (!b) return; b.blur(); press(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (document.querySelector(".alm-scrim, .splash")) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest("input, textarea") || (e.key === "Enter" && t.closest("button") && !t.closest("#kbd")))) return;
+  if (e.key === "Enter" || e.key === "Backspace" || /^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); press(e.key.length === 1 ? e.key.toLowerCase() : e.key); }
+});
+
+/* ---------------- scoring ---------------- */
+function score(g, a) {
+  const res = Array(5).fill("absent"), cnt = {};
+  for (let i = 0; i < 5; i++) { if (g[i] === a[i]) res[i] = "good"; else cnt[a[i]] = (cnt[a[i]] || 0) + 1; }
+  for (let i = 0; i < 5; i++) if (res[i] !== "good" && cnt[g[i]] > 0) { res[i] = "near"; cnt[g[i]]--; }
+  return res;
+}
+const RANK = {absent: 1, near: 2, good: 3};
+const ord = n => n + (["th", "st", "nd", "rd"][n] || "th");
+function hardCheck(g) {
+  for (const p of guesses) {
+    const s = score(p, ans.k);
+    for (let i = 0; i < 5; i++) if (s[i] === "good" && g[i] !== p[i]) return `${ord(i + 1)} letter must be ${p[i].toUpperCase()}`;
+    const need = {}; for (let i = 0; i < 5; i++) if (s[i] !== "absent") need[p[i]] = (need[p[i]] || 0) + 1;
+    for (const ch in need) if ([...g].filter(x => x === ch).length < need[ch]) return `Guess must contain ${ch.toUpperCase()}`;
+  }
+  return null;
+}
+
+/* ---------------- rendering ---------------- */
+function paintRow(r, word, res) {
+  const row = rows[r];
+  row.tiles.forEach((t, i) => {
+    t.textContent = word[i] || "";
+    t.className = "tile" + (word[i] ? " filled" : "") + (res ? " " + res[i] : "");
+    t.setAttribute("aria-label", word[i] ? word[i].toUpperCase() + (res ? ", " + STATE_WORD[res[i]] : "") : "empty");
+  });
+}
+function paintKeys() {
+  const best = {};
+  for (const g of guesses) { const s = score(g, ans.k); for (let i = 0; i < 5; i++) { const c = g[i]; if (!best[c] || RANK[s[i]] > RANK[best[c]]) best[c] = s[i]; } }
+  for (const c in keyEls) { keyEls[c].className = best[c] || ""; keyEls[c].setAttribute("aria-label", c.toUpperCase() + (best[c] ? ", " + STATE_WORD[best[c]] : "")); }
+}
+function renderAll() {
+  for (let r = 0; r < 6; r++) { if (r < guesses.length) paintRow(r, guesses[r], score(guesses[r], ans.k)); else paintRow(r, r === guesses.length && !over ? cur : "", null); }
+  paintKeys(); renderTop();
+}
+function renderTop() {
+  $("label").textContent = mode === "daily" ? `No. ${A.day()}` : "Practice";
+  $("modeSwitch").innerHTML = mode === "practice" ? `<button class="linkbtn" id="toDaily">${A.archive ? "Back to No. " + A.day() : "Today’s puzzle"}</button>` : "";
+  const td = $("toDaily"); if (td) td.onclick = () => { if (!busy) startDaily(true); };
+  renderClues(); offerHint();
+  const sw = $("hard"); sw.setAttribute("aria-checked", hard ? "true" : "false");
+  sw.setAttribute("aria-disabled", guesses.length && !over ? "true" : "false");
+}
+/* ---------------- hints: kind of place, then where, then one letter; 10 points each ---------------- */
+const the2 = s => /^the /i.test(s) ? s : the(s);
+const where = p => `in ${the2(p.in)}`;
+/* the letter hint: the first position not already shown green by a guess */
+function letterPos() {
+  const known = new Set(); guesses.forEach(g => score(g, ans.k).forEach((s, i) => s === "good" && known.add(i)));
+  for (let i = 0; i < 5; i++) if (!known.has(i)) return i;
+  return 0;
+}
+const HINTS = [
+  {label: "Say what kind of place it is", text: p => `It’s ${HINT[p.t] || "a place"}.`, chip: p => p.t},
+  {label: "Say where it is", text: p => `It’s ${where(p)}.`, chip: p => where(p)[0].toUpperCase() + where(p).slice(1)},
+  {label: "Reveal one letter in its right spot", text: p => { const i = p.hl != null ? p.hl : letterPos(); return `Letter ${i + 1} is ${p.k[i].toUpperCase()}.`; }, chip: p => { const i = p.hl; return `Letter ${i + 1}: ${p.k[i].toUpperCase()}`; }}
+];
+function renderClues() {
+  const c = $("clues");
+  c.innerHTML = !ans ? "" : hints ? HINTS.slice(0, hints).map(h => `<span class="clue">${A.esc(h.chip(ans))}</span>`).join("")
+    : !guesses.length && !over && started ? `<span class="lead">Guess the <b>five-letter place</b> in six tries. Any word is a fine first guess.</span>` : "";
+  paintGhost();
+}
+/* the revealed letter shows faintly in the row being typed */
+function paintGhost() {
+  if (!ans || over || hints < 3 || ans.hl == null) return;
+  const r = guesses.length; if (r >= 6) return;
+  const t = rows[r].tiles[ans.hl];
+  if (!cur[ans.hl]) { t.textContent = ans.k[ans.hl]; t.classList.add("ghost"); t.setAttribute("aria-label", "hint: " + ans.k[ans.hl].toUpperCase()); }
+}
+function offerHint() {
+  if (!started || !ans || over || busy || hints >= HINT_MAX) return A.hint(null);
+  A.hint({label: HINTS[hints].label, cost: `Costs ${HINT_COST} points`, left: HINT_MAX - hints, counts: mode === "daily", use: useHint});
+}
+function useHint() {
+  if (over || hints >= HINT_MAX) return;
+  if (hints === 2) ans.hl = letterPos();
+  const h = HINTS[hints]; hints++;
+  if (mode === "daily") DAILY_HL = ans.hl;
+  A.sound("tap"); save(); renderClues(); offerHint();
+  const last = $("clues").lastElementChild; if (last) last.classList.add("pop");
+  const txt = h.text(ans);
+  $("live").textContent = "Hint: " + txt;
+  /* once the hint sheet closes, give typing back to the board (Enter would otherwise reopen the sheet) */
+  const iv = setInterval(() => { if (document.querySelector(".alm-scrim")) return; clearInterval(iv); const a = document.activeElement; if (a && a.closest && a.closest("[data-hint]")) a.blur(); }, 80);
+  return txt;
+}
+$("hard").onclick = () => {
+  $("hard").blur();
+  if (busy) return;
+  if (guesses.length && !over) return A.toast("Hard mode can only change before your first guess");
+  hard = !hard; A.set("pw:hard", hard); A.sound("tap"); renderTop();
+  A.toast(hard ? "Hard mode on" : "Hard mode off");
+};
+
+/* ---------------- input ---------------- */
+function press(k) {
+  if (over || busy || !ans) return;
+  if (k === "Enter") return submit();
+  if (k === "Backspace") { if (cur.length) { cur = cur.slice(0, -1); paintRow(guesses.length, cur, null); paintGhost(); } return; }
+  if (/^[a-z]$/.test(k) && cur.length < 5) {
+    cur += k; A.sound("tap"); paintRow(guesses.length, cur, null); paintGhost();
+    const t = rows[guesses.length].tiles[cur.length - 1]; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop");
+  }
+}
+function shake(msg) {
+  const row = rows[guesses.length].el; row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
+  A.toast(msg); A.sound("bad");
+}
+function submit() {
+  if (cur.length < 5) return shake("Five letters needed");
+  if (!VALID.has(cur)) return shake("Not in the word list");
+  if (hard) { const m = hardCheck(cur); if (m) return shake(m); }
+  const g = cur, r = guesses.length, res = score(g, ans.k);
+  guesses.push(g); cur = ""; busy = true; A.hint(null);
+  const won = g === ans.k, lost = !won && guesses.length === 6;
+  if (won || lost) over = true;
+  save();
+  const row = rows[r];
+  row.tiles.forEach((t, i) => {
+    t.classList.remove("pop");
+    setTimeout(() => { t.classList.add("flip"); A.sound("flip"); }, i * 260);
+    setTimeout(() => { t.classList.add(res[i]); t.setAttribute("aria-label", g[i].toUpperCase() + ", " + STATE_WORD[res[i]]); }, i * 260 + 250);
+  });
+  setTimeout(() => {
+    row.tiles.forEach(t => t.classList.remove("flip"));
+    busy = false; paintKeys();
+    $("live").textContent = `${g.toUpperCase()}: ` + res.map((s, i) => `${g[i].toUpperCase()} ${STATE_WORD[s]}`).join(", ");
+    if (over) finish(won, true); else { renderTop(); paintGhost(); }
+  }, 4 * 260 + 560);
+}
+
+/* ---------------- end of game ---------------- */
+const the = s => /^(United |Netherlands|Philippines|Kingdom )/.test(s) ? "the " + s : s;
+function recapHTML() {
+  return `<div class="recap" role="img" aria-label="Your guesses">${guesses.map(g => { const s = score(g, ans.k); return `<div class="rr">${[...g].map((ch, i) => `<span class="tile ${s[i]}">${A.esc(ch)}</span>`).join("")}</div>`; }).join("")}${hard || hints ? `<div class="hard">${[hard ? "Hard mode" : "", hints ? `${hints} hint${hints > 1 ? "s" : ""}, ${HINT_COST} points each` : ""].filter(Boolean).join(", ")}</div>` : ""}</div>`;
+}
+function placeHTML(p, svg) {
+  return `<div class="place${svg ? "" : " nomap"}">${svg ? `<div class="map-wrap" aria-hidden="true">${svg}</div>` : ""}<div>
+    <div class="kind">${A.esc(p.t)} in ${A.esc(the(p.in))}</div><div class="pname">${A.esc(p.n)}</div><p class="fact">${A.esc(p.f)}</p></div></div>`;
+}
+function mapSVG(p) {
+  if (p.lat == null || p.lng == null) return Promise.resolve("");
+  worldP = worldP || A.world("110m");
+  const timeout = new Promise(res => setTimeout(() => res(null), 2500));
+  return Promise.race([worldP, timeout]).then(w => {
+    if (!w || !window.d3) return "";
+    /* regional locator: about 100 degrees of longitude, centred on the place */
+    const W = 240, H = 150, proj = d3.geoNaturalEarth1().rotate([-p.lng, 0]).scale(W * 360 / 100 / 5.47).translate([W / 2, H / 2]);
+    const py = proj([p.lng, Math.max(-60, Math.min(70, p.lat))])[1]; proj.translate([W / 2, H / 2 - (py - H / 2)]);
+    const path = d3.geoPath(proj);
+    const hl = p.num && w.byNum[p.num];
+    const land = w.features.map(f => `<path class="${f === hl ? "hl" : "land"}" d="${path(f) || ""}"/>`).join("");
+    const [x, y] = proj([p.lng, p.lat]);
+    return `<svg viewBox="0 0 ${W} ${H}" role="img"><path class="ocean" d="${path({type: "Sphere"})}"/>${land}${hl ? `<path class="hl" d="${path(hl)}"/>` : ""}<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4"/></svg>`;
+  }).catch(() => "");
+}
+function shareText() {
+  const won = guesses[guesses.length - 1] === ans.k;
+  const m = {good: "🟩", near: "🟨", absent: "⬜"};
+  return `Placeword No. ${A.day()} ${won ? guesses.length : "X"}/6${hard ? "*" : ""}${hints ? " " + "💡".repeat(hints) : ""}\n` + guesses.map(g => score(g, ans.k).map(s => m[s]).join("")).join("\n");
+}
+function showReveal(svg) {
+  const p = ans, daily = mode === "daily";
+  const dock = $("dock");
+  dock.innerHTML = `<div class="reveal">${placeHTML(p, svg)}<div class="row center">${daily
+    ? `<button class="btn primary" id="seeRes">See results</button><button class="btn" id="goPractice">Practice</button>`
+    : `<button class="btn primary" id="nextP">Next place</button>${A.result(SLUG) ? "" : `<button class="btn" id="backDaily">${A.archive ? "Back to No. " + A.day() : "Today’s puzzle"}</button>`}`}</div></div>`;
+  const sr = $("seeRes"); if (sr) sr.onclick = () => openResults(svg);
+  const gp = $("goPractice"); if (gp) gp.onclick = startPractice;
+  const np = $("nextP"); if (np) { np.onclick = startPractice; setTimeout(() => np.focus({preventScroll: true}), 50); }
+  const bd = $("backDaily"); if (bd) bd.onclick = () => startDaily(true);
+}
+function openResults(svg) {
+  const won = guesses[guesses.length - 1] === ans.k, n = guesses.length;
+  A.results({
+    title: won ? PRAISE[n - 1] : "Not this time",
+    big: won ? `${n}/6` : "X/6",
+    sub: won ? `${pts(n, hints)} points` + (hints ? ` (${SCORES[n - 1]} before hints)` : "") : `0 points. The place was ${ans.n}.`,
+    shareText: shareText(),
+    extra: recapHTML() + placeHTML(ans, svg)
+  });
+}
+function finish(won, fresh) {
+  renderTop(); A.hint(null);
+  if (fresh) {
+    if (won) {
+      rows[guesses.length - 1].tiles.forEach((t, i) => setTimeout(() => t.classList.add("win"), i * 90));
+      A.sound("win"); A.toast(PRAISE[guesses.length - 1]);
+    } else { A.sound("bad"); A.toast(`The place was ${ans.n}`); }
+    if (mode === "daily") {
+      A.record(SLUG, {won, score: won ? pts(guesses.length, hints) : 0, bucket: won ? String(guesses.length) : "X", hints, detail: {g: guesses.slice(), hard, hint: hints > 0, h: hints, hl: ans.hl, k: ans.k}});
+    }
+  }
+  $("live").textContent = (won ? `Solved in ${guesses.length}. ` : "Out of guesses. ") + `The place was ${ans.n}, ${HINT[ans.t] || "a place"} in ${ans.in}.`;
+  const answerAtEnd = ans;
+  mapSVG(ans).then(svg => {
+    if (ans !== answerAtEnd) return;
+    setTimeout(() => {
+      if (ans !== answerAtEnd) return;
+      showReveal(svg);
+      if (mode === "daily") openResults(svg);
+    }, fresh ? 1500 : 150);
+  });
+}
+function save() { if (mode === "daily" && !A.result(SLUG)) A.saveState(SLUG, {guesses, hard, hint: hints > 0, h: hints, hl: ans.hl, k: ans.k}); }
+
+/* ---------------- modes ---------------- */
+function resetDock() { $("dock").innerHTML = `<div class="kbd" id="kbd" aria-label="Keyboard"></div>`; buildKbd(); }
+function startDaily(fromPractice) {
+  started = true;
+  mode = "daily"; ans = DAILY; cur = ""; busy = false;
+  const rec = A.result(SLUG), st = A.loadState(SLUG);
+  const src = rec && rec.detail && Array.isArray(rec.detail.g) ? {guesses: rec.detail.g, hard: rec.detail.hard, hint: rec.detail.hint, h: rec.detail.h, hl: rec.detail.hl} : st;
+  guesses = src && Array.isArray(src.guesses) ? src.guesses.filter(g => typeof g === "string" && /^[a-z]{5}$/.test(g)).slice(0, 6) : [];
+  if (src && guesses.length) hard = !!src.hard;
+  /* older saves only had hint:true (the free "kind of place" hint) */
+  hints = src ? Math.min(HINT_MAX, src.h != null ? +src.h || 0 : src.hint ? 1 : 0) : 0;
+  ans.hl = src && src.hl != null ? src.hl : DAILY_HL;
+  if (hints >= 3 && ans.hl == null) ans.hl = 0;
+  over = guesses.includes(ans.k) || guesses.length >= 6 || !!rec;
+  resetDock(); renderAll();
+  if (over) {
+    if (guesses.length) finish(guesses.includes(ans.k), false);
+    else { mapSVG(ans).then(svg => { showReveal(svg); A.results({title: rec.won ? "Solved" : "Not this time", big: rec.bucket ? rec.bucket + "/6" : "", sub: `${rec.score || 0} points`, extra: placeHTML(ans, svg)}); }); }
+  }
+}
+function startPractice() {
+  if (busy) return;
+  started = true; mode = "practice"; let p; do { p = A.pick(PLACES); } while (p === DAILY || (ans && p === ans));
+  ans = Object.assign({}, p, {hl: null}); guesses = []; cur = ""; over = false; busy = false; hints = 0;
+  resetDock(); renderAll();
+}
+
+/* ---------------- boot ---------------- */
+buildBoard(); buildKbd();
+Promise.all([fetch("places.json").then(r => r.json()), fetch("words.json").then(r => r.json())]).then(([places, words]) => {
+  PLACES = places.map(p => Object.assign({k: p.w.toLowerCase()}, p));
+  PLACES.forEach(p => BYWORD[p.k] = p);
+  for (let i = 0; i < words.v.length; i += 5) VALID.add(words.v.slice(i, i + 5));
+  PLACES.forEach(p => VALID.add(p.k));
+  /* Daily answers come only from places a casual player has a fair chance of knowing; the rest stay valid guesses and turn up in practice.
+     A day already started or finished before this change (its save has no answer stored) keeps the place it was played with. */
+  const at = (arr, d) => arr[(((d - 1) % arr.length) + arr.length) % arr.length];
+  const legacy = at(A.shuffle(PLACES, A.rng("placeword:order:v1")), A.day());
+  ORDER = A.shuffle(PLACES.filter(p => !NOT_DAILY.has(p.w.normalize("NFD").replace(/[^A-Z]/g, ""))), A.rng("placeword:order:v2"));
+  const rec0 = A.result(SLUG), st0 = A.loadState(SLUG), src0 = rec0 ? rec0.detail : st0;
+  DAILY = src0 && src0.k && BYWORD[src0.k] ? BYWORD[src0.k] : (rec0 || st0) ? legacy : at(ORDER, A.day());
+  ans = DAILY; renderTop();
+  window.__test = {get answer() { return ans && ans.k; }, get place() { return ans; }, get mode() { return mode; }, get over() { return over; }, get busy() { return busy; }, get guesses() { return guesses.slice(); }, get hints() { return hints; }, valid: w => VALID.has(w), count: PLACES.length, places: () => PLACES};
+  A.splash({onPlay: () => startDaily(), onPractice: startPractice, onResults: () => startDaily()});
+}).catch(e => { console.error(e); $("board").innerHTML = `<p class="note">Could not load the puzzle. Please reload.</p>`; });
+})();
+</script>
+</body>
+</html>

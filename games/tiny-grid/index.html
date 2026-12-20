@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A five-by-five crossword. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/tiny-grid/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Tiny Grid · Inkling">
+<meta property="og:description" content="A five-by-five crossword. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Tiny Grid · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+:root{--tg-rule:#121212;--tg-block:#121212;--tg-cell:#ffffff;--tg-word:var(--game);--tg-cur:#6fa7d6}
+@supports (background:color-mix(in srgb,red,blue)){:root{--tg-cur:color-mix(in srgb,var(--game) 68%,#1b4f86)}}
+:root[data-theme="dark"]{--tg-rule:#5e5e63;--tg-block:#000;--tg-cell:#2a2a2d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tg-rule:#5e5e63;--tg-block:#000;--tg-cell:#2a2a2d}}
+
+.alm-game.tg{max-width:920px;padding:12px 14px 14px;gap:10px}
+.tg-wrap{display:flex;gap:34px;justify-content:center;align-items:flex-start}
+.tg-play{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:440px}
+
+/* toolbar */
+.tg-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:0 0 8px}
+.tg-left{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tg-timer{font-family:var(--display);font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;min-width:52px}
+.tg-timer.pen{animation:tgpen .7s ease-out}
+@keyframes tgpen{30%{color:var(--bad)}}
+.tg-label{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-tools{display:flex;align-items:center;gap:4px;position:relative}
+.tg-link{border:0;background:none;font-weight:600;font-size:14px;min-height:40px;padding:0 10px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.tg-link[hidden],.ibtn[hidden]{display:none}
+.tg-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.tg-link[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tg-link:hover{background:var(--soft)}
+.tg-menu{position:absolute;right:0;top:44px;z-index:30;background:var(--bg);border:1px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);min-width:190px;padding:6px 0;display:none}
+.tg-menu.open{display:block;animation:tgdrop .14s ease-out}
+@keyframes tgdrop{from{opacity:0;transform:translateY(-4px)}}
+.tg-menu h4{margin:8px 14px 2px;font-size:13px;font-weight:700;color:var(--muted);font-family:var(--body)}
+.tg-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 14px;font-size:15px;cursor:pointer}
+.tg-menu button:hover,.tg-menu button:focus-visible{background:var(--soft);outline:none}
+.tg-menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+
+/* clue bar */
+.tg-clue{width:100%;display:flex;align-items:stretch;min-height:54px;background:var(--tg-word);color:#121212;border-radius:4px}
+.tg-clue button{flex:none;width:40px;border:0;background:none;color:#121212;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.tg-clue button:not(.tg-ctext):hover{background:rgba(0,0,0,.08)}
+.tg-clue svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tg-clue .tg-ctext{flex:1;width:auto;justify-content:flex-start;display:flex;align-items:center;gap:10px;padding:6px 4px;font-size:16px;line-height:1.25;cursor:pointer;min-width:0;text-align:left;font-weight:500}
+.tg-ctext b{font-weight:800;white-space:nowrap}
+
+/* grid */
+.tg-gwrap{position:relative}
+.tg-grid{--sz:min(calc(100vw - 28px),420px,calc(100vh - 290px));width:var(--sz);height:var(--sz);min-width:240px;min-height:240px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:1px;background:var(--tg-rule);border:2px solid var(--tg-rule);user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:none}
+body.kb .tg-grid{--sz:min(calc(100vw - 28px),420px,calc(100vh - 400px))}
+@supports (height:100svh){.tg-grid{--sz:min(calc(100vw - 28px),420px,calc(100svh - 290px))}body.kb .tg-grid{--sz:min(calc(100vw - 28px),420px,calc(100svh - 400px))}}
+.tg-grid:focus,.tg-grid:focus-visible{outline:none}
+.tg-row{display:contents}
+.cell{position:relative;background:var(--tg-cell);display:flex;align-items:center;justify-content:center;font-family:var(--body);font-weight:600;font-size:calc(var(--sz) / 8.6);text-transform:uppercase;line-height:1;cursor:pointer;color:var(--ink)}
+.cell.blk{background:var(--tg-block);cursor:default}
+.cell .num{position:absolute;left:4px;top:3px;font-size:calc(var(--sz) / 30);font-weight:600;line-height:1}
+.cell.word{background:var(--tg-word);color:#121212}
+.cell.cur{background:var(--tg-cur);color:#121212}
+.cell .l{display:block;margin-top:calc(var(--sz) / 60)}
+.cell.wrong .l{color:var(--bad)}
+.cell.wrong{overflow:hidden}
+.cell.wrong::after{content:"";position:absolute;left:calc(50% - 1px);top:-21%;width:2px;height:142%;background:var(--bad);transform:rotate(45deg);pointer-events:none}
+.cell.rev::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 calc(var(--sz) / 18) calc(var(--sz) / 18) 0;border-color:transparent var(--bad) transparent transparent}
+.cell.ok .l{color:var(--good)}
+.cell.okflash{animation:tgok .5s ease-out}
+@keyframes tgok{40%{background:var(--good);color:#fff}}
+.tg-grid.solved .cell:not(.blk){animation:tgwave .55s ease-out both}
+@keyframes tgwave{0%{transform:none}40%{transform:translateY(-5px);background:var(--tg-word);color:#121212}100%{transform:none}}
+.tg-grid.done .cell{cursor:default}
+.tg-pause{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);border:2px solid var(--tg-rule);z-index:5}
+.tg-pause p{font-family:var(--display);font-size:26px;font-weight:700;margin:0}
+.tg-gwrap.paused .tg-pause{display:flex}
+
+/* clue lists (desktop) */
+.tg-lists{display:none;gap:24px;width:400px;flex:none}
+.tg-lists section{flex:1;min-width:0}
+.tg-lists h3{font-family:var(--display);font-size:20px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:4px}
+.tg-lists ol{list-style:none;margin:0;padding:0}
+.tg-lists li{display:flex;gap:8px;padding:6px 8px;font-size:15px;line-height:1.3;cursor:pointer;border-left:4px solid transparent;border-radius:2px}
+.tg-lists li b{min-width:16px;font-weight:800}
+.tg-lists li:hover{background:var(--soft)}
+.tg-lists li.cross{border-left-color:var(--tg-word)}
+.tg-lists li.act{background:var(--tg-word);color:#121212}
+.tg-lists li.full:not(.act) span{color:var(--muted)}
+@media (min-width:860px){.tg-lists{display:flex}.tg-grid{--sz:min(420px,calc(100vh - 250px))}.tg-play{width:auto}}
+
+/* on-screen keyboard */
+.tg-kbd{display:none;width:100%;max-width:520px}
+body.kb .tg-kbd{display:flex}
+.tg-kbd button{height:54px;touch-action:manipulation}
+.tg-kbd button:active{background:var(--tg-cur);color:#121212}
+.tg-kbd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* help + results bits */
+.tg-ex{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:34px;gap:1px;background:var(--tg-rule);border:2px solid var(--tg-rule);width:max-content;margin:6px auto 12px}
+.tg-ex span{display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--tg-cell);color:var(--ink)}
+.tg-ex .b{background:var(--tg-block)}
+.tg-ex .w,.tg-ex .c{color:#121212}.tg-ex .w{background:var(--game)}.tg-ex .c{background:var(--tg-cur)}
+.tg-best{text-align:center;font-size:14px;color:var(--muted);margin:4px 0 0}
+.tg-recap{display:grid;grid-template-columns:repeat(5,30px);grid-auto-rows:30px;gap:1px;background:var(--tg-rule);border:2px solid var(--tg-rule);width:max-content;margin:16px auto 6px}
+.tg-recap span{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:var(--game);color:#121212;position:relative}
+.tg-recap .b{background:var(--tg-block)}
+.tg-recap .r{background:var(--tg-cell);color:var(--ink)}
+.tg-recap .r::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 8px 8px 0;border-color:transparent var(--bad) transparent transparent}
+.tg-key{display:flex;justify-content:center;gap:16px;font-size:13px;color:var(--muted);margin:0 0 4px}
+.tg-key i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border:1px solid var(--tg-rule);background:var(--game)}
+.tg-key i.r{background:var(--tg-cell);border-top-right-radius:0;box-shadow:inset -4px 4px 0 -2px var(--bad)}
+.tg-actions{margin-top:12px}
+</style>
+</head>
+<body data-game="tiny-grid">
+<main class="alm-game tg" id="game">
+  <div class="tg-wrap">
+    <div class="tg-play">
+      <div class="tg-bar">
+        <div class="tg-left"><span class="tg-timer" id="timer" role="timer" aria-label="Elapsed time">0:00</span><span class="tg-label" id="label"></span></div>
+        <div class="tg-tools">
+          <button class="tg-link" id="modeBtn" type="button">Practice</button>
+          <button class="tg-link" id="resBtn" type="button" hidden>Results</button>
+          <button class="ibtn" id="pauseBtn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+          <button class="tg-link" id="toolsBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Check<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="tg-menu" id="menu" role="menu" aria-label="Check and reveal">
+            <h4>Check</h4>
+            <button role="menuitem" data-act="check-letter">Letter</button>
+            <button role="menuitem" data-act="check-word">Word</button>
+            <button role="menuitem" data-act="check-puzzle">Puzzle</button>
+            <hr>
+            <button role="menuitem" data-act="reveal-puzzle">Reveal the grid (ends the game)</button>
+            <hr>
+            <button role="menuitem" data-act="clear">Clear my letters</button>
+          </div>
+        </div>
+      </div>
+      <div class="tg-clue" id="cluebar">
+        <button id="prevClue" type="button" aria-label="Previous clue"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="tg-ctext" id="ctext" type="button" aria-live="polite" title="Switch direction"></button>
+        <button id="nextClue" type="button" aria-label="Next clue"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="tg-gwrap" id="gwrap">
+        <div class="tg-grid" id="grid" tabindex="0" role="grid" aria-label="Crossword grid. Type letters; Space switches direction; Tab moves to the next clue."></div>
+        <div class="tg-pause"><p>Paused</p><button class="btn primary" id="resumeBtn" type="button">Resume</button></div>
+      </div>
+      <div class="kbd tg-kbd" id="kbd" aria-label="On-screen keyboard"></div>
+    </div>
+    <div class="tg-lists" id="lists">
+      <section><h3>Across</h3><ol id="listA"></ol></section>
+      <section><h3>Down</h3><ol id="listD"></ol></section>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "tiny-grid";
+const $ = id => document.getElementById(id);
+const say = msg => { document.querySelectorAll(".alm-toast").forEach(t => t.remove()); A.toast(msg); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const touch = matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints > 0 && "ontouchstart" in window);
+if (touch) document.body.classList.add("kb");
+
+let PUZ = [];
+let mode = "daily", pIdx = 0, sol = [], entries = [], cellEntry = [], numAt = [], cellEls = [];
+let letters = [], revealed = [], wrong = [], cur = 0, dir = "a";
+let elapsed = 0, running = false, paused = false, done = false, gaveUp = false, last = performance.now(), loaded = false, hints = 0;
+const HINT_SECS = 15; // each hint adds this much to your time
+
+const BANDS = ["<1m", "1-2m", "2-3m", "3-5m", "5m+", "X"];
+const band = s => s < 60 ? "<1m" : s < 120 ? "1-2m" : s < 180 ? "2-3m" : s < 300 ? "3-5m" : "5m+";
+const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+A.statsOpts[SLUG] = {buckets: BANDS, distTitle: "Solve times", showScore: false, bucketLabel: k => k === "X" ? "Revealed" : k};
+A.help(SLUG, `<p>A five-by-five crossword with a bit of everything: history, geography, science, nature, language, the arts, food and sport. Fill every white square so each Across and Down answer fits its clue.</p>
+  <h3>Example</h3>
+  <p style="margin:0">Clue <b>1A</b>: Egypt’s great river</p>
+  <div class="tg-ex" aria-hidden="true"><span class="b"></span><span class="w">N</span><span class="w">I</span><span class="c">L</span><span class="w">E</span></div>
+  <p>The blue run is the answer you are filling. The darker square is where your next letter goes.</p>
+  <h3>Controls</h3>
+  <ul><li><b>Tap a square</b> to select it. Tap it again, or press <b>Space</b>, to switch between Across and Down.</li>
+  <li>Typing moves you forward. <b>Backspace</b> steps back, the <b>arrow keys</b> move around, and <b>Tab</b> or <b>Enter</b> jumps to the next clue.</li>
+  <li><b>Check</b> marks wrong letters with a red slash. It’s free.</li>
+  <li><b>Hints:</b> the bulb at the top fills in one letter of the answer you’re on and flags it with a red corner. Each hint adds ${HINT_SECS} seconds to your time.</li>
+  <li><b>Reveal the grid</b> (under Check) fills in everything and ends the game unsolved.</li>
+  <li>Your time is your score. The clock stops while the game is paused, hidden or behind a panel.</li></ul>
+  <p><b>Practice</b> gives you random grids that don’t count toward your stats.</p>`);
+
+/* ---------------- puzzle model ---------------- */
+function dailyIndex() {
+  const n = PUZ.length, d = A.day() - 1, cyc = Math.floor(d / n), k = ((d % n) + n) % n;
+  return A.shuffle(PUZ.map((_, i) => i), A.rng("tiny-grid:cycle:" + cyc))[k];
+}
+function build(idx) {
+  const P = PUZ[idx]; pIdx = idx; sol = P.g.split(""); entries = []; numAt = Array(25).fill(0);
+  cellEntry = Array.from({length: 25}, () => ({a: -1, d: -1}));
+  const ca = {}, cd = {}; P.a.forEach(([k, c]) => ca[k] = c); P.d.forEach(([k, c]) => cd[k] = c);
+  let n = 0;
+  for (let i = 0; i < 25; i++) {
+    if (sol[i] === "#") continue; const r = i / 5 | 0, c = i % 5;
+    const sa = (c === 0 || sol[i - 1] === "#") && c < 4 && sol[i + 1] !== "#";
+    const sd = (r === 0 || sol[i - 5] === "#") && r < 4 && sol[i + 5] !== "#";
+    if (!sa && !sd) continue;
+    numAt[i] = ++n;
+    if (sa) { const cells = []; for (let k = c; k < 5 && sol[r * 5 + k] !== "#"; k++) cells.push(r * 5 + k); entries.push({dir: "a", num: n, clue: ca[n], cells}); }
+    if (sd) { const cells = []; for (let k = r; k < 5 && sol[k * 5 + c] !== "#"; k++) cells.push(k * 5 + c); entries.push({dir: "d", num: n, clue: cd[n], cells}); }
+  }
+  entries.sort((x, y) => x.dir === y.dir ? x.num - y.num : (x.dir === "a" ? -1 : 1));
+  entries.forEach((e, ei) => e.cells.forEach(ci => cellEntry[ci][e.dir] = ei));
+}
+const white = () => sol.map((_, i) => i).filter(i => sol[i] !== "#");
+const isFull = () => white().every(i => letters[i]);
+const isRight = () => white().every(i => letters[i] === sol[i]);
+
+/* ---------------- render ---------------- */
+const grid = $("grid");
+function renderGrid() {
+  grid.innerHTML = ""; cellEls = []; grid.classList.remove("solved");
+  let row = null;
+  for (let i = 0; i < 25; i++) {
+    if (i % 5 === 0) { row = document.createElement("div"); row.className = "tg-row"; row.setAttribute("role", "row"); grid.appendChild(row); }
+    const d = document.createElement("div"); d.className = "cell" + (sol[i] === "#" ? " blk" : ""); d.dataset.i = i; d.setAttribute("role", "gridcell");
+    if (sol[i] !== "#") d.innerHTML = (numAt[i] ? `<span class="num">${numAt[i]}</span>` : "") + `<span class="l"></span>`;
+    else d.setAttribute("aria-label", "black square");
+    row.appendChild(d); cellEls.push(d);
+  }
+  const la = $("listA"), ld = $("listD"); la.innerHTML = ""; ld.innerHTML = "";
+  entries.forEach((e, ei) => {
+    const li = document.createElement("li"); li.innerHTML = `<b>${e.num}</b><span>${A.esc(e.clue)}</span>`;
+    li.addEventListener("click", () => { if (done) return; gotoEntry(ei); grid.focus({preventScroll: true}); });
+    (e.dir === "a" ? la : ld).appendChild(li); e.li = li;
+  });
+  paint();
+}
+function curEntry() { let e = cellEntry[cur][dir]; if (e < 0) { dir = dir === "a" ? "d" : "a"; e = cellEntry[cur][dir]; } return e; }
+function paint() {
+  const ei = curEntry(), E = entries[ei], cross = entries[cellEntry[cur][dir === "a" ? "d" : "a"]];
+  for (let i = 0; i < 25; i++) {
+    if (sol[i] === "#") continue; const el = cellEls[i];
+    el.querySelector(".l").textContent = letters[i] || "";
+    el.classList.toggle("cur", !done && i === cur);
+    el.classList.toggle("word", !done && E.cells.includes(i) && i !== cur);
+    el.classList.toggle("rev", !!revealed[i]);
+    el.classList.toggle("wrong", !!wrong[i]);
+    el.setAttribute("aria-label", (numAt[i] ? numAt[i] + ", " : "") + (letters[i] || "blank") + (revealed[i] ? ", revealed" : "") + (wrong[i] ? ", wrong" : ""));
+    el.setAttribute("aria-selected", i === cur ? "true" : "false");
+  }
+  $("ctext").innerHTML = `<b>${E.num}${E.dir === "a" ? "A" : "D"}</b><span>${A.esc(E.clue)}</span>`;
+  entries.forEach((e, k) => {
+    e.li.classList.toggle("act", !done && k === ei); e.li.classList.toggle("cross", !done && e === cross);
+    e.li.classList.toggle("full", e.cells.every(c => letters[c]));
+  });
+  grid.classList.toggle("done", done);
+  offerHint();
+}
+/* hints: fill in one letter, preferring the selected square, then the answer you're on, then anywhere */
+function hintCell() {
+  const off = i => letters[i] !== sol[i];
+  if (off(cur)) return cur;
+  const inWord = entries[curEntry()].cells.find(off); if (inWord != null) return inWord;
+  const any = white().find(off); return any == null ? null : any;
+}
+function offerHint() {
+  if (!loaded || done || paused || hintCell() == null) return A.hint(null);
+  const i = hintCell(), E = entries[cellEntry[i][dir] >= 0 ? cellEntry[i][dir] : cellEntry[i][dir === "a" ? "d" : "a"]];
+  A.hint({label: i === cur ? "Fill in the selected square" : `Fill in a letter in ${E.num}${E.dir === "a" ? " Across" : " Down"}`, cost: `Adds ${HINT_SECS} seconds to your time`, counts: mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!canPlay()) return; const i = hintCell(); if (i == null) return;
+  tick(); hints++; elapsed += HINT_SECS; letters[i] = sol[i]; revealed[i] = true; wrong[i] = false;
+  if (cellEntry[i][dir] < 0) dir = dir === "a" ? "d" : "a";
+  cur = i; paint(); tick(); save(); A.sound("flip");
+  const el = cellEls[i].querySelector(".l"); el.classList.remove("pop"); void el.offsetWidth; if (!reduce) el.classList.add("pop");
+  const t = $("timer"); t.classList.remove("pen"); void t.offsetWidth; t.classList.add("pen");
+  say(`+${HINT_SECS} seconds`); setTimeout(() => grid.focus({preventScroll: true}), 0); checkSolved();
+}
+
+/* ---------------- clock ---------------- */
+const blocked = () => document.hidden || !!document.querySelector(".alm-scrim") || !!document.querySelector(".splash");
+function tick() {
+  const now = performance.now();
+  if (running && !paused && !done && !blocked()) elapsed += Math.min(now - last, 2000) / 1000;
+  last = now; $("timer").textContent = fmt(elapsed);
+}
+setInterval(() => { tick(); if (running && !done && mode === "daily" && Math.floor(elapsed) % 5 === 0) save(); }, 250);
+document.addEventListener("visibilitychange", () => { if (document.hidden) { tick(); save(); } last = performance.now(); });
+function setPaused(p) {
+  if (done || !loaded) return; tick(); paused = p; last = performance.now();
+  $("gwrap").classList.toggle("paused", p);
+  $("pauseBtn").innerHTML = p ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
+  $("pauseBtn").setAttribute("aria-label", p ? "Resume" : "Pause"); offerHint();
+  if (p) $("resumeBtn").focus({preventScroll: true}); else grid.focus({preventScroll: true});
+}
+$("pauseBtn").onclick = () => setPaused(!paused);
+$("resumeBtn").onclick = () => setPaused(false);
+
+/* ---------------- movement and typing ---------------- */
+function gotoEntry(ei, preferEmpty = true) {
+  const E = entries[ei]; dir = E.dir; let c = E.cells[0];
+  if (preferEmpty) { const em = E.cells.find(x => !letters[x]); if (em != null) c = em; }
+  cur = c; paint();
+}
+function nextEntry(step) {
+  const ei = curEntry(); let k = ei; const full = isFull();
+  for (let t = 0; t < entries.length; t++) { k = (k + step + entries.length) % entries.length; if (full || entries[k].cells.some(c => !letters[c])) break; }
+  gotoEntry(k);
+}
+function selectCell(i) {
+  if (sol[i] === "#" || done) return;
+  if (i === cur) toggleDir(); else { cur = i; if (cellEntry[i][dir] < 0) dir = dir === "a" ? "d" : "a"; paint(); }
+}
+function toggleDir() { const o = dir === "a" ? "d" : "a"; if (cellEntry[cur][o] >= 0) dir = o; paint(); A.sound("flip"); }
+const canPlay = () => loaded && !done && !paused;
+function typeLetter(ch) {
+  if (!canPlay()) return;
+  if (revealed[cur]) { advance(); return; }
+  letters[cur] = ch; wrong[cur] = false;
+  const el = cellEls[cur].querySelector(".l"); el.classList.remove("pop"); void el.offsetWidth; if (!reduce) el.classList.add("pop");
+  A.sound("tap"); advance(); checkSolved(); save();
+}
+function advance() {
+  const E = entries[curEntry()], pos = E.cells.indexOf(cur);
+  for (let k = pos + 1; k < E.cells.length; k++) if (!letters[E.cells[k]]) { cur = E.cells[k]; paint(); return; }
+  if (E.cells.every(c => letters[c]) && !isFull()) {
+    // word complete: if empty cells remain earlier in this word, none do; move to the next clue with a gap
+    nextEntry(1); return;
+  }
+  if (pos < E.cells.length - 1) cur = E.cells[pos + 1];
+  paint();
+}
+function backspace() {
+  if (!canPlay()) return;
+  if (letters[cur] && !revealed[cur]) { letters[cur] = ""; wrong[cur] = false; }
+  else { const E = entries[curEntry()], pos = E.cells.indexOf(cur); if (pos > 0) { cur = E.cells[pos - 1]; if (!revealed[cur]) { letters[cur] = ""; wrong[cur] = false; } } }
+  paint(); save();
+}
+function moveArrow(dr, dc) {
+  if (done) return;
+  const want = dc ? "a" : "d";
+  if (dir !== want && cellEntry[cur][want] >= 0) { dir = want; paint(); return; }
+  let r = cur / 5 | 0, c = cur % 5;
+  for (let t = 0; t < 5; t++) { r += dr; c += dc; if (r < 0 || r > 4 || c < 0 || c > 4) return; if (sol[r * 5 + c] !== "#") { cur = r * 5 + c; paint(); return; } }
+}
+grid.addEventListener("pointerdown", e => {
+  const t = e.target.closest(".cell"); if (!t || !loaded) return; e.preventDefault();
+  grid.focus({preventScroll: true}); if (paused) return; selectCell(+t.dataset.i);
+});
+document.addEventListener("keydown", e => {
+  if (document.querySelector(".alm-scrim") || document.querySelector(".splash") || !loaded) return;
+  if ($("menu").classList.contains("open")) { if (e.key === "Escape") { toggleMenu(false); $("toolsBtn").focus(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const onBtn = e.target.closest && e.target.closest("button, a, input");
+  if (onBtn && (e.key === " " || e.key === "Enter")) return;
+  if (onBtn && e.key === "Tab") return;
+  if (done || paused) return;
+  const k = e.key;
+  if (/^[a-zA-Z]$/.test(k)) { e.preventDefault(); typeLetter(k.toUpperCase()); }
+  else if (k === "Backspace" || k === "Delete") { e.preventDefault(); backspace(); }
+  else if (k === " ") { e.preventDefault(); toggleDir(); }
+  else if (k === "Tab") { e.preventDefault(); nextEntry(e.shiftKey ? -1 : 1); }
+  else if (k === "Enter") { e.preventDefault(); nextEntry(1); }
+  else if (k === "ArrowLeft") { e.preventDefault(); moveArrow(0, -1); }
+  else if (k === "ArrowRight") { e.preventDefault(); moveArrow(0, 1); }
+  else if (k === "ArrowUp") { e.preventDefault(); moveArrow(-1, 0); }
+  else if (k === "ArrowDown") { e.preventDefault(); moveArrow(1, 0); }
+});
+$("prevClue").onclick = () => { if (canPlay()) nextEntry(-1); };
+$("nextClue").onclick = () => { if (canPlay()) nextEntry(1); };
+$("ctext").onclick = () => { if (canPlay()) toggleDir(); };
+
+/* on-screen keyboard (touch) */
+(function () {
+  const kb = $("kbd");
+  ["QWERTYUIOP", "ASDFGHJKL", "*ZXCVBNM<"].forEach(row => {
+    const d = document.createElement("div"); d.className = "kr";
+    for (const ch of row) {
+      const b = document.createElement("button"); b.type = "button";
+      if (ch === "<") { b.className = "wide"; b.dataset.k = "BS"; b.setAttribute("aria-label", "Backspace"); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg>'; }
+      else if (ch === "*") { b.className = "wide"; b.dataset.k = "SW"; b.setAttribute("aria-label", "Switch direction"); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>'; }
+      else { b.textContent = ch; b.dataset.k = ch; }
+      d.appendChild(b);
+    }
+    kb.appendChild(d);
+  });
+  kb.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
+    if (k === "BS") backspace(); else if (k === "SW") { if (canPlay()) toggleDir(); } else typeLetter(k);
+  });
+  kb.addEventListener("pointerdown", e => { if (e.target.closest("button")) e.preventDefault(); }); // keep focus on the grid
+})();
+
+/* ---------------- check / reveal ---------------- */
+function toggleMenu(o) {
+  const m = $("menu"); o = o == null ? !m.classList.contains("open") : o;
+  m.classList.toggle("open", o); $("toolsBtn").setAttribute("aria-expanded", o ? "true" : "false");
+  if (o) m.querySelector("button").focus({preventScroll: true});
+}
+$("toolsBtn").onclick = e => { e.stopPropagation(); if (canPlay()) toggleMenu(); };
+document.addEventListener("click", e => { if (!e.target.closest("#menu") && !e.target.closest("#toolsBtn")) toggleMenu(false); });
+$("menu").addEventListener("keydown", e => {
+  const items = [...$("menu").querySelectorAll("button")], i = items.indexOf(document.activeElement);
+  if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+});
+$("menu").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; toggleMenu(false);
+  if (b.dataset.act === "reveal-puzzle") return confirmGiveUp();
+  act(b.dataset.act); grid.focus({preventScroll: true});
+});
+function confirmGiveUp() {
+  const m = A.modal({title: "Reveal the grid?", body: `<p>${mode === "daily" ? (A.archive ? "This fills in every answer and ends this puzzle as unsolved." : "This fills in every answer and ends today’s puzzle as unsolved. Your streak will reset.") : "This fills in every answer and ends this practice grid."}</p><div class="row center"><button class="btn" data-no>Keep solving</button><button class="btn primary" data-yes>Reveal</button></div>`});
+  m.body.querySelector("[data-no]").onclick = () => { m.close(); grid.focus({preventScroll: true}); };
+  m.body.querySelector("[data-yes]").onclick = () => { m.close(); act("reveal-puzzle"); };
+}
+function scope(s) { if (s === "letter") return [cur]; if (s === "word") return entries[curEntry()].cells.slice(); return white(); }
+function shake() { grid.classList.remove("shake"); void grid.offsetWidth; grid.classList.add("shake"); }
+function act(a) {
+  if (done) return; const [kind, s] = a.split("-");
+  if (kind === "clear") { white().forEach(i => { if (!revealed[i]) letters[i] = ""; wrong[i] = false; }); paint(); save(); say("Your letters are cleared"); return; }
+  const cells = scope(s);
+  if (kind === "check") {
+    let bad = 0, empty = 0;
+    cells.forEach(i => { if (!letters[i]) { empty++; return; } if (letters[i] !== sol[i]) { wrong[i] = true; bad++; } else { const c = cellEls[i]; c.classList.add("ok"); c.classList.remove("okflash"); void c.offsetWidth; if (!reduce) c.classList.add("okflash"); setTimeout(() => c.classList.remove("ok", "okflash"), 900); } });
+    paint();
+    if (bad) { shake(); A.sound("bad"); say(bad === 1 ? "1 letter is wrong. It has a red slash." : bad + " letters are wrong. They have a red slash."); }
+    else { A.sound("good"); say(empty ? (empty === cells.length ? "Nothing to check yet" : "No mistakes so far") : "All correct"); }
+  }
+  if (kind === "reveal") {
+    if (s === "puzzle") gaveUp = true;
+    cells.forEach(i => { if (letters[i] !== sol[i]) { letters[i] = sol[i]; revealed[i] = true; } wrong[i] = false; });
+    A.sound("flip"); paint(); save(); checkSolved();
+  }
+}
+
+/* ---------------- finishing ---------------- */
+function checkSolved() {
+  if (done || !isFull()) return;
+  if (isRight()) return finish();
+  shake(); A.sound("bad"); say("The grid is full, but some letters are wrong. Use Check to find them.");
+}
+function finish() {
+  tick(); done = true; running = false;
+  const secs = Math.max(1, Math.round(elapsed)), won = !gaveUp, revs = revealed.filter(Boolean).length;
+  if (!reduce) cellEls.forEach((el, i) => el.style.animationDelay = ((i / 5 | 0) + (i % 5)) * 55 + "ms");
+  paint(); grid.classList.add("solved"); A.sound(won ? "win" : "bad");
+  if (mode === "daily") {
+    save();
+    A.record(SLUG, {won, score: won ? Math.max(0, 600 - secs) : null, bucket: won ? band(secs) : "X", detail: {secs, revealed: revs, puzzle: pIdx}, hints});
+    setTimeout(showResults, reduce ? 150 : 1100);
+  } else setTimeout(showPracticeEnd, reduce ? 150 : 1000);
+  updateTools();
+}
+function bestLine() {
+  const recs = A.get("rec:" + SLUG, {}), times = Object.values(recs).filter(r => r && r.won && r.detail && r.detail.secs).map(r => r.detail.secs);
+  if (times.length < 2) return "";
+  const avg = times.reduce((a, b) => a + b, 0) / times.length;
+  return `<p class="tg-best">Your best time is ${fmt(Math.min(...times))}. Your average is ${fmt(avg)}.</p>`;
+}
+/* the finished grid: your own letters in the game colour, revealed ones flagged */
+function recapHTML() {
+  const any = revealed.some(Boolean);
+  return `<div class="tg-recap" role="img" aria-label="Your finished grid">${sol.map((ch, i) => ch === "#" ? `<span class="b"></span>` : `<span class="${revealed[i] ? "r" : ""}">${A.esc(ch)}</span>`).join("")}</div>` +
+    (any ? `<p class="tg-key"><span><i></i>Your letters</span><span><i class="r"></i>Revealed</span></p>` : "");
+}
+function shareGrid() { return [0, 1, 2, 3, 4].map(r => sol.slice(r * 5, r * 5 + 5).map((ch, k) => ch === "#" ? "⬛" : revealed[r * 5 + k] ? "🟨" : "🟦").join("")).join("\n"); }
+function showResults() {
+  const r = A.result(SLUG) || {}, d = r.detail || {};
+  const secs = d.secs != null ? d.secs : Math.round(elapsed), revs = d.revealed != null ? d.revealed : revealed.filter(Boolean).length;
+  const won = r.won != null ? r.won : !gaveUp;
+  const title = !won ? "Grid revealed" : revs ? "Solved, with help" : "Solved";
+  const nh = hints || A.hintsUsed(SLUG), pen = nh ? ` (${nh} hint${nh > 1 ? "s" : ""}, +${nh * HINT_SECS}s)` : "";
+  const sub = !won ? `You revealed the grid, so ${A.archive ? "this puzzle" : "today"} counts as unsolved.` : nh ? `Your time includes ${nh * HINT_SECS} seconds added for hints.` : revs ? `You revealed ${revs} letter${revs > 1 ? "s" : ""}.` : "A clean solve with no hints.";
+  const share = `Tiny Grid No. ${A.day()}\n` + (won ? `Solved in ${fmt(secs)}` + (nh ? ` 💡${nh}` : revs ? `, ${revs} revealed` : "") : `Revealed after ${fmt(secs)}`) + "\n" + shareGrid();
+  const m = A.results({title, big: fmt(secs), sub, shareText: share,
+    extra: recapHTML() + bestLine() + `<div class="row center tg-actions"><button class="btn small" data-practice>Play a practice grid</button></div>`});
+  setTimeout(() => { const sb = m.body.querySelector("[data-share]"); if (sb) sb.focus({preventScroll: true}); }, 60);
+  const p = m.body.querySelector("[data-practice]"); if (p) p.onclick = () => { m.close(true); startPractice(); };
+}
+function showPracticeEnd() {
+  const revs = revealed.filter(Boolean).length;
+  const m = A.modal({title: gaveUp ? "Grid revealed" : "Solved", body: `<div class="res-big">${fmt(elapsed)}</div><p class="res-sub">${gaveUp ? "Practice grid, revealed." : hints ? `Practice grid, ${hints} hint${hints > 1 ? "s" : ""} (+${hints * HINT_SECS}s).` : revs ? `Practice grid, ${revs} letter${revs > 1 ? "s" : ""} revealed.` : "Practice grid, a clean solve."}</p>${recapHTML()}
+    <div class="row center tg-actions"><button class="btn primary" data-again>Next practice grid</button><button class="btn" data-daily>${A.archive ? `Back to No. ${A.day()}` : "Today’s puzzle"}</button></div>`});
+  m.el.querySelector("h2").classList.add("res-title");
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+  m.body.querySelector("[data-daily]").onclick = () => { m.close(true); startDaily(); };
+}
+
+/* ---------------- modes and saving ---------------- */
+function save() {
+  if (mode !== "daily" || !loaded) return;
+  A.saveState(SLUG, {idx: pIdx, letters, revealed, elapsed: Math.round(elapsed * 10) / 10, done, gaveUp, cur, dir, hints});
+}
+function load(idx, saved) {
+  build(idx);
+  letters = Array(25).fill(""); revealed = Array(25).fill(false); wrong = Array(25).fill(false);
+  elapsed = 0; done = false; gaveUp = false; paused = false; hints = 0; $("gwrap").classList.remove("paused");
+  setPaused(false);
+  if (saved && saved.idx === idx) {
+    letters = saved.letters.slice(); revealed = saved.revealed.slice(); elapsed = saved.elapsed || 0; done = !!saved.done; gaveUp = !!saved.gaveUp; hints = saved.hints || 0;
+  }
+  dir = saved && saved.dir || "a"; cur = saved && saved.cur != null && sol[saved.cur] !== "#" ? saved.cur : entries[0].cells[0];
+  loaded = true; renderGrid(); last = performance.now(); running = !done; tick(); updateTools();
+}
+function updateTools() {
+  const daily = mode === "daily";
+  $("label").textContent = daily ? `No. ${A.day()}` : "Practice";
+  $("modeBtn").textContent = daily ? "Practice" : "Daily";
+  $("modeBtn").setAttribute("aria-label", daily ? "Play a practice grid" : A.archive ? `Back to puzzle No. ${A.day()}` : "Back to today's puzzle");
+  $("resBtn").hidden = !(daily && done);
+  $("toolsBtn").hidden = done; $("pauseBtn").hidden = done;
+}
+function startDaily() {
+  mode = "daily"; const idx = dailyIndex(); let s = A.loadState(SLUG);
+  const rec = A.result(SLUG);
+  if (rec && !(s && s.done)) { // finished elsewhere (or state lost): show the solved grid
+    s = {idx, letters: [...PUZ[idx].g].map(ch => ch === "#" ? "" : ch), revealed: Array(25).fill(!rec.won), elapsed: rec.detail && rec.detail.secs || 0, done: true, gaveUp: !rec.won};
+  }
+  load(idx, s); grid.focus({preventScroll: true});
+}
+function startPractice() {
+  if (mode === "daily" && !done) save();
+  mode = "practice"; const today = dailyIndex(); let k;
+  do { k = Math.floor(Math.random() * PUZ.length); } while (PUZ.length > 2 && (k === today || k === pIdx));
+  load(k, null); grid.focus({preventScroll: true});
+}
+$("modeBtn").onclick = () => { if (mode === "daily") startPractice(); else startDaily(); };
+$("resBtn").onclick = showResults;
+
+window.__test = {hints: () => hints, sol: () => sol.join(""), mode: () => mode, done: () => done, elapsed: () => elapsed, idx: () => pIdx, count: () => PUZ.length, entries: () => entries.map(e => ({dir: e.dir, num: e.num, cells: e.cells}))};
+
+fetch("puzzles.json").then(r => { if (!r.ok) throw new Error("Could not load puzzles"); return r.json(); }).then(list => {
+  PUZ = list; build(dailyIndex()); letters = Array(25).fill(""); revealed = Array(25).fill(false); wrong = Array(25).fill(false); cur = entries[0].cells[0]; renderGrid(); updateTools();
+  A.splash({
+    onPlay: startDaily,
+    onPractice: startPractice,
+    onResults: () => { startDaily(); setTimeout(showResults, 300); }
+  });
+}).catch(err => { $("game").innerHTML = `<p class="note">Sorry, the puzzles could not be loaded. ${A.esc(err.message)}</p>`; });
+})();
+</script>
+</body>
+</html>

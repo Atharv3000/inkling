@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guess the animal. Each guess shows how closely you&#x27;re related. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/kin/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Kin · Inkling">
+<meta property="og:description" content="Guess the animal. Each guess shows how closely you&#x27;re related. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Kin · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.kin{height:calc(100vh - 58px);height:calc(100dvh - 58px);max-height:880px;gap:10px;padding-top:12px;padding-bottom:14px}
+.kin [hidden]{display:none!important}
+.k-left{display:inline-flex;align-items:center;gap:6px}
+.k-pips{display:inline-flex;gap:4px;align-items:center}
+.k-pips i{width:9px;height:9px;border-radius:50%;background:var(--ink);transition:transform .25s,background .25s}
+.k-pips i.used{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);transform:scale(.85)}
+.k-pips i.win{background:var(--good)}
+/* the tree */
+.k-tree{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0 10px}
+.k-tree svg.k-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.k-lines path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.k-lines path.dim{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 3}
+.k-lines path.ans{stroke-width:2.4}
+.k-lines circle.nd{fill:var(--ink)}
+.k-lines circle.nd.hi{fill:var(--game);stroke:var(--ink);stroke-width:1.8}
+.k-lines circle.lf{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.k-rows{list-style:none;margin:0;padding:0;position:relative}
+.k-row{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px 2px 0;line-height:1.2}
+.k-row .lbl{min-width:0;flex:1;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.k-node b{font-family:var(--display);font-weight:700;font-size:17px}
+.k-node .rk{font-size:12px;color:var(--muted);font-weight:600}
+.k-node.hi b{background:var(--game);color:#121212;border-radius:4px;padding:1px 7px;margin-left:-7px}
+.k-node.hint .rk:after{content:" (hint)"}
+.k-node.new b{animation:kpop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes kpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.k-guess{min-height:28px}
+.k-guess .nm{font-weight:700;font-size:15px}
+.k-guess .why{font-size:12.5px;color:var(--muted);font-weight:500}
+.k-guess .no{flex:none;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;width:18px;text-align:right}
+.k-guess.new{animation:kin .4s ease}
+@keyframes kin{0%{transform:translateX(-10px);opacity:0}100%{transform:none;opacity:1}}
+.k-ans{min-height:40px}
+.k-ans .q{flex:none;width:30px;height:30px;border-radius:50%;background:var(--game);color:#121212;border:1.8px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:19px;margin-left:-15px}
+.k-ans .nm{font-weight:700;font-size:15px}
+.k-ans .why{font-size:12.5px;color:var(--muted)}
+.k-ans.won .q{background:var(--good);color:#fff;border-color:var(--good)}
+.k-ans.lost .q{background:var(--bad);color:#fff;border-color:var(--bad)}
+.k-ans.reveal .nm{font-family:var(--display);font-size:19px;animation:kpop .5s cubic-bezier(.2,1.4,.4,1)}
+.k-empty{padding:18px 6px;color:var(--muted);font-size:14px;text-align:center}
+#msg{margin:0;min-height:20px;font-size:14px;font-weight:600;text-align:center;flex:none}
+#msg i{font-style:italic}
+#msg.good{color:var(--good)}#msg.bad{color:var(--bad)}
+/* input */
+.k-in{position:relative;display:flex;gap:8px;flex:none}
+.k-in .field{padding:10px 12px;min-width:0;min-height:48px}
+.k-in .btn{min-height:48px;padding:0 20px}
+.k-in .suggest{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;z-index:20;max-height:260px;overflow:auto}
+.k-in .suggest li{align-items:baseline;padding:9px 12px}
+.k-in .suggest li span{font-weight:600}
+.k-in .suggest li small{font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-in .suggest li.done{color:var(--muted)}
+.k-in .suggest li.done small{font-style:normal}
+.k-in.shake{animation:shake .4s}
+/* end of game */
+.k-end{flex:none;background:var(--soft);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.k-end h2{font-size:24px}
+.k-end h2 i{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}
+.k-end p{margin:0;font-size:14.5px;line-height:1.35}
+.k-end .path{font-size:12.5px;color:var(--muted)}
+.k-actions{display:flex;gap:10px;flex:none}
+.k-actions .btn{flex:1;padding:0 14px}
+/* results recap and help */
+.k-sq{display:flex;flex-direction:column;align-items:center;gap:3px;margin:14px 0 6px}
+.k-sq div{display:flex;gap:3px;align-items:center}
+.k-sq i{width:18px;height:18px;border-radius:3px;background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line)}
+.k-sq i.y{background:var(--near);box-shadow:none}
+.k-sq i.g{background:var(--good);box-shadow:none}
+.k-sq span{font-size:12px;color:var(--muted);margin-left:6px;width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-fact{background:var(--soft);border-radius:8px;padding:12px 14px;margin:10px 0 4px;text-align:center}
+.k-fact b{font-family:var(--display);font-size:22px;display:block}
+.k-fact i{font-size:13px;color:var(--muted)}
+.k-fact p{margin:6px 0 0!important;font-size:14.5px}
+.k-demo{border-left:2px solid var(--line);margin:10px 0 12px 6px;padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.k-demo div{display:flex;gap:8px;align-items:baseline}
+.k-demo b{font-family:var(--display);font-size:16px}
+.k-demo .d1{padding-left:14px}.k-demo .d2{padding-left:28px}
+.k-demo small{color:var(--muted)}
+.k-demo .hi{background:var(--game);color:#121212;border-radius:4px;padding:0 6px}
+.k-demo .q{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--game);color:#121212;border:1.5px solid #121212;align-items:center;justify-content:center;font-weight:700}
+@media (min-width:600px){.k-node b{font-size:18px}.k-guess .nm{font-size:15.5px}}
+@media (max-height:640px){.k-row{min-height:26px}.k-node b{font-size:16px}}
+</style>
+</head>
+<body data-game="kin">
+<main class="alm-game kin" id="game">
+  <div class="meta-line"><span id="mNo">No.</span><span class="k-left" id="mLeft" aria-live="polite"></span></div>
+  <div class="k-tree" id="tree" role="group" aria-label="Tree of life: how your guesses are related to the hidden animal">
+    <svg class="k-lines" id="lines" aria-hidden="true"></svg>
+    <ol class="k-rows" id="rows"></ol>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+  <div id="endBox" class="k-end" hidden></div>
+  <form class="k-in" id="form" autocomplete="off">
+    <label class="sr" for="guess">Guess an animal</label>
+    <input class="field" id="guess" type="text" placeholder="Type an animal" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+    <button class="btn primary" id="go" type="submit">Guess</button>
+    <ul class="suggest" id="sugg" role="listbox" aria-label="Matching animals" hidden></ul>
+  </form>
+  <div class="k-actions" id="actions" hidden></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "kin", MAX = 10, HINTS = 3, HINT_COST = 10;
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, reduced ? Math.min(ms, 60) : ms));
+const RANKS = ["phylum", "class", "order", "family", "genus"];
+let AN = [], NAMES = {}, byName = {}, entries = [], POOL = [], S = null, mode = "none", busy = false;
+
+A.help(SLUG, `<p>Find the hidden animal. Every guess is placed on a <b>tree of life</b> next to it, showing the closest group the two share.</p>
+<ul><li>Type any animal and pick it from the list.</li>
+<li>The groups go from broad to narrow: <b>phylum</b>, <b>class</b>, <b>order</b>, <b>family</b>, <b>genus</b>.</li>
+<li>Each guess also shows its own next group, so you know where the answer is <i>not</i>.</li>
+<li>You have ${MAX} guesses.</li></ul>
+<p>For example, if the answer were a leopard:</p>
+<div class="k-demo">
+<div><b>Mammals</b><small>class</small></div>
+<div class="d1">Horse <small>order: odd-toed ungulates</small></div>
+<div class="d1"><b class="hi">Cats</b><small>family</small></div>
+<div class="d2">Domestic cat <small>genus: Felis</small></div>
+<div class="d2"><span class="q">?</span><small>the answer is a cat, but not in the genus Felis</small></div>
+</div>
+<p>So the answer is a cat, but not a horse’s kind of mammal or a house cat’s genus. Lion, tiger and jaguar share its genus, <i>Panthera</i>.</p>
+<p>Score: 100 for a first-guess win, 10 less for each extra guess. <b>Hints</b> (the bulb) reveal the answer’s next group down, starting with its class, for ${HINT_COST} points each, up to ${HINTS} a game.</p>
+<p class="note" style="text-align:left">Keys: type, use the up and down arrows to pick a suggestion, Enter to guess.</p>`);
+A.statsOpts[SLUG] = {buckets: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "X"], bucketLabel: k => k === "X" ? "Lost" : k, distTitle: "Guesses used", scoreUnit: "pts", showScore: true};
+
+/* ---------- taxonomy ---------- */
+const share = (a, b) => { let k = 0; while (k < 5 && a.t[k] === b.t[k]) k++; return k; }; // 0..5 ranks in common
+const gname = (k, x) => k === 4 ? x : (NAMES[x] || x); // genus names stay Latin
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function groupLabel(k, animal) { // k = 1..5, the animal's group at that rank
+  const x = animal.t[k - 1];
+  return k === 5 ? `<i>${A.esc(x)}</i>` : A.esc(gname(k - 1, x));
+}
+function verdict(k) {
+  const a = S.ans;
+  if (k === 0) return "Only distant relatives: both are animals.";
+  if (k <= 2) return `Both are ${A.esc(gname(k - 1, a.t[k - 1]))}.`;
+  if (k <= 4) return `Same ${RANKS[k - 1]}: ${A.esc(gname(k - 1, a.t[k - 1]))}.`;
+  return `Same genus: <i>${A.esc(a.t[4])}</i>.`;
+}
+
+/* ---------- state ---------- */
+function newState(ans) { return {a: ans.n, g: [], h: 0, hd: 0, done: false, won: false}; }
+const guesses = () => S.g.map(n => byName[n]);
+const depthOf = g => g.n === S.ans.n ? 6 : share(g, S.ans);
+const known = () => Math.min(5, Math.max(S.done ? 5 : 0, hintDepth(), ...guesses().map(g => Math.min(5, depthOf(g)))));
+const hintDepth = () => S.hd || 0;
+const scoreOf = () => S.won ? Math.max(10, 100 - 10 * (S.g.length - 1) - HINT_COST * S.h) : 0;
+function save() { if (mode === "daily") A.saveState(SLUG, {a: S.a, g: S.g, h: S.h, hd: S.hd || 0, done: S.done, won: S.won}); }
+
+/* ---------- tree ---------- */
+const STEP = 15, X0 = 12;
+function render(opts = {}) {
+  const K = known(), gs = guesses(), rows = [], fresh = opts.fresh, freshNode = opts.freshNode;
+  // header: the answer's groups from the root down to the deepest known one; guesses hang off the node where they part ways
+  for (let d = 0; d <= K; d++) {
+    const name = d === 0 ? "Animals" : cap(gname(d - 1, S.ans.t[d - 1]));
+    const rk = d === 0 ? "kingdom" : RANKS[d - 1] + (d === 5 ? "" : " " + S.ans.t[d - 1]);
+    const fromHint = d > 0 && d <= hintDepth() && !gs.some(g => Math.min(5, depthOf(g)) >= d);
+    rows.push({type: "n", d, html: `<span class="lbl"><b>${d === 5 ? `<i>${A.esc(name)}</i>` : A.esc(name)}</b><span class="rk">${A.esc(d === 5 ? "genus" : rk)}</span></span>`, hi: d === K && !S.done, hint: fromHint, isNew: freshNode != null && d > freshNode});
+    gs.forEach((g, i) => {
+      const k = Math.min(5, depthOf(g));
+      if (g.n === S.ans.n || k !== d) return;
+      const why = k < 5 ? `${RANKS[k]}: ${groupLabel(k + 1, g)}` : `<i>${A.esc(g.s)}</i>`;
+      rows.push({type: "g", d, html: `<span class="lbl"><span class="nm">${A.esc(g.n)}</span><span class="why">${why}</span></span><span class="no" aria-hidden="true">${i + 1}</span>`, isNew: fresh === g.n, label: `Guess ${i + 1}: ${g.n}, ${k < 5 ? RANKS[k] + " " + (k === 4 ? g.t[4] : gname(k, g.t[k])) : "same genus"}`});
+    });
+  }
+  let ans;
+  if (S.done) {
+    const a = S.ans;
+    ans = `<span class="q" aria-hidden="true">${S.won ? "✓" : "?"}</span><span class="lbl"><span class="nm">${A.esc(a.n)}</span><span class="why"><i>${A.esc(a.s)}</i>${S.won ? `, found in ${S.g.length}` : ""}</span></span>`;
+  } else {
+    ans = `<span class="q" aria-hidden="true">?</span><span class="lbl"><span class="nm">The hidden animal</span><span class="why">${K === 0 ? "somewhere in the animal kingdom" : K === 5 ? "a species of " + groupLabel(5, S.ans) : `one of the ${A.esc(gname(K - 1, S.ans.t[K - 1]))}`}</span></span>`;
+  }
+  rows.push({type: "a", d: K, html: ans});
+  const ol = $("rows");
+  const gutter = X0 + K * STEP + 16;
+  ol.innerHTML = rows.map(r => `<li class="k-row ${r.type === "n" ? "k-node" : r.type === "g" ? "k-guess" : "k-ans"}${r.hi ? " hi" : ""}${r.hint ? " hint" : ""}${r.isNew ? " new" : ""}${r.type === "a" && S.done ? (S.won ? " won" : " lost") + (opts.reveal ? " reveal" : "") : ""}" style="padding-left:${r.type === "n" ? X0 + r.d * STEP + 12 : gutter + (r.type === "a" ? 14 : 6)}px"${r.label ? ` aria-label="${A.esc(r.label)}"` : ""}>${r.html}</li>`).join("");
+  drawLines(rows, K);
+  renderMeta(); offerHint();
+  if (fresh || opts.scroll) { const el = ol.querySelector(".k-guess.new") || ol.lastElementChild; const t = $("tree"); requestAnimationFrame(() => { const top = el.offsetTop - t.clientHeight / 2; t.scrollTo({top: Math.max(0, top), behavior: reduced ? "auto" : "smooth"}); }); }
+}
+function drawLines(rows, K) {
+  const ol = $("rows"), lis = [...ol.children], svg = $("lines"), tree = $("tree");
+  const off = ol.offsetTop, ys = lis.map(li => off + li.offsetTop + li.offsetHeight / 2);
+  const W = tree.clientWidth, H = off + ol.offsetHeight + 4;
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const x = d => X0 + d * STEP;
+  const gutter = X0 + K * STEP + 16;
+  let p = "", dim = "", ans = "", dots = "";
+  const nodeY = {};
+  rows.forEach((r, i) => { if (r.type === "n") nodeY[r.d] = ys[i]; });
+  rows.forEach((r, i) => {
+    const y = ys[i];
+    if (r.type === "n" && r.d > 0) p += `M${x(r.d - 1)} ${nodeY[r.d - 1]}V${y}H${x(r.d)}`;
+    if (r.type === "g") dim += `M${x(r.d)} ${nodeY[r.d]}V${y}H${gutter - 6}`;
+    if (r.type === "a") ans += `M${x(r.d)} ${nodeY[r.d]}V${y}H${gutter}`;
+  });
+  rows.forEach((r, i) => {
+    if (r.type === "n") dots += `<circle class="nd${r.hi ? " hi" : ""}" cx="${x(r.d)}" cy="${ys[i]}" r="${r.hi ? 5.5 : 4}"/>`;
+    if (r.type === "g") dots += `<circle class="lf" cx="${gutter - 4}" cy="${ys[i]}" r="3"/>`;
+  });
+  // guess branches drawn under the spine, so the answer's line reads on top
+  svg.innerHTML = `<path class="dim" d="${dim}"/><path d="${p}"/><path class="ans" d="${ans}"/>${dots}`;
+}
+function renderMeta() {
+  $("mNo").textContent = mode === "practice" ? "Practice" : `No. ${A.day()}`;
+  const used = S.g.length;
+  $("mLeft").innerHTML = `<span>${S.done ? (S.won ? `Found in ${used}` : "Out of guesses") : `Guess ${Math.min(used + 1, MAX)} of ${MAX}`}</span><span class="k-pips" aria-hidden="true">${Array.from({length: MAX}, (_, i) => `<i class="${i < used ? (S.won && i === used - 1 ? "win" : "used") : ""}"></i>`).join("")}</span>`;
+}
+function renderEnd() {
+  const done = S.done;
+  $("form").hidden = done; $("endBox").hidden = !done; $("actions").hidden = !done;
+  if (!done) return;
+  const a = S.ans;
+  $("endBox").innerHTML = `<h2>${A.esc(a.n)}<i>${A.esc(a.s)}</i></h2><p>${A.esc(a.f || "")}</p><p class="path">${A.esc(pathText(a))}</p>`;
+  const box = $("actions");
+  if (mode === "daily") { box.innerHTML = `<button class="btn primary" id="bRes">See results</button><button class="btn" id="bPrac">Practice</button>`; $("bRes").onclick = showResults; $("bPrac").onclick = startPractice; }
+  else { box.innerHTML = `<button class="btn primary" id="bNew">New animal</button><button class="btn" id="bDaily">${A.archive ? "Back to No. " + A.day() : "Daily puzzle"}</button>`; $("bNew").onclick = startPractice; $("bDaily").onclick = startDaily; }
+}
+const pathText = a => a.t.slice(0, 4).map((x, i) => gname(i, x)).map(s => s[0].toUpperCase() + s.slice(1)).join(" › ") + " › " + a.t[4];
+
+/* ---------- guessing ---------- */
+function msg(html, cls = "") { const m = $("msg"); m.className = cls; m.innerHTML = html; }
+function reject(text) { const f = $("form"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); A.sound("bad"); msg(A.esc(text), "bad"); }
+function find(text) {
+  const q = A.norm(text); if (!q) return null;
+  const e = entries.find(e => e.k === q); if (e) return e.a;
+  return null;
+}
+async function guess(text) {
+  if (!S || S.done || busy) return;
+  const g = typeof text === "string" ? (find(text) || (cur.length && sel >= 0 ? cur[sel].a : null)) : text;
+  hideSugg();
+  if (!g) { reject(text.trim() ? "That animal isn’t on the list. Pick one from the suggestions." : "Type an animal first."); return; }
+  if (S.g.includes(g.n)) { reject(`You already guessed ${g.n}.`); return; }
+  busy = true;
+  const before = known();
+  S.g.push(g.n);
+  const k = depthOf(g);
+  if (k === 6) { S.done = true; S.won = true; } else if (S.g.length >= MAX) { S.done = true; S.won = false; }
+  save();
+  $("guess").value = "";
+  if (k === 6) {
+    A.sound("win"); msg(`Yes, it’s the ${A.esc(g.n.toLowerCase())}.`, "good");
+    render({freshNode: before, reveal: true, scroll: true});
+  } else {
+    const deeper = Math.min(5, k) > before;
+    A.sound(deeper ? "good" : "flip");
+    /* a guess outside the branch already found teaches nothing new: say where to look instead */
+    const back = !deeper && before > Math.min(5, k) ? (before === 5 ? ` Look in the genus <i>${A.esc(S.ans.t[4])}</i>.` : ` Look among the ${A.esc(gname(before - 1, S.ans.t[before - 1]))}.`) : "";
+    msg(verdict(Math.min(5, k)) + back, deeper ? "good" : "");
+    render({fresh: g.n, freshNode: deeper ? before : null});
+    if (S.done) { await wait(700); A.sound("bad"); msg(`Out of guesses. It was the ${A.esc(S.ans.n.toLowerCase())}.`, "bad"); render({reveal: true, scroll: true}); }
+  }
+  busy = false;
+  if (S.done) return finish(true);
+  $("guess").focus({preventScroll: true});
+}
+function finish(fresh) {
+  renderEnd(); A.hint(null);
+  if (mode === "daily") {
+    A.record(SLUG, {won: S.won, score: scoreOf(), bucket: S.won ? String(S.g.length) : "X", hints: S.h, detail: {n: S.g.length, d: depthRow(), h: S.h}});
+    if (fresh) setTimeout(showResults, 1500);
+  } else if (fresh) {
+    setTimeout(() => {
+      const m = A.modal({title: S.won ? "Found it" : "Not this time", body: `<div class="res-big">${scoreOf()}</div><p class="res-sub">Practice game. It doesn’t count towards your stats.</p>${squaresHTML(true)}${factHTML()}<div class="row center" style="margin-top:14px"><button class="btn primary" data-again>New animal</button></div>`});
+      m.body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+    }, 1500);
+  }
+}
+const depthRow = () => guesses().map(g => depthOf(g)).join("");
+
+/* ---------- hints: reveal the answer's next group down (class first) ---------- */
+const nextHint = () => Math.max(known() + 1, 2);
+function offerHint() {
+  if (!S || S.done || mode === "none" || nextHint() > 5) { A.hint(null); return; }
+  if (S.h >= HINTS) { A.hint({label: "Reveal the hidden animal’s next group", left: 0, use() {}}); return; }
+  const k = nextHint();
+  A.hint({label: `Reveal the hidden animal’s ${RANKS[k - 1]}`, cost: `Costs ${HINT_COST} points`, left: HINTS - S.h, counts: mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!S || S.done || S.h >= HINTS) return;
+  const before = known(), k = nextHint(), x = S.ans.t[k - 1];
+  S.h++; S.hd = k; save();
+  render({freshNode: before, scroll: true});
+  msg(`Hint: its ${RANKS[k - 1]} is ${k === 5 ? `<i>${A.esc(x)}</i>` : A.esc(gname(k - 1, x))}.`, "good");
+  return `The hidden animal’s ${RANKS[k - 1]} is ${k === 5 ? x : gname(k - 1, x) + " (" + x + ")"}.`;
+}
+
+/* ---------- results ---------- */
+function squaresHTML(names) {
+  const gs = guesses();
+  return `<div class="k-sq" role="img" aria-label="Your guesses: how many groups each shared with the answer">${gs.map(g => { const k = depthOf(g); return `<div>${[0, 1, 2, 3, 4].map(i => `<i class="${k === 6 ? "g" : i < k ? "y" : ""}"></i>`).join("")}${names ? `<span>${A.esc(g.n)}</span>` : ""}</div>`; }).join("")}</div>`;
+}
+function factHTML() { const a = S.ans; return `<div class="k-fact"><b>${A.esc(a.n)}</b><i>${A.esc(a.s)}</i><p>${A.esc(a.f || "")}</p></div>`; }
+function shareText() {
+  const rows = guesses().map(g => { const k = depthOf(g); return k === 6 ? "🟩🟩🟩🟩🟩" : "🟨".repeat(k) + "⬜".repeat(5 - k); });
+  return `Kin No. ${A.day()}  ${S.won ? S.g.length : "X"}/${MAX}${S.h ? "  💡" + S.h : ""}\n${rows.join("\n")}`;
+}
+function showResults() {
+  const n = S.g.length, sc = scoreOf();
+  A.results({title: S.won ? (n === 1 ? "First guess" : n <= 4 ? "Sharp eyes" : n <= 7 ? "Well tracked" : "Found it") : "The trail went cold",
+    big: String(sc), sub: S.won ? `points, found in ${n} ${n === 1 ? "guess" : "guesses"}${S.h ? `, ${S.h * HINT_COST} off for hints` : ""}` : `points. It was the ${S.ans.n.toLowerCase()}.`,
+    shareText: shareText(), extra: squaresHTML(true) + factHTML()});
+}
+
+/* ---------- modes ---------- */
+function dailyAnswer(n) { return POOL[((n - 1) % POOL.length + POOL.length) % POOL.length]; }
+function begin(st, m) {
+  mode = m; S = st; S.ans = byName[S.a]; busy = false;
+  $("guess").value = ""; hideSugg();
+  msg(m === "practice" ? "Practice game. It doesn’t count towards your stats." : S.g.length ? "Welcome back." : "Guess any animal to start the tree.");
+  render({scroll: true}); renderEnd();
+  if (S.done) finish(false);
+}
+function startDaily() {
+  const ans = dailyAnswer(A.day()), saved = A.loadState(SLUG), rec = A.result(SLUG);
+  let st = saved && saved.a === ans.n && Array.isArray(saved.g) && saved.g.every(n => byName[n]) ? saved : null;
+  if (!st && rec) { st = newState(ans); st.done = true; st.won = rec.won; st.h = (rec.detail && rec.detail.h) || 0; st.g = rec.won ? [ans.n] : []; }
+  begin(st ? Object.assign(newState(ans), st) : newState(ans), "daily");
+  if (!S.done) setTimeout(() => $("guess").focus({preventScroll: true}), 60);
+}
+function startPractice() {
+  const today = dailyAnswer(A.day()).n, opts = POOL.filter(a => a.n !== today && (!S || a.n !== S.a));
+  begin(newState(A.pick(opts)), "practice");
+  setTimeout(() => $("guess").focus({preventScroll: true}), 60);
+}
+
+/* ---------- autocomplete ---------- */
+let sel = -1, cur = [];
+function hideSugg() { $("sugg").hidden = true; $("guess").setAttribute("aria-expanded", "false"); $("guess").removeAttribute("aria-activedescendant"); sel = -1; cur = []; }
+function suggest() {
+  const q = A.norm($("guess").value);
+  if (!q) { hideSugg(); return; }
+  const best = new Map();
+  for (const e of entries) {
+    let s = -1;
+    if (e.k === q) s = 0; else if (e.k.startsWith(q)) s = 1; else if (e.k.includes(" " + q)) s = 2; else if (q.length > 2 && e.k.includes(q)) s = 3;
+    if (s < 0) continue;
+    if (e.alias) s += .5;
+    const prev = best.get(e.a.n);
+    if (!prev || s < prev.s) best.set(e.a.n, {s, e});
+  }
+  cur = [...best.values()].sort((x, y) => x.s - y.s || (y.e.a.d ? 1 : 0) - (x.e.a.d ? 1 : 0) || x.e.a.n.length - y.e.a.n.length).slice(0, 7).map(x => x.e);
+  if (!cur.length) { hideSugg(); return; }
+  sel = 0; drawSugg();
+}
+function drawSugg() {
+  const ul = $("sugg");
+  ul.innerHTML = cur.map((e, i) => { const done = S && S.g.includes(e.a.n); return `<li role="option" id="sg${i}" aria-selected="${i === sel}" data-i="${i}" class="${done ? "done" : ""}"><span>${A.esc(e.a.n)}</span><small>${done ? "guessed" : e.alias ? A.esc(e.raw) : A.esc(e.a.s)}</small></li>`; }).join("");
+  ul.hidden = false; $("guess").setAttribute("aria-expanded", "true"); $("guess").setAttribute("aria-activedescendant", "sg" + sel);
+  ul.querySelectorAll("li").forEach(li => li.onmousedown = ev => { ev.preventDefault(); guess(cur[+li.dataset.i].a); });
+  const s = ul.querySelector('[aria-selected="true"]'); if (s) s.scrollIntoView({block: "nearest"});
+}
+$("guess").addEventListener("input", suggest);
+$("guess").addEventListener("keydown", e => {
+  if (e.key === "Escape") { hideSugg(); return; }
+  if ($("sugg").hidden) return;
+  if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % cur.length; drawSugg(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + cur.length) % cur.length; drawSugg(); }
+});
+$("guess").addEventListener("blur", () => setTimeout(hideSugg, 120));
+$("form").addEventListener("submit", e => { e.preventDefault(); guess($("guess").value); });
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => S && render(), 120); });
+
+window.__test = {
+  state: () => S && {a: S.a, g: S.g.slice(), h: S.h, done: S.done, won: S.won}, mode: () => mode, get busy() { return busy; }, known: () => known(),
+  answer: () => S && S.a, pool: () => POOL.map(a => a.n), animals: () => AN.length,
+  relative: k => { const c = AN.filter(a => a.n !== S.a && !S.g.includes(a.n) && share(a, S.ans) === k); return c.length ? c[0].n : null; },
+  dailyFor: n => dailyAnswer(n).n
+};
+
+fetch("animals.json").then(r => { if (!r.ok) throw new Error("Could not load animals"); return r.json(); }).then(data => {
+  AN = data.animals; NAMES = data.names;
+  AN.forEach(a => { byName[a.n] = a; entries.push({k: A.norm(a.n), a}); (a.a || []).forEach(x => entries.push({k: A.norm(x), a, alias: true, raw: x[0].toUpperCase() + x.slice(1)})); });
+  POOL = A.shuffle(AN.filter(a => a.d), A.rng("kin:answers:v1"));
+  mode = "none";
+  A.splash({onPlay: startDaily, onPractice: startPractice, onResults: () => { startDaily(); if (S.done) setTimeout(showResults, 350); }});
+}).catch(err => { msg("Sorry, the animals could not be loaded. Please reload the page.", "bad"); console.warn(err); });
+})();
+</script>
+</body>
+</html>

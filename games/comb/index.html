@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How many words can you make from seven letters? A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/comb/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Comb · Inkling">
+<meta property="og:description" content="How many words can you make from seven letters? A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Comb · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.comb{gap:10px;padding-bottom:12px}
+.comb .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.comb .play{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.comb .play>*{width:100%}
+/* rank ladder */
+.rankrow{display:flex;align-items:center;gap:14px;min-height:34px}
+.rankrow b{font-family:var(--display);font-size:20px;font-weight:700;min-width:104px;white-space:nowrap}
+.track{flex:1;position:relative;height:28px;display:flex;align-items:center;margin:0 14px 0 4px}
+.track:before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.track .fill{position:absolute;left:0;height:2px;background:var(--ink);transition:width .4s}
+.track .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--line);transform:translateX(-50%)}
+.track .dot.on{background:var(--ink)}
+.track .dot.win{width:10px;height:10px;border-radius:1px;transform:translateX(-50%) rotate(45deg)}
+.track .sc{position:absolute;transform:translateX(-50%);min-width:28px;height:28px;padding:0 5px;border-radius:14px;background:var(--game);color:#121212;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;transition:left .4s;box-shadow:0 0 0 3px var(--bg);font-variant-numeric:tabular-nums}
+/* found words */
+.found{position:relative;border:1px solid var(--line);border-radius:var(--radius)}
+.found>button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px 12px;cursor:pointer;text-align:left;font-size:14px;min-height:42px}
+.found>button b{white-space:nowrap}
+.found .preview{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.found .preview.has{text-transform:capitalize;color:var(--ink)}
+.found .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.found.open .chev{transform:rotate(180deg)}
+.found .list{display:none;position:absolute;z-index:20;left:-1px;right:-1px;top:100%;background:var(--bg);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:6px 12px 12px;max-height:min(52vh,380px);overflow:auto}
+.found.open .list{display:block}
+.words{columns:3 92px;column-gap:16px;margin:0;padding:0;list-style:none}
+.words li{padding:4px 0;border-bottom:1px solid var(--line);font-weight:600;text-transform:capitalize;break-inside:avoid;font-size:14px}
+.words li.pg{font-weight:800}
+.words li.pg:after{content:" ★";font-size:11px}
+.words li.miss{color:var(--muted);font-weight:400}
+.words li.got:after{content:" ✓";color:var(--good)}
+.words li.pg.got:after{content:" ★ ✓"}
+.empty{color:var(--muted);font-size:14px;margin:6px 0}
+.side{display:none}
+/* entry */
+.entry{height:46px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:32px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.entry .hintw{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;font-weight:600;display:flex;align-items:center;gap:8px}
+.entry .hintw .hl{display:flex;gap:3px}
+.entry .hintw .hl i{font-style:normal;width:20px;height:28px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;font-family:var(--display);font-size:22px;line-height:1;text-transform:uppercase;font-weight:700;padding-bottom:2px}
+.entry .hintw .hl i.e{border-color:var(--muted)}
+.entry .hintw .hn{color:var(--muted);font-weight:500}
+.entry .ph b{color:var(--ink);font-weight:800}
+.entry .ph{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500}
+.entry .c{box-shadow:inset 0 -4px 0 var(--game)}
+.entry .x{color:var(--muted)}
+.entry .caret{width:2px;height:30px;background:var(--ink);margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* hive */
+.hive{position:relative;width:282px!important;height:282px;flex:none}
+.hex{position:absolute;width:92px;height:80px;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation;transition:transform .08s ease}
+.hex svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hex polygon{fill:var(--soft);stroke:var(--soft);stroke-width:2;stroke-linejoin:round;transition:fill .12s}
+.hex.center polygon{fill:var(--game);stroke:var(--game)}
+.hex span{position:relative;font-family:var(--body);font-weight:700;font-size:28px;text-transform:uppercase;color:var(--ink);transition:opacity .14s}
+.hex.center span{color:#121212}
+@media (hover:hover){.hex:hover polygon{fill:var(--line);stroke:var(--line)}.hex.center:hover polygon{fill:var(--game);stroke:var(--ink)}}
+.hex.press,.hex:active{transform:scale(.9)}
+.hex.press polygon{fill:var(--line);stroke:var(--line)}
+.hex.center.press polygon{fill:var(--game);stroke:var(--ink)}
+.hex:focus-visible{outline:none}
+.hex:focus-visible polygon{stroke:var(--accent);stroke-width:3}
+.hive.spin .hex:not(.center) span{opacity:0}
+.closed .hex{cursor:default}
+.closed .hex polygon{opacity:.55}
+/* controls */
+.controls{display:flex;gap:12px;justify-content:center}
+.controls .btn{min-width:96px;padding:0 20px}
+.controls .round{min-width:48px;width:48px;padding:0}
+.controls .round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;font-size:14px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;padding:0 6px;min-height:40px;white-space:nowrap}
+@media (max-width:400px){.links{gap:0;font-size:13px}.link{padding:0 4px}}
+@media (hover:hover){.link:hover{color:var(--ink)}}
+/* modal parts */
+.alm-modal ul.words,.alm-modal ul.ladder{padding:0;margin:0}
+.alm-modal .words li,.alm-modal .ladder li{margin:0}
+details.more{border-top:1px solid var(--line);margin-top:6px}
+details.more summary{cursor:pointer;font-family:var(--display);font-size:18px;font-weight:700;padding:12px 0;list-style-position:inside}
+details.more[open] summary{padding-bottom:8px}
+.ladder{list-style:none;padding:0;margin:0;font-size:14px}
+.ladder li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ladder li.cur{font-weight:800}
+.ladder li.cur{background:var(--game);color:#121212;padding-left:8px;padding-right:8px;border-radius:3px}
+.ladder li.off{color:var(--muted)}
+.help-hive{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.help-hive i{width:38px;height:33px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--soft)}
+.help-hive i.c{background:var(--game);color:#121212}
+.yhead{margin:0 0 10px;line-height:1.5}
+.yhead b{letter-spacing:.06em}
+.mtag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:4px}
+/* results recap */
+.recap{margin:16px 0 4px}
+.rbar{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.rbar i{height:12px;background:var(--soft);border-radius:2px}
+.rbar i.on{background:var(--game)}
+.rbar i.win{box-shadow:inset 0 0 0 2px var(--ink)}
+.rlab{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;font-size:12px;color:var(--muted);margin-top:4px}
+.rlab span:nth-child(2){grid-column:6;text-align:center;font-weight:700;color:var(--ink)}
+.rlab span:nth-child(3){grid-column:8;text-align:right}
+.rwords{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:12px;justify-content:center}
+.rwords span{font-size:13px;font-weight:600;text-transform:capitalize;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.rwords span.pg{background:var(--game);border-color:var(--game);color:#121212;font-weight:800}
+.rhint{text-align:center;font-size:13px;color:var(--muted);margin:4px 0 0}
+.rcount{text-align:center;font-size:14px;margin:12px 0 0}
+.hex.good polygon{fill:var(--game);stroke:var(--game)}
+.hex.good span{color:#121212}
+@media (min-width:820px){
+  .comb .cols{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start}
+  .found{display:none}
+  .side{display:block;border:1px solid var(--line);border-radius:8px;padding:16px 18px;max-height:calc(100dvh - 140px);overflow:auto;min-height:300px}
+  .side h2{font-size:20px;margin:0 0 10px}
+}
+@media (max-height:660px){.hive{transform:scale(.88);margin:-16px 0}.entry{height:40px}}
+</style>
+</head>
+<body data-game="comb">
+<main class="alm-game wide comb" id="game">
+  <div class="meta-line"><span id="pnum">No. 1</span><span id="mtotal"></span></div>
+  <div class="cols">
+    <section class="play" aria-label="Comb board">
+      <div class="rankrow"><b id="rankName">Beginner</b><div class="track" id="track" role="img" aria-label="Rank progress"><div class="fill" id="fill"></div></div></div>
+      <div class="found" id="found">
+        <button id="bFound" aria-expanded="false" aria-controls="wordsMobBox"><b id="foundCount">0 words</b><span class="preview" id="preview">Your words will collect here</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="list" id="wordsMobBox"><ul class="words" id="wordsMob"></ul></div>
+      </div>
+      <div class="entry" id="entry" aria-live="polite"></div>
+      <div class="hive" id="hive" role="group" aria-label="Letters"></div>
+      <div class="controls">
+        <button class="btn" id="bDel">Delete</button>
+        <button class="btn round" id="bShuf" aria-label="Shuffle letters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0113.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 01-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></button>
+        <button class="btn primary" id="bEnter">Enter</button>
+      </div>
+      <div class="links"><button class="link" id="bYest">Yesterday’s answers</button><button class="link" id="bPractice">Practice puzzle</button><button class="link" id="bGive">Reveal answers</button></div>
+    </section>
+    <aside class="side" aria-label="Found words"><h2 id="sideTitle">0 words</h2><ul class="words" id="wordsSide"></ul></aside>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "comb";
+const $ = id => document.getElementById(id);
+/* The shared Comb icon (site.js) draws pointy-top hexagons on a flat-top layout, so the outer cells overlap and hide the centre.
+   Until site.js carries this corrected drawing, this page swaps it in for the header, splash and menu. */
+const COMB_ICON = '<polygon points="41.5,15.6 36.8,23.8 27.2,23.8 22.5,15.6 27.2,7.3 36.8,7.3" class="w"/><polygon points="55.8,23.8 51.0,32.0 41.5,32.0 36.8,23.8 41.5,15.6 51.0,15.6" class="w"/><polygon points="55.8,40.2 51.0,48.4 41.5,48.4 36.8,40.2 41.5,32.0 51.0,32.0" class="w"/><polygon points="41.5,48.5 36.8,56.7 27.2,56.7 22.5,48.5 27.2,40.2 36.8,40.2" class="w"/><polygon points="27.2,40.2 22.5,48.4 13.0,48.4 8.2,40.2 13.0,32.0 22.5,32.0" class="w"/><polygon points="27.2,23.8 22.5,32.0 13.0,32.0 8.2,23.8 13.0,15.6 22.5,15.6" class="w"/><polygon points="41.5,32.0 36.8,40.2 27.2,40.2 22.5,32.0 27.2,23.8 36.8,23.8" class="k"/><text x="32" y="37.3" class="t inv" font-size="14">A</text>';
+const baseIcon = A.icon;
+A.icon = slug => slug === SLUG ? `<svg class="gi" viewBox="0 0 64 64" aria-hidden="true">${COMB_ICON}</svg>` : baseIcon(slug);
+const RANKS = [["Beginner",0],["Larva",.02],["Forager",.05],["Worker",.09],["Builder",.16],["Keeper",.26],["Golden",.42],["Royal Jelly",.7],["Queen",1]];
+const WIN = 6, TOP = RANKS.length - 1;
+const say = msg => { document.querySelectorAll(".alm-toast").forEach(t => t.remove()); A.toast(msg); };
+const isPangram = w => new Set(w).size === 7;
+const wordScore = w => (w.length === 4 ? 1 : w.length) + (isPangram(w) ? 7 : 0);
+
+let PUZ = [], P = null, mode = "daily", found = [], outer = [], typed = "", finished = false, max = 0, gold = 0, busy = false, hinted = [];
+const HINT_COST = 3, HINTS_PER_DAY = 3;
+
+A.statsOpts[SLUG] = {buckets: RANKS.map(r => r[0]), distTitle: "Rank reached", scoreUnit: "pts", showScore: true};
+A.help(SLUG, `<p>Make as many words as you can from the seven letters in the comb.</p>
+<div class="help-hive" aria-hidden="true"><i>R</i><i>E</i><i>F</i><i class="c">A</i><i>G</i><i>I</i><i>N</i></div>
+<ul><li>Words need <b>4 or more letters</b>.</li><li>Every word must use the <b>centre letter</b> (shaded).</li><li>Letters can be used more than once.</li><li>No proper nouns or hyphenated words.</li></ul>
+<h3>Example</h3><p>With the letters above, <b>fair</b> scores 1 point, <b>grain</b> scores 5, and <b>fearing</b> uses all seven letters for 7 + 7 = 14. <b>Fine</b> doesn’t count: it has no A.</p>
+<h3>Scoring</h3><ul><li>4-letter words score 1 point.</li><li>Longer words score 1 point per letter.</li><li>A <b>full comb</b> uses all seven letters and earns 7 bonus points (marked ★).</li></ul>
+<p>Climb the ranks. Reaching <b>Golden</b> wins the day, and you can keep going for Royal Jelly and Queen (every word). <b>Reveal answers</b> shows every word and ends the day.</p>
+<h3>Hints</h3><p>The bulb at the top shows the first two letters and length of a word you haven’t found, such as <b>GR··· (5 letters)</b>. Each hint costs ${HINT_COST} points, up to ${HINTS_PER_DAY} a day.</p>
+<p>Type on a keyboard (Enter, Backspace, Space to shuffle) or tap the hexagons.</p>`);
+
+function puzzleAt(i) { const N = PUZ.length, k = ((i % N) + N) % N, p = PUZ[k]; return {idx: k, center: p.l[0], outer: p.l.slice(1).split(""), answers: p.w.split(" ")}; }
+/* Fair days. A "decent player" model finds each word with a chance that falls with its length (a full comb is sought on purpose).
+   Golden is set at that player's expected score, and never so low that five words, even the five best, can reach it.
+   Combs whose word list is very short (one long word decides the day) or very long are left out of the daily and practice rotation. */
+const FIND = w => isPangram(w) ? .5 : [0, 0, 0, 0, .5, .45, .35, .25, .18][w.length] || .12;
+function goldenFor(words) {
+  const exp = words.reduce((s, w) => s + FIND(w) * wordScore(w), 0);
+  const top5 = words.map(wordScore).sort((a, b) => b - a).slice(0, 5).reduce((s, x) => s + x, 0);
+  return Math.max(Math.round(exp), top5 + 1);
+}
+let POOL = [];
+function buildPool() {
+  POOL = PUZ.map((p, i) => i).filter(i => { const w = PUZ[i].w.split(" "), mx = w.reduce((s, x) => s + wordScore(x), 0); return w.length >= 26 && w.length <= 56 && goldenFor(w) <= .5 * mx; });
+  if (!POOL.length) POOL = PUZ.map((p, i) => i);
+}
+const dailyIdx = d => POOL[(((d - 1) % POOL.length) + POOL.length) % POOL.length];
+const legacyIdx = d => d - 1; // how days were numbered before the fair rotation; kept for games already under way
+const raw = () => found.reduce((s, w) => s + wordScore(w), 0);
+const score = () => Math.max(0, raw() - HINT_COST * hinted.length); // each hint costs points
+const allFound = () => P && found.length >= P.answers.length;
+const threshold = i => i === TOP ? max : i === WIN ? gold : i > WIN ? Math.max(gold + 1, Math.round(RANKS[i][1] * max)) : Math.round(RANKS[i][1] / RANKS[WIN][1] * gold);
+function rankIdx(sc) { if (allFound() || sc >= max) return TOP; let r = 0; for (let i = 0; i < TOP; i++) if (sc >= threshold(i)) r = i; return r; }
+
+/* history of found words per day, so yesterday's answers can tick what you found */
+function saveHist() { if (mode !== "daily" || A.archive) return; const h = A.get("comb:hist", {}), d = A.day(); h[d] = found; Object.keys(h).forEach(k => { if (+k < d - 2) delete h[k]; }); A.set("comb:hist", h); }
+function save() { if (mode !== "daily") return; A.saveState(SLUG, {found, finished, hinted, l: P.center + P.outer.join("")}); saveHist(); }
+
+function load(m, idx) {
+  mode = m; P = puzzleAt(idx); max = P.answers.reduce((s, w) => s + wordScore(w), 0); gold = goldenFor(P.answers);
+  outer = P.outer.slice(); typed = ""; found = []; finished = false; hinted = [];
+  if (m === "daily") { const s = A.loadState(SLUG); if (s) { found = (s.found || []).filter(w => P.answers.includes(w)); finished = !!s.finished; hinted = (s.hinted || []).filter(w => P.answers.includes(w)); } }
+  $("pnum").textContent = m === "daily" ? "No. " + A.day() : "Practice";
+  $("bYest").hidden = m !== "daily" || A.day() <= 1; // there is no puzzle before No. 1
+  $("bYest").textContent = A.archive ? `Answers to No. ${A.day() - 1}` : "Yesterday’s answers";
+  $("bPractice").textContent = m === "daily" ? "Practice puzzle" : A.archive ? `Back to No. ${A.day()}` : "Back to today";
+  buildHive(); render(); renderEntry(); offerHint();
+}
+
+function buildHive() {
+  const h = $("hive"); h.innerHTML = "";
+  const pos = [[95,101],[95,13],[171,57],[171,145],[95,189],[19,145],[19,57]];
+  [P.center, ...outer].forEach((L, i) => {
+    const b = document.createElement("button");
+    b.className = "hex" + (i === 0 ? " center" : ""); b.style.left = pos[i][0] + "px"; b.style.top = pos[i][1] + "px"; b.dataset.l = L;
+    b.innerHTML = `<svg viewBox="0 0 92 80" aria-hidden="true"><polygon points="23,1 69,1 91,40 69,79 23,79 1,40"/></svg><span>${A.esc(L)}</span>`;
+    b.setAttribute("aria-label", "Letter " + L.toUpperCase() + (i === 0 ? ", centre" : ""));
+    b.addEventListener("pointerdown", () => b.classList.add("press"));
+    ["pointerup","pointerleave","pointercancel"].forEach(e => b.addEventListener(e, () => b.classList.remove("press")));
+    b.addEventListener("click", () => addLetter(b.dataset.l));
+    h.appendChild(b);
+  });
+}
+function pressHex(L) { const b = [...document.querySelectorAll(".hex")].find(x => x.dataset.l === L); if (b) { b.classList.add("press"); setTimeout(() => b.classList.remove("press"), 110); } }
+function addLetter(L) {
+  if (finished) { say(mode === "daily" ? "The comb is closed for today" : "This practice comb is closed"); return; }
+  if (typed.length >= 19) return;
+  typed += L; A.sound("tap"); renderEntry();
+}
+function del() { if (!typed) return; typed = typed.slice(0, -1); renderEntry(); }
+function shuffle() {
+  outer = A.shuffle(outer); const h = $("hive"); h.classList.add("spin"); A.sound("flip");
+  setTimeout(() => { [...h.querySelectorAll(".hex:not(.center)")].forEach((b, i) => { b.dataset.l = outer[i]; b.querySelector("span").textContent = outer[i]; b.setAttribute("aria-label", "Letter " + outer[i].toUpperCase()); }); h.classList.remove("spin"); }, 150);
+}
+function renderEntry() {
+  const all = [P.center, ...outer];
+  const open = hinted.filter(w => !found.includes(w)), hw = open[open.length - 1];
+  $("entry").innerHTML = typed ? typed.split("").map(c => `<span class="${c === P.center ? "c" : all.includes(c) ? "" : "x"}">${A.esc(c)}</span>`).join("") + `<span class="caret"></span>`
+    : finished ? `<span class="ph">${mode === "daily" && !A.archive ? "The comb is closed for today" : "The comb is closed"}</span>`
+    : hw ? `<span class="hintw" title="Your hint">Hint <span class="hl" aria-label="${A.esc(hw.slice(0, 2).toUpperCase())} then ${hw.length - 2} more">${[...hw].map((c, i) => i < 2 ? `<i>${A.esc(c)}</i>` : `<i class="e"></i>`).join("")}</span><span class="hn">${hw.length} letters</span></span>`
+    : `<span class="ph">Tap or type words that use <b>${A.esc(P.center.toUpperCase())}</b></span>`;
+}
+/* hints: show the first two letters and the length of a word you haven't found */
+function hintPick() {
+  const left = P.answers.filter(w => !found.includes(w) && !hinted.includes(w)); if (!left.length) return null;
+  const seed = mode === "daily" ? "comb:hint:" + A.day() : "comb:hint:p" + P.idx;
+  return left.slice().sort((a, b) => A.hash(seed + a) - A.hash(seed + b))[0];
+}
+function offerHint() {
+  const nLeft = HINTS_PER_DAY - hinted.length;
+  if (!P || finished || !hintPick()) return A.hint(null);
+  A.hint({label: "Show the first two letters and length of a word you haven’t found", cost: `Costs ${HINT_COST} points`, left: Math.max(0, nLeft), counts: mode === "daily",
+    use: () => { const w = hintPick(); if (!w) return; hinted.push(w); save(); render(); renderEntry(); offerHint();
+      const e = $("entry"); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+      setTimeout(() => { if (document.activeElement && document.activeElement.closest(".alm-top")) document.activeElement.blur(); say(`Hint: a ${w.length}-letter word starting ${w.slice(0, 2).toUpperCase()}` + (isPangram(w) ? ", using all seven letters" : "")); }, 0); }});
+}
+function bad(msg) {
+  say(msg); A.sound("bad"); busy = true;
+  const e = $("entry"); e.classList.remove("shake"); void e.offsetWidth; e.classList.add("shake");
+  setTimeout(() => { typed = ""; busy = false; e.classList.remove("shake"); renderEntry(); }, 400);
+}
+function submit() {
+  if (finished || busy) return; const w = typed; if (!w) return;
+  if (w.length < 4) return bad("Words need at least 4 letters");
+  if (!w.includes(P.center)) return bad("Every word needs the centre letter, " + P.center.toUpperCase());
+  const all = [P.center, ...outer]; if ([...w].some(c => !all.includes(c))) return bad("Use only the seven letters in the comb");
+  if (found.includes(w)) return bad("You already found that one");
+  if (!P.answers.includes(w)) return bad("Not in our word list");
+  const before = rankIdx(score()); found.push(w); const pts = wordScore(w); typed = ""; renderEntry();
+  const pg = isPangram(w);
+  say(pg ? "Full comb! +" + pts : (pts >= 7 ? "Splendid! +" : pts >= 5 ? "Nice! +" : "Good! +") + pts);
+  [...document.querySelectorAll(".hex")].forEach(b => { if (w.includes(b.dataset.l)) { b.classList.remove("good"); void b.offsetWidth; b.classList.add("good"); setTimeout(() => b.classList.remove("good"), 380); } });
+  A.sound(pg ? "win" : "good");
+  const after = rankIdx(score());
+  if (after === TOP) finished = true;
+  save(); render(true); offerHint();
+  const e = $("entry"); e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+  if (mode === "daily" && after >= WIN && !A.result(SLUG)) { recordNow(); setTimeout(openResults, 900); }
+  else if (after === TOP) setTimeout(openResults, 900);
+  else if (after > before) setTimeout(() => { if (!finished && P && rankIdx(score()) === after) say("New rank: " + RANKS[after][0]); }, 700);
+}
+function recordNow() {
+  if (mode !== "daily" || A.result(SLUG)) return;
+  const sc = score(), r = rankIdx(sc);
+  A.record(SLUG, {won: r >= WIN, score: sc, bucket: RANKS[r][0], detail: {words: found.length, of: P.answers.length, max}, hints: hinted.length});
+}
+function render(bump) {
+  const sc = score(), r = rankIdx(sc);
+  $("rankName").textContent = RANKS[r][0];
+  const tr = $("track"); tr.querySelectorAll(".dot,.sc").forEach(e => e.remove());
+  for (let i = 0; i <= TOP; i++) { const d = document.createElement("div"); d.className = "dot" + (i <= r ? " on" : "") + (i === WIN ? " win" : ""); d.style.left = (i / TOP * 100) + "%"; tr.appendChild(d); }
+  const s = document.createElement("div"); s.className = "sc" + (bump ? " pop" : ""); s.textContent = sc; s.style.left = (r / TOP * 100) + "%"; tr.appendChild(s);
+  $("fill").style.width = (r / TOP * 100) + "%";
+  tr.setAttribute("aria-label", `Rank ${RANKS[r][0]}, ${sc} points. Golden needs ${threshold(WIN)}.`);
+  $("mtotal").textContent = finished && r < TOP ? "Answers revealed" : r >= WIN ? (r === TOP ? "Every word found" : `Next: ${RANKS[r + 1][0]} at ${threshold(r + 1)}`) : `Golden (a win) at ${threshold(WIN)} pts`;
+  const label = found.length + (found.length === 1 ? " word" : " words");
+  $("foundCount").textContent = label; $("sideTitle").textContent = finished ? `You found ${found.length} of ${P.answers.length} words` : "You have found " + label;
+  $("preview").textContent = found.length ? [...found].reverse().join("  ") : "Your words will collect here"; $("preview").classList.toggle("has", found.length > 0);
+  let html = [...found].sort().map(w => `<li class="${isPangram(w) ? "pg" : ""}">${A.esc(w)}</li>`).join("");
+  if (finished) html += P.answers.filter(w => !found.includes(w)).map(w => `<li class="miss${isPangram(w) ? " pg" : ""}">${A.esc(w)}</li>`).join("");
+  $("wordsMob").innerHTML = html || `<li class="empty" style="border:0">No words yet.</li>`; $("wordsSide").innerHTML = html;
+  $("bGive").textContent = finished ? "See results" : (mode === "daily" && A.result(SLUG) ? "Results" : "Reveal answers");
+  $("game").classList.toggle("closed", finished);
+  ["bDel","bShuf","bEnter"].forEach(id => $(id).disabled = finished);
+}
+function shareText() {
+  const sc = score(), r = rankIdx(sc);
+  const bar = RANKS.slice(1).map((_, i) => i + 1 <= r ? "🟨" : "⬜").join("");
+  const pg = found.filter(isPangram).length;
+  return `Comb No. ${A.day()}\n${RANKS[r][0]}, ${sc} pts\n${bar}\n${found.length} word${found.length === 1 ? "" : "s"}` + (pg ? `, ${pg} full comb${pg === 1 ? "" : "s"}` : "") + (hinted.length ? `\n💡 ${hinted.length} hint${hinted.length === 1 ? "" : "s"} (−${HINT_COST * hinted.length} pts)` : "");
+}
+/* compact picture of the day: the rank ladder you climbed and the words you found */
+function recapHTML(r) {
+  const cells = RANKS.slice(1).map((n, i) => `<i class="${i + 1 <= r ? "on" : ""}${i + 1 === WIN ? " win" : ""}" title="${A.esc(n[0])}"></i>`).join("");
+  const words = [...found].sort().map(w => `<span class="${isPangram(w) ? "pg" : ""}">${A.esc(w)}</span>`).join("");
+  return `<div class="recap"><div class="rbar" role="img" aria-label="Reached ${A.esc(RANKS[r][0])}, rank ${r} of ${TOP}">${cells}</div><div class="rlab"><span>Larva</span><span>Golden</span><span>Queen</span></div>
+    <p class="rcount">You found <b>${found.length}</b> of ${P.answers.length} words, worth ${raw()} of ${max} points.</p>${hinted.length ? `<p class="rhint">${hinted.length} hint${hinted.length === 1 ? "" : "s"} cost ${HINT_COST * hinted.length} points, so your score is ${score()}.</p>` : ""}${words ? `<div class="rwords">${words}</div>` : ""}</div>`;
+}
+function ladderHTML(r) {
+  return `<details class="more"><summary>Rank thresholds</summary><ul class="ladder">` + RANKS.map(([n], i) => `<li class="${i === r ? "cur" : i > r ? "off" : ""}"><span>${A.esc(n)}${i === WIN ? " (wins the day)" : ""}</span><span>${i === TOP ? "every word" : threshold(i) + " pts"}</span></li>`).reverse().join("") + `</ul></details>`;
+}
+function missedHTML() {
+  if (!finished || found.length >= P.answers.length) return "";
+  const miss = P.answers.filter(w => !found.includes(w));
+  return `<details class="more"><summary>Words you missed (${miss.length})</summary><ul class="words">` + miss.map(w => `<li class="${isPangram(w) ? "pg" : ""}">${A.esc(w)}</li>`).join("") + `</ul></details>`;
+}
+function openResults() {
+  const sc = score(), r = rankIdx(sc);
+  const keep = finished ? "" : `<div class="row center" style="margin-top:12px"><button class="btn primary" data-keep>Keep playing</button><button class="btn" data-fin>Reveal answers</button></div>`;
+  if (mode !== "daily") {
+    const m = A.modal({title: r === TOP ? "Queen of the comb" : finished ? "Practice comb closed" : "Practice comb", body:
+      `<div class="res-big">${sc} pts</div><p class="res-sub">${A.esc(RANKS[r][0])}</p>${recapHTML(r)}${keep}
+       <div class="row center" style="margin-top:10px"><button class="btn primary" data-new>New practice comb</button><button class="btn" data-today>Back to today</button></div>${ladderHTML(r)}${missedHTML()}`});
+    m.el.querySelector("h2").classList.add("res-title");
+    wireKeep(m); m.body.querySelector("[data-new]").onclick = () => { m.close(true); startPractice(); };
+    m.body.querySelector("[data-today]").onclick = () => { m.close(true); startDaily(); };
+    return m;
+  }
+  const rec = A.result(SLUG);
+  const title = r === TOP ? "Queen of the comb" : r >= WIN ? (finished ? "A golden day" : "Golden") : finished ? "The comb is closed" : "How you’re doing";
+  let sub = r >= WIN ? `You reached ${RANKS[r][0]}.` : finished ? `You reached ${RANKS[r][0]}. Golden needed ${threshold(WIN)} pts.` : `You are at ${RANKS[r][0]}. Golden needs ${threshold(WIN)} pts.`;
+  if (rec && rec.score !== sc) sub += ` Your stats keep the ${rec.score} pts you had when the day was decided.`;
+  const m = A.results({title, big: sc + " pts", sub, shareText: rec ? shareText() : null, extra: recapHTML(r) + keep + ladderHTML(r) + missedHTML()});
+  wireKeep(m); return m;
+}
+function wireKeep(m) {
+  const k = m.body.querySelector("[data-keep]"); if (k) k.onclick = () => m.close();
+  const f = m.body.querySelector("[data-fin]"); if (f) f.onclick = () => { m.close(true); giveUp(); };
+}
+
+function giveUp() {
+  if (finished) return openResults();
+  const r = rankIdx(score());
+  const m = A.modal({title: "Reveal the answers?", body: `<p>This shows every word and closes the comb${mode === "daily" && !A.archive ? " for today" : ""}.${mode === "daily" ? (r >= WIN ? ` You have reached Golden, so ${A.archive ? "this puzzle" : "today"} counts as a win.` : ` You are at ${A.esc(RANKS[r][0])} and Golden needs ${threshold(WIN)} pts, so ${A.archive ? "this puzzle" : "today"} would count as a loss.`) : ""}</p>
+    <div class="row center"><button class="btn" data-no>Keep playing</button><button class="btn primary" data-yes>Reveal answers</button></div>`});
+  m.body.querySelector("[data-no]").onclick = () => m.close();
+  m.body.querySelector("[data-yes]").onclick = () => { m.close(true); finished = true; typed = ""; recordNow(); save(); render(); renderEntry(); A.hint(null); A.sound(r >= WIN ? "win" : "flip"); setTimeout(openResults, 350); };
+}
+/* the answers to the puzzle before this one (yesterday's, or the day before an archive puzzle) */
+function foundOn(d) {
+  const st = A.get("state:" + SLUG + ":" + d, null); // played from the archive
+  if (st && st.day === d && st.data && st.data.found) return st.data.found;
+  return A.get("comb:hist", {})[d] || []; // played on the day
+}
+function showYesterday() {
+  const d = A.day() - 1; if (d < 1) return;
+  const got = foundOn(d), rec = A.played(SLUG, d), yNew = puzzleAt(dailyIdx(d)), yOld = puzzleAt(legacyIdx(d));
+  const y = got.length && !got.some(w => yNew.answers.includes(w)) && got.every(w => yOld.answers.includes(w)) ? yOld : yNew; // played before the fair rotation
+  const how = rec ? ` You reached ${A.esc(rec.bucket || "")}${rec.score != null ? " with " + rec.score + " pts" : ""}.` : "";
+  const body = `<p class="yhead">Centre <b>${A.esc(y.center.toUpperCase())}</b>, outer <b>${A.esc(y.outer.join(" ").toUpperCase())}</b>. ${y.answers.length} words${got.length ? `, and you found ${got.length}` : ""}.${how}</p>
+    <ul class="words">${y.answers.map(w => `<li class="${isPangram(w) ? "pg" : ""}${got.includes(w) ? " got" : got.length ? " miss" : ""}">${A.esc(w)}</li>`).join("")}</ul>`;
+  A.modal({title: A.archive ? `Answers to No. ${d}` : "Yesterday’s answers", body});
+}
+function startDaily() {
+  const st = A.loadState(SLUG); // a day begun before the fair rotation keeps its comb
+  load("daily", st && !st.l && ((st.found || []).length || st.finished || (st.hinted || []).length) ? legacyIdx(A.day()) : dailyIdx(A.day()));
+}
+function startPractice() { let i; do { i = POOL[Math.floor(Math.random() * POOL.length)]; } while (i === P.idx && POOL.length > 1); load("practice", i); say("Practice comb. It won’t count toward your stats."); }
+
+$("bDel").onclick = del; $("bShuf").onclick = shuffle; $("bEnter").onclick = submit;
+$("bFound").onclick = () => { const f = $("found"); f.classList.toggle("open"); $("bFound").setAttribute("aria-expanded", f.classList.contains("open")); };
+document.addEventListener("click", e => { const f = $("found"); if (f.classList.contains("open") && !f.contains(e.target)) { f.classList.remove("open"); $("bFound").setAttribute("aria-expanded", "false"); } });
+$("bGive").onclick = () => { if (!finished && mode === "daily" && A.result(SLUG)) openResults(); else giveUp(); };
+$("bYest").onclick = showYesterday;
+$("bPractice").onclick = () => mode === "daily" ? startPractice() : startDaily();
+document.addEventListener("click", e => { const b = e.target.closest(".play button"); if (b && e.detail > 0) setTimeout(() => b.blur(), 0); });
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !P) return;
+  if (document.querySelector(".alm-scrim, .splash")) return;
+  const a = document.activeElement, onBtn = a && a.tagName === "BUTTON" && !a.classList.contains("hex") && a.matches(":focus-visible");
+  if (/^[a-zA-Z]$/.test(e.key)) { const L = e.key.toLowerCase(); addLetter(L); pressHex(L); e.preventDefault(); }
+  else if (e.key === "Backspace") { del(); e.preventDefault(); }
+  else if (e.key === "Enter") { if (onBtn) return; submit(); e.preventDefault(); }
+  else if (e.key === " ") { if (onBtn) return; if (!finished) shuffle(); e.preventDefault(); }
+  else if (e.key === "Escape") { const f = $("found"); f.classList.remove("open"); }
+});
+
+window.__test = {get hinted() { return hinted.slice(); }, get answers() { return P.answers.slice(); }, get center() { return P.center; }, get found() { return found.slice(); }, get finished() { return finished; }, get mode() { return mode; }, score, rank: () => RANKS[rankIdx(score())][0], threshold, WIN, max: () => max, pool: () => POOL.slice(), golden: w => goldenFor(w)};
+
+fetch("puzzles.json").then(r => { if (!r.ok) throw new Error("Could not load puzzles"); return r.json(); }).then(data => {
+  PUZ = data; buildPool(); startDaily();
+  if (A.result(SLUG) == null && rankIdx(score()) >= WIN) recordNow(); // safety: state reached Golden but was never recorded
+  A.splash({onPlay: () => {}, onPractice: startPractice, onResults: () => setTimeout(openResults, 280)});
+}).catch(err => { $("game").innerHTML = `<p class="note">Sorry, this comb could not be loaded. ${A.esc(err.message)}</p>`; });
+})();
+</script>
+</body>
+</html>

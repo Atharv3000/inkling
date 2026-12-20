@@ -1,0 +1,9236 @@
+[
+ [
+  {
+   "name": "Nationalities",
+   "words": [
+    "WELSH",
+    "FRENCH",
+    "DUTCH",
+    "SWISS"
+   ]
+  },
+  {
+   "name": "Kinds of writing",
+   "words": [
+    "VERSE",
+    "POETRY",
+    "DRAMA",
+    "FICTION"
+   ]
+  },
+  {
+   "name": "Legwear",
+   "words": [
+    "TIGHTS",
+    "SOCKS",
+    "NYLONS",
+    "LEGGINGS"
+   ]
+  },
+  {
+   "name": "Hidden flowers",
+   "words": [
+    "PROSE",
+    "IRISH",
+    "DISASTER",
+    "STOCKING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shellfish",
+   "words": [
+    "OYSTER",
+    "CLAM",
+    "COCKLE",
+    "WHELK"
+   ]
+  },
+  {
+   "name": "Animals that hop",
+   "words": [
+    "FROG",
+    "RABBIT",
+    "KANGAROO",
+    "GRASSHOPPER"
+   ]
+  },
+  {
+   "name": "Rubbish",
+   "words": [
+    "LITTER",
+    "JUNK",
+    "REFUSE",
+    "GARBAGE"
+   ]
+  },
+  {
+   "name": "Sound like body parts",
+   "words": [
+    "MUSSEL",
+    "HARE",
+    "KNOWS",
+    "WASTE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of Africa",
+   "words": [
+    "NILE",
+    "CONGO",
+    "NIGER",
+    "ZAMBEZI"
+   ]
+  },
+  {
+   "name": "Mountain ranges",
+   "words": [
+    "ALPS",
+    "ANDES",
+    "URALS",
+    "ATLAS"
+   ]
+  },
+  {
+   "name": "Famous ships",
+   "words": [
+    "TITANIC",
+    "BEAGLE",
+    "BOUNTY",
+    "VICTORY"
+   ]
+  },
+  {
+   "name": "Hidden countries",
+   "words": [
+    "SCUBA",
+    "WOMAN",
+    "PERUSE",
+    "MALIGN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "SI base units",
+   "words": [
+    "METRE",
+    "SECOND",
+    "AMPERE",
+    "CANDELA"
+   ]
+  },
+  {
+   "name": "Small mammals",
+   "words": [
+    "VOLE",
+    "SHREW",
+    "HEDGEHOG",
+    "DORMOUSE"
+   ]
+  },
+  {
+   "name": "Spies",
+   "words": [
+    "AGENT",
+    "SPOOK",
+    "OPERATIVE",
+    "INFORMANT"
+   ]
+  },
+  {
+   "name": "___HILL",
+   "words": [
+    "ANT",
+    "FOOT",
+    "DOWN",
+    "MOLE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Snakes",
+   "words": [
+    "ANACONDA",
+    "RATTLESNAKE",
+    "BOA",
+    "MAMBA"
+   ]
+  },
+  {
+   "name": "Gemstones",
+   "words": [
+    "EMERALD",
+    "SAPPHIRE",
+    "OPAL",
+    "GARNET"
+   ]
+  },
+  {
+   "name": "Birds",
+   "words": [
+    "SWALLOW",
+    "MARTIN",
+    "CUCKOO",
+    "WARBLER"
+   ]
+  },
+  {
+   "name": "Programming languages",
+   "words": [
+    "PYTHON",
+    "JAVA",
+    "RUBY",
+    "SWIFT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pleasant",
+   "words": [
+    "LOVELY",
+    "DELIGHTFUL",
+    "AGREEABLE",
+    "CHARMING"
+   ]
+  },
+  {
+   "name": "Gymnastics moves",
+   "words": [
+    "HANDSTAND",
+    "CARTWHEEL",
+    "SOMERSAULT",
+    "BACKFLIP"
+   ]
+  },
+  {
+   "name": "Bathroom fittings",
+   "words": [
+    "SHOWER",
+    "BASIN",
+    "BIDET",
+    "CISTERN"
+   ]
+  },
+  {
+   "name": "European cities that are English words",
+   "words": [
+    "NICE",
+    "SPLIT",
+    "BATH",
+    "READING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Chinese dynasties",
+   "words": [
+    "MING",
+    "TANG",
+    "HAN",
+    "QING"
+   ]
+  },
+  {
+   "name": "Roman emperors",
+   "words": [
+    "NERO",
+    "TRAJAN",
+    "HADRIAN",
+    "CALIGULA"
+   ]
+  },
+  {
+   "name": "English and British royal houses",
+   "words": [
+    "TUDOR",
+    "STUART",
+    "WINDSOR",
+    "HANOVER"
+   ]
+  },
+  {
+   "name": "Anagrams of capital cities",
+   "words": [
+    "SOLO",
+    "MAIL",
+    "PAIRS",
+    "LOUSE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Dog breeds",
+   "words": [
+    "HUSKY",
+    "PUG",
+    "CORGI",
+    "WHIPPET"
+   ]
+  },
+  {
+   "name": "Describing a voice",
+   "words": [
+    "GRAVELLY",
+    "RASPY",
+    "SHRILL",
+    "NASAL"
+   ]
+  },
+  {
+   "name": "Desserts",
+   "words": [
+    "TRIFLE",
+    "SORBET",
+    "PAVLOVA",
+    "CRUMBLE"
+   ]
+  },
+  {
+   "name": "Sound like animals",
+   "words": [
+    "HOARSE",
+    "MOUSSE",
+    "LINKS",
+    "DEAR"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Keyboard instruments",
+   "words": [
+    "ORGAN",
+    "HARPSICHORD",
+    "CELESTA",
+    "CLAVICHORD"
+   ]
+  },
+  {
+   "name": "Body organs",
+   "words": [
+    "BRAIN",
+    "SKIN",
+    "BLADDER",
+    "PANCREAS"
+   ]
+  },
+  {
+   "name": "London theatres",
+   "words": [
+    "GLOBE",
+    "LYCEUM",
+    "PALLADIUM",
+    "SAVOY"
+   ]
+  },
+  {
+   "name": "The Muses",
+   "words": [
+    "CLIO",
+    "ERATO",
+    "THALIA",
+    "CALLIOPE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Winners",
+   "words": [
+    "CHAMPION",
+    "VICTOR",
+    "TITLEHOLDER",
+    "MEDALLIST"
+   ]
+  },
+  {
+   "name": "Church roles",
+   "words": [
+    "CHAPLAIN",
+    "VERGER",
+    "SEXTON",
+    "CURATE"
+   ]
+  },
+  {
+   "name": "Brave",
+   "words": [
+    "BOLD",
+    "DARING",
+    "VALIANT",
+    "PLUCKY"
+   ]
+  },
+  {
+   "name": "English royal nicknames",
+   "words": [
+    "CONQUEROR",
+    "CONFESSOR",
+    "UNREADY",
+    "LIONHEART"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Scottish cities",
+   "words": [
+    "GLASGOW",
+    "EDINBURGH",
+    "DUNDEE",
+    "PERTH"
+   ]
+  },
+  {
+   "name": "Australian cities",
+   "words": [
+    "SYDNEY",
+    "BRISBANE",
+    "ADELAIDE",
+    "HOBART"
+   ]
+  },
+  {
+   "name": "New Zealand cities",
+   "words": [
+    "AUCKLAND",
+    "DUNEDIN",
+    "NAPIER",
+    "WELLINGTON"
+   ]
+  },
+  {
+   "name": "Titles of British prime ministers",
+   "words": [
+    "DERBY",
+    "ABERDEEN",
+    "MELBOURNE",
+    "SALISBURY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Ballet dancers",
+   "words": [
+    "NUREYEV",
+    "FONTEYN",
+    "NIJINSKY",
+    "BARYSHNIKOV"
+   ]
+  },
+  {
+   "name": "Classic sauces",
+   "words": [
+    "HOLLANDAISE",
+    "BEARNAISE",
+    "VELOUTE",
+    "ESPAGNOLE"
+   ]
+  },
+  {
+   "name": "Biscuits",
+   "words": [
+    "DIGESTIVE",
+    "SHORTBREAD",
+    "GINGERNUT",
+    "RICH TEA"
+   ]
+  },
+  {
+   "name": "Foods named after people",
+   "words": [
+    "PAVLOVA",
+    "MARGHERITA",
+    "BECHAMEL",
+    "GARIBALDI"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Baseball terms",
+   "words": [
+    "BUNT",
+    "INNING",
+    "SHORTSTOP",
+    "PITCHER"
+   ]
+  },
+  {
+   "name": "Epic poets",
+   "words": [
+    "VIRGIL",
+    "DANTE",
+    "MILTON",
+    "HOMER"
+   ]
+  },
+  {
+   "name": "Baking ingredients",
+   "words": [
+    "FLOUR",
+    "SUGAR",
+    "EGGS",
+    "BUTTER"
+   ]
+  },
+  {
+   "name": "Anagrams of poets",
+   "words": [
+    "VOID",
+    "BLEAK",
+    "STEAK",
+    "YEAST"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Grasslands",
+   "words": [
+    "PRAIRIE",
+    "STEPPE",
+    "PAMPAS",
+    "VELD"
+   ]
+  },
+  {
+   "name": "Winter Olympic hosts",
+   "words": [
+    "SOCHI",
+    "NAGANO",
+    "CALGARY",
+    "LILLEHAMMER"
+   ]
+  },
+  {
+   "name": "Summer Olympic hosts",
+   "words": [
+    "SYDNEY",
+    "SEOUL",
+    "MUNICH",
+    "BARCELONA"
+   ]
+  },
+  {
+   "name": "Cities in the US state of Georgia",
+   "words": [
+    "SAVANNAH",
+    "MACON",
+    "ATHENS",
+    "ATLANTA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Island nations",
+   "words": [
+    "CUBA",
+    "MALTA",
+    "FIJI",
+    "JAMAICA"
+   ]
+  },
+  {
+   "name": "Landlocked countries",
+   "words": [
+    "NEPAL",
+    "BOLIVIA",
+    "CHAD",
+    "AUSTRIA"
+   ]
+  },
+  {
+   "name": "Napoleonic battles",
+   "words": [
+    "AUSTERLITZ",
+    "BORODINO",
+    "JENA",
+    "WAGRAM"
+   ]
+  },
+  {
+   "name": "Hidden capital cities",
+   "words": [
+    "MOSQUITO",
+    "CHROME",
+    "FRIGATE",
+    "HIBERNATE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Noble gases",
+   "words": [
+    "NEON",
+    "ARGON",
+    "XENON",
+    "RADON"
+   ]
+  },
+  {
+   "name": "Greek letters",
+   "words": [
+    "ALPHA",
+    "SIGMA",
+    "OMEGA",
+    "LAMBDA"
+   ]
+  },
+  {
+   "name": "Ballroom dances",
+   "words": [
+    "WALTZ",
+    "RUMBA",
+    "QUICKSTEP",
+    "SAMBA"
+   ]
+  },
+  {
+   "name": "NATO phonetic alphabet",
+   "words": [
+    "BRAVO",
+    "ECHO",
+    "TANGO",
+    "FOXTROT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Impressionist painters",
+   "words": [
+    "RENOIR",
+    "DEGAS",
+    "PISSARRO",
+    "MORISOT"
+   ]
+  },
+  {
+   "name": "French pastries",
+   "words": [
+    "ECLAIR",
+    "CROISSANT",
+    "MACARON",
+    "MADELEINE"
+   ]
+  },
+  {
+   "name": "Constellations",
+   "words": [
+    "ORION",
+    "LYRA",
+    "CYGNUS",
+    "DRACO"
+   ]
+  },
+  {
+   "name": "Hidden artists",
+   "words": [
+    "MONETARY",
+    "VANDALISM",
+    "MUNCHKIN",
+    "THIRST"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Halogens",
+   "words": [
+    "FLUORINE",
+    "CHLORINE",
+    "BROMINE",
+    "IODINE"
+   ]
+  },
+  {
+   "name": "Swimming strokes",
+   "words": [
+    "BACKSTROKE",
+    "BUTTERFLY",
+    "BREASTSTROKE",
+    "CRAWL"
+   ]
+  },
+  {
+   "name": "Imperial units of length",
+   "words": [
+    "FOOT",
+    "YARD",
+    "MILE",
+    "CHAIN"
+   ]
+  },
+  {
+   "name": "Move slowly",
+   "words": [
+    "CREEP",
+    "DAWDLE",
+    "PLOD",
+    "INCH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US state capitals",
+   "words": [
+    "BOSTON",
+    "DENVER",
+    "ATLANTA",
+    "PHOENIX"
+   ]
+  },
+  {
+   "name": "Seas named after navigators",
+   "words": [
+    "BERING",
+    "TASMAN",
+    "BARENTS",
+    "WEDDELL"
+   ]
+  },
+  {
+   "name": "Greek islands",
+   "words": [
+    "CRETE",
+    "RHODES",
+    "CORFU",
+    "NAXOS"
+   ]
+  },
+  {
+   "name": "Everyday words from people’s names",
+   "words": [
+    "CARDIGAN",
+    "SANDWICH",
+    "BOYCOTT",
+    "LEOTARD"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Woodland",
+   "words": [
+    "WOOD",
+    "COPSE",
+    "GROVE",
+    "THICKET"
+   ]
+  },
+  {
+   "name": "Fabric patterns",
+   "words": [
+    "TARTAN",
+    "PAISLEY",
+    "HOUNDSTOOTH",
+    "GINGHAM"
+   ]
+  },
+  {
+   "name": "Parts of a violin",
+   "words": [
+    "SCROLL",
+    "PEG",
+    "CHINREST",
+    "STRING"
+   ]
+  },
+  {
+   "name": "RAIN___",
+   "words": [
+    "BOW",
+    "CHECK",
+    "FOREST",
+    "COAT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Greek heroes",
+   "words": [
+    "PERSEUS",
+    "THESEUS",
+    "JASON",
+    "ACHILLES"
+   ]
+  },
+  {
+   "name": "Mountain ranges",
+   "words": [
+    "CAUCASUS",
+    "APENNINES",
+    "PYRENEES",
+    "CARPATHIANS"
+   ]
+  },
+  {
+   "name": "People who train others",
+   "words": [
+    "TUTOR",
+    "COACH",
+    "TRAINER",
+    "INSTRUCTOR"
+   ]
+  },
+  {
+   "name": "Everyday words from Greek myth",
+   "words": [
+    "MENTOR",
+    "PANIC",
+    "ATLAS",
+    "ECHO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Additional",
+   "words": [
+    "EXTRA",
+    "FURTHER",
+    "SPARE",
+    "SURPLUS"
+   ]
+  },
+  {
+   "name": "English Civil War",
+   "words": [
+    "ROUNDHEAD",
+    "CAVALIER",
+    "NASEBY",
+    "MARSTON MOOR"
+   ]
+  },
+  {
+   "name": "Archbishops of Canterbury",
+   "words": [
+    "CRANMER",
+    "LAUD",
+    "ANSELM",
+    "AUGUSTINE"
+   ]
+  },
+  {
+   "name": "Famous Thomases",
+   "words": [
+    "MORE",
+    "BECKET",
+    "CROMWELL",
+    "AQUINAS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Asian currencies",
+   "words": [
+    "YEN",
+    "WON",
+    "BAHT",
+    "RUPEE"
+   ]
+  },
+  {
+   "name": "Deserts",
+   "words": [
+    "SAHARA",
+    "GOBI",
+    "KALAHARI",
+    "ATACAMA"
+   ]
+  },
+  {
+   "name": "Mountain peaks",
+   "words": [
+    "EVEREST",
+    "ELBRUS",
+    "DENALI",
+    "FUJI"
+   ]
+  },
+  {
+   "name": "Currencies named after people",
+   "words": [
+    "BOLIVAR",
+    "BALBOA",
+    "COLON",
+    "LEMPIRA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Roman emperors",
+   "words": [
+    "AUGUSTUS",
+    "CONSTANTINE",
+    "DIOCLETIAN",
+    "COMMODUS"
+   ]
+  },
+  {
+   "name": "The Roman army",
+   "words": [
+    "LEGION",
+    "CENTURION",
+    "COHORT",
+    "TESTUDO"
+   ]
+  },
+  {
+   "name": "Ways to be out in cricket",
+   "words": [
+    "BOWLED",
+    "CAUGHT",
+    "STUMPED",
+    "RUN OUT"
+   ]
+  },
+  {
+   "name": "Made up of 100 smaller units",
+   "words": [
+    "DOLLAR",
+    "METRE",
+    "POUND",
+    "CENTURY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Muscles",
+   "words": [
+    "BICEPS",
+    "TRICEPS",
+    "DELTOID",
+    "PECTORAL"
+   ]
+  },
+  {
+   "name": "Lab equipment",
+   "words": [
+    "BEAKER",
+    "PIPETTE",
+    "BURETTE",
+    "CRUCIBLE"
+   ]
+  },
+  {
+   "name": "Vessels for serving drinks",
+   "words": [
+    "JUG",
+    "URN",
+    "CARAFE",
+    "DECANTER"
+   ]
+  },
+  {
+   "name": "Hinder",
+   "words": [
+    "HAMPER",
+    "HOBBLE",
+    "STYMIE",
+    "HAMSTRING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Christmas",
+   "words": [
+    "TINSEL",
+    "HOLLY",
+    "MISTLETOE",
+    "CRACKER"
+   ]
+  },
+  {
+   "name": "Small pieces",
+   "words": [
+    "SHRED",
+    "SCRAP",
+    "CRUMB",
+    "FRAGMENT"
+   ]
+  },
+  {
+   "name": "Minerals",
+   "words": [
+    "QUARTZ",
+    "MICA",
+    "FELDSPAR",
+    "CALCITE"
+   ]
+  },
+  {
+   "name": "Anagrams of colours",
+   "words": [
+    "CAROL",
+    "SLIVER",
+    "CHEAP",
+    "CHORE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US states",
+   "words": [
+    "MICHIGAN",
+    "OHIO",
+    "IOWA",
+    "UTAH"
+   ]
+  },
+  {
+   "name": "Canadian provinces",
+   "words": [
+    "ALBERTA",
+    "MANITOBA",
+    "QUEBEC",
+    "NOVA SCOTIA"
+   ]
+  },
+  {
+   "name": "Great Lakes",
+   "words": [
+    "SUPERIOR",
+    "HURON",
+    "ERIE",
+    "ONTARIO"
+   ]
+  },
+  {
+   "name": "Famous canals",
+   "words": [
+    "SUEZ",
+    "PANAMA",
+    "KIEL",
+    "CORINTH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Crafts",
+   "words": [
+    "WEAVING",
+    "KNITTING",
+    "QUILTING",
+    "EMBROIDERY"
+   ]
+  },
+  {
+   "name": "News",
+   "words": [
+    "HEADLINE",
+    "REPORT",
+    "DISPATCH",
+    "BRIEFING"
+   ]
+  },
+  {
+   "name": "Art materials",
+   "words": [
+    "CANVAS",
+    "EASEL",
+    "PALETTE",
+    "CHARCOAL"
+   ]
+  },
+  {
+   "name": "Hidden animals",
+   "words": [
+    "POTTERY",
+    "BULLETIN",
+    "PIGMENT",
+    "DOGMA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Car parts",
+   "words": [
+    "DASHBOARD",
+    "BUMPER",
+    "EXHAUST",
+    "GEARBOX"
+   ]
+  },
+  {
+   "name": "Bags",
+   "words": [
+    "TOTE",
+    "SATCHEL",
+    "HOLDALL",
+    "BRIEFCASE"
+   ]
+  },
+  {
+   "name": "Boxing",
+   "words": [
+    "RING",
+    "GLOVES",
+    "ROPES",
+    "GUM SHIELD"
+   ]
+  },
+  {
+   "name": "Car parts that are also fashion items",
+   "words": [
+    "BONNET",
+    "BOOT",
+    "CLUTCH",
+    "BELT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "European capitals",
+   "words": [
+    "ROME",
+    "MADRID",
+    "LISBON",
+    "VIENNA"
+   ]
+  },
+  {
+   "name": "Figures of the Trojan War",
+   "words": [
+    "HECTOR",
+    "ACHILLES",
+    "PRIAM",
+    "PARIS"
+   ]
+  },
+  {
+   "name": "Moons of Jupiter",
+   "words": [
+    "IO",
+    "EUROPA",
+    "GANYMEDE",
+    "CALLISTO"
+   ]
+  },
+  {
+   "name": "Countries minus their first letter",
+   "words": [
+    "PAIN",
+    "HAD",
+    "RAN",
+    "MAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pharaohs",
+   "words": [
+    "RAMESSES",
+    "KHUFU",
+    "AKHENATEN",
+    "TUTANKHAMUN"
+   ]
+  },
+  {
+   "name": "Greek city-states",
+   "words": [
+    "ATHENS",
+    "SPARTA",
+    "CORINTH",
+    "ARGOS"
+   ]
+  },
+  {
+   "name": "Cities in New York State",
+   "words": [
+    "TROY",
+    "ITHACA",
+    "ROME",
+    "UTICA"
+   ]
+  },
+  {
+   "name": "Hidden rivers",
+   "words": [
+    "SENILE",
+    "INDUSTRY",
+    "MURAL",
+    "MODERN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Apple varieties",
+   "words": [
+    "BRAMLEY",
+    "BRAEBURN",
+    "COX",
+    "PINK LADY"
+   ]
+  },
+  {
+   "name": "Festivities",
+   "words": [
+    "GALA",
+    "FETE",
+    "CARNIVAL",
+    "FIESTA"
+   ]
+  },
+  {
+   "name": "Volcanoes",
+   "words": [
+    "PINATUBO",
+    "ST HELENS",
+    "ETNA",
+    "FUJI"
+   ]
+  },
+  {
+   "name": "The ___ Age",
+   "words": [
+    "JAZZ",
+    "GOLDEN",
+    "ATOMIC",
+    "GILDED"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Small insects",
+   "words": [
+    "GNAT",
+    "MIDGE",
+    "APHID",
+    "FLEA"
+   ]
+  },
+  {
+   "name": "Parts of a bird",
+   "words": [
+    "BEAK",
+    "WING",
+    "TALON",
+    "CREST"
+   ]
+  },
+  {
+   "name": "Warships",
+   "words": [
+    "DESTROYER",
+    "CORVETTE",
+    "BATTLESHIP",
+    "CARRIER"
+   ]
+  },
+  {
+   "name": "Boxing weights",
+   "words": [
+    "FLY",
+    "FEATHER",
+    "WELTER",
+    "CRUISER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Coffee drinks",
+   "words": [
+    "LATTE",
+    "ESPRESSO",
+    "AMERICANO",
+    "MOCHA"
+   ]
+  },
+  {
+   "name": "Indonesian islands",
+   "words": [
+    "JAVA",
+    "BALI",
+    "SUMATRA",
+    "LOMBOK"
+   ]
+  },
+  {
+   "name": "Central American countries",
+   "words": [
+    "BELIZE",
+    "HONDURAS",
+    "NICARAGUA",
+    "COSTA RICA"
+   ]
+  },
+  {
+   "name": "Capital shares its country’s name",
+   "words": [
+    "GUATEMALA",
+    "KUWAIT",
+    "DJIBOUTI",
+    "LUXEMBOURG"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US states",
+   "words": [
+    "UTAH",
+    "IDAHO",
+    "MAINE",
+    "TEXAS"
+   ]
+  },
+  {
+   "name": "D-Day beaches",
+   "words": [
+    "OMAHA",
+    "JUNO",
+    "GOLD",
+    "SWORD"
+   ]
+  },
+  {
+   "name": "Four Great Inventions of China",
+   "words": [
+    "PAPER",
+    "COMPASS",
+    "GUNPOWDER",
+    "PRINTING"
+   ]
+  },
+  {
+   "name": "Iron ___",
+   "words": [
+    "CURTAIN",
+    "DUKE",
+    "LADY",
+    "CHANCELLOR"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Citrus fruits",
+   "words": [
+    "LEMON",
+    "LIME",
+    "ORANGE",
+    "GRAPEFRUIT"
+   ]
+  },
+  {
+   "name": "Flowers",
+   "words": [
+    "DAISY",
+    "TULIP",
+    "POPPY",
+    "IRIS"
+   ]
+  },
+  {
+   "name": "Parts of the eye",
+   "words": [
+    "PUPIL",
+    "RETINA",
+    "CORNEA",
+    "LENS"
+   ]
+  },
+  {
+   "name": "Shades of purple",
+   "words": [
+    "PLUM",
+    "MAUVE",
+    "LILAC",
+    "VIOLET"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Tops",
+   "words": [
+    "BLOUSE",
+    "SHIRT",
+    "TUNIC",
+    "WAISTCOAT"
+   ]
+  },
+  {
+   "name": "On watch",
+   "words": [
+    "SENTRY",
+    "LOOKOUT",
+    "WATCHMAN",
+    "SENTINEL"
+   ]
+  },
+  {
+   "name": "Old measures of length",
+   "words": [
+    "ELL",
+    "FATHOM",
+    "HAND",
+    "PERCH"
+   ]
+  },
+  {
+   "name": "LIFE___",
+   "words": [
+    "GUARD",
+    "JACKET",
+    "SPAN",
+    "CYCLE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Italian dishes",
+   "words": [
+    "RISOTTO",
+    "LASAGNE",
+    "OSSO BUCO",
+    "MINESTRONE"
+   ]
+  },
+  {
+   "name": "Cocktails",
+   "words": [
+    "SIDECAR",
+    "GIMLET",
+    "MARGARITA",
+    "SAZERAC"
+   ]
+  },
+  {
+   "name": "Places in Venice",
+   "words": [
+    "RIALTO",
+    "LIDO",
+    "MURANO",
+    "SAN MARCO"
+   ]
+  },
+  {
+   "name": "Venetian painters",
+   "words": [
+    "TITIAN",
+    "CANALETTO",
+    "CARPACCIO",
+    "BELLINI"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Ancient Greek thinkers",
+   "words": [
+    "PLATO",
+    "SOCRATES",
+    "ARISTOTLE",
+    "PYTHAGORAS"
+   ]
+  },
+  {
+   "name": "US state capitals",
+   "words": [
+    "SALEM",
+    "AUGUSTA",
+    "ALBANY",
+    "HELENA"
+   ]
+  },
+  {
+   "name": "Greek islands",
+   "words": [
+    "LESBOS",
+    "SAMOS",
+    "KOS",
+    "RHODES"
+   ]
+  },
+  {
+   "name": "Sites of the Seven Wonders",
+   "words": [
+    "GIZA",
+    "BABYLON",
+    "EPHESUS",
+    "OLYMPIA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Salad",
+   "words": [
+    "LETTUCE",
+    "TOMATO",
+    "RADISH",
+    "ROCKET"
+   ]
+  },
+  {
+   "name": "Tradespeople",
+   "words": [
+    "ELECTRICIAN",
+    "CARPENTER",
+    "GLAZIER",
+    "BRICKLAYER"
+   ]
+  },
+  {
+   "name": "Wild cattle and kin",
+   "words": [
+    "BISON",
+    "YAK",
+    "OX",
+    "ZEBU"
+   ]
+  },
+  {
+   "name": "Hidden colours",
+   "words": [
+    "CHAMBER",
+    "CUCUMBER",
+    "PLUMBER",
+    "BUFFALO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Scientists",
+   "words": [
+    "CURIE",
+    "DARWIN",
+    "PASTEUR",
+    "MENDEL"
+   ]
+  },
+  {
+   "name": "Formula One world champions",
+   "words": [
+    "SENNA",
+    "PROST",
+    "LAUDA",
+    "VETTEL"
+   ]
+  },
+  {
+   "name": "Things that ring",
+   "words": [
+    "PHONE",
+    "ALARM",
+    "EARS",
+    "DOORBELL"
+   ]
+  },
+  {
+   "name": "Famous Alexanders",
+   "words": [
+    "FLEMING",
+    "PUSHKIN",
+    "BELL",
+    "HAMILTON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Trees",
+   "words": [
+    "OAK",
+    "BIRCH",
+    "ASH",
+    "LARCH"
+   ]
+  },
+  {
+   "name": "Eye colours",
+   "words": [
+    "HAZEL",
+    "AMBER",
+    "GREY",
+    "BROWN"
+   ]
+  },
+  {
+   "name": "Shades of red",
+   "words": [
+    "SCARLET",
+    "CRIMSON",
+    "MAROON",
+    "CERISE"
+   ]
+  },
+  {
+   "name": "___BERRY",
+   "words": [
+    "BLUE",
+    "BLACK",
+    "ELDER",
+    "GOOSE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Old names of countries",
+   "words": [
+    "PERSIA",
+    "SIAM",
+    "CEYLON",
+    "BURMA"
+   ]
+  },
+  {
+   "name": "Rulers called “the Great”",
+   "words": [
+    "ALFRED",
+    "PETER",
+    "CATHERINE",
+    "CYRUS"
+   ]
+  },
+  {
+   "name": "Commanders’ horses",
+   "words": [
+    "BUCEPHALUS",
+    "MARENGO",
+    "COPENHAGEN",
+    "TRAVELLER"
+   ]
+  },
+  {
+   "name": "Spelled in Roman numerals",
+   "words": [
+    "VIVID",
+    "CIVIC",
+    "LIVID",
+    "MIMIC"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Nuts",
+   "words": [
+    "ALMOND",
+    "CASHEW",
+    "PECAN",
+    "WALNUT"
+   ]
+  },
+  {
+   "name": "Old British coins",
+   "words": [
+    "SOVEREIGN",
+    "FLORIN",
+    "SHILLING",
+    "FARTHING"
+   ]
+  },
+  {
+   "name": "Christmas dinner",
+   "words": [
+    "SPROUTS",
+    "STUFFING",
+    "GRAVY",
+    "PUDDING"
+   ]
+  },
+  {
+   "name": "Countries that are also everyday nouns",
+   "words": [
+    "CHINA",
+    "TURKEY",
+    "CHAD",
+    "GUINEA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Planets",
+   "words": [
+    "MARS",
+    "JUPITER",
+    "URANUS",
+    "EARTH"
+   ]
+  },
+  {
+   "name": "Roman gods",
+   "words": [
+    "JUNO",
+    "MINERVA",
+    "VULCAN",
+    "DIANA"
+   ]
+  },
+  {
+   "name": "Space probes",
+   "words": [
+    "VOYAGER",
+    "PIONEER",
+    "CASSINI",
+    "GALILEO"
+   ]
+  },
+  {
+   "name": "___ STONE",
+   "words": [
+    "ROSETTA",
+    "BLARNEY",
+    "KIDNEY",
+    "CORNER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "The mind",
+   "words": [
+    "INTELLECT",
+    "REASON",
+    "WITS",
+    "INTELLIGENCE"
+   ]
+  },
+  {
+   "name": "Leading characters",
+   "words": [
+    "PROTAGONIST",
+    "LEAD",
+    "STAR",
+    "TITLE ROLE"
+   ]
+  },
+  {
+   "name": "NATO phonetic alphabet",
+   "words": [
+    "KILO",
+    "LIMA",
+    "OSCAR",
+    "VICTOR"
+   ]
+  },
+  {
+   "name": "Lovers in classical myth",
+   "words": [
+    "PSYCHE",
+    "HERO",
+    "ECHO",
+    "THISBE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Mountain ranges",
+   "words": [
+    "ANDES",
+    "ROCKIES",
+    "PYRENEES",
+    "HIMALAYAS"
+   ]
+  },
+  {
+   "name": "English royal houses",
+   "words": [
+    "TUDOR",
+    "STUART",
+    "YORK",
+    "PLANTAGENET"
+   ]
+  },
+  {
+   "name": "Hundred Years’ War battles and sieges",
+   "words": [
+    "CRECY",
+    "POITIERS",
+    "AGINCOURT",
+    "ORLEANS"
+   ]
+  },
+  {
+   "name": "New ___",
+   "words": [
+    "ZEALAND",
+    "DELHI",
+    "CALEDONIA",
+    "JERSEY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Hats",
+   "words": [
+    "BERET",
+    "FEDORA",
+    "TRILBY",
+    "BOATER"
+   ]
+  },
+  {
+   "name": "Cricket terms",
+   "words": [
+    "BOWLER",
+    "WICKET",
+    "CREASE",
+    "STUMP"
+   ]
+  },
+  {
+   "name": "Moroccan cities",
+   "words": [
+    "RABAT",
+    "TANGIER",
+    "MARRAKESH",
+    "AGADIR"
+   ]
+  },
+  {
+   "name": "Headwear named after places",
+   "words": [
+    "PANAMA",
+    "FEZ",
+    "BALACLAVA",
+    "GLENGARRY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Units in physics",
+   "words": [
+    "OHM",
+    "AMP",
+    "JOULE",
+    "HERTZ"
+   ]
+  },
+  {
+   "name": "Tennis terms",
+   "words": [
+    "LOVE",
+    "DEUCE",
+    "LET",
+    "VOLLEY"
+   ]
+  },
+  {
+   "name": "Cards in a royal flush",
+   "words": [
+    "ACE",
+    "KING",
+    "QUEEN",
+    "JACK"
+   ]
+  },
+  {
+   "name": "___AGE",
+   "words": [
+    "WATT",
+    "BAND",
+    "POST",
+    "MILE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Cooking verbs",
+   "words": [
+    "SIMMERS",
+    "ROASTS",
+    "BAKES",
+    "FRIES"
+   ]
+  },
+  {
+   "name": "Amphibians",
+   "words": [
+    "TOADS",
+    "NEWTS",
+    "SALAMANDERS",
+    "AXOLOTLS"
+   ]
+  },
+  {
+   "name": "Falls from the sky",
+   "words": [
+    "RAIN",
+    "SNOW",
+    "SLEET",
+    "METEORS"
+   ]
+  },
+  {
+   "name": "Plagues of Egypt",
+   "words": [
+    "FROGS",
+    "BOILS",
+    "HAIL",
+    "LICE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Nordic capitals",
+   "words": [
+    "OSLO",
+    "STOCKHOLM",
+    "COPENHAGEN",
+    "HELSINKI"
+   ]
+  },
+  {
+   "name": "Purpose-built capitals",
+   "words": [
+    "BRASILIA",
+    "CANBERRA",
+    "ABUJA",
+    "ISLAMABAD"
+   ]
+  },
+  {
+   "name": "Former national capitals",
+   "words": [
+    "BONN",
+    "KYOTO",
+    "LAGOS",
+    "KARACHI"
+   ]
+  },
+  {
+   "name": "Anagrams of capital cities",
+   "words": [
+    "MORE",
+    "HASTEN",
+    "UNITS",
+    "ANIMAL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Sciences",
+   "words": [
+    "ZOOLOGY",
+    "GEOLOGY",
+    "ECOLOGY",
+    "ASTRONOMY"
+   ]
+  },
+  {
+   "name": "Bays",
+   "words": [
+    "BISCAY",
+    "FUNDY",
+    "BOTANY",
+    "PLENTY"
+   ]
+  },
+  {
+   "name": "Lots",
+   "words": [
+    "LOADS",
+    "HEAPS",
+    "TONS",
+    "MASSES"
+   ]
+  },
+  {
+   "name": "___ SALT",
+   "words": [
+    "EPSOM",
+    "CELERY",
+    "SMELLING",
+    "ROCK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a volcano",
+   "words": [
+    "MAGMA",
+    "CALDERA",
+    "LAVA",
+    "VENT"
+   ]
+  },
+  {
+   "name": "Be angry",
+   "words": [
+    "RANT",
+    "RAGE",
+    "FUME",
+    "SEETHE"
+   ]
+  },
+  {
+   "name": "Measured in degrees",
+   "words": [
+    "ANGLE",
+    "TEMPERATURE",
+    "LATITUDE",
+    "LONGITUDE"
+   ]
+  },
+  {
+   "name": "Anagrams of US presidents",
+   "words": [
+    "CRATER",
+    "HUBS",
+    "RECIPE",
+    "DOMAINS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of the Americas",
+   "words": [
+    "ORINOCO",
+    "YUKON",
+    "AMAZON",
+    "PARANA"
+   ]
+  },
+  {
+   "name": "US states",
+   "words": [
+    "NEVADA",
+    "OREGON",
+    "VERMONT",
+    "COLORADO"
+   ]
+  },
+  {
+   "name": "Cocktails",
+   "words": [
+    "MARTINI",
+    "MOJITO",
+    "DAIQUIRI",
+    "NEGRONI"
+   ]
+  },
+  {
+   "name": "New York City boroughs",
+   "words": [
+    "BRONX",
+    "BROOKLYN",
+    "QUEENS",
+    "MANHATTAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seas named after colours",
+   "words": [
+    "RED",
+    "BLACK",
+    "WHITE",
+    "YELLOW"
+   ]
+  },
+  {
+   "name": "European rivers",
+   "words": [
+    "DANUBE",
+    "RHINE",
+    "VOLGA",
+    "LOIRE"
+   ]
+  },
+  {
+   "name": "Capitals on the Danube",
+   "words": [
+    "VIENNA",
+    "BRATISLAVA",
+    "BUDAPEST",
+    "BELGRADE"
+   ]
+  },
+  {
+   "name": "___ Revolution",
+   "words": [
+    "VELVET",
+    "CARNATION",
+    "ORANGE",
+    "ROSE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US state capitals",
+   "words": [
+    "TOPEKA",
+    "BOISE",
+    "JUNEAU",
+    "OLYMPIA"
+   ]
+  },
+  {
+   "name": "Football stadiums",
+   "words": [
+    "ANFIELD",
+    "WEMBLEY",
+    "OLD TRAFFORD",
+    "HAMPDEN"
+   ]
+  },
+  {
+   "name": "Rugby grounds",
+   "words": [
+    "TWICKENHAM",
+    "MURRAYFIELD",
+    "ELLIS PARK",
+    "EDEN PARK"
+   ]
+  },
+  {
+   "name": "Golf championship venues",
+   "words": [
+    "AUGUSTA",
+    "TROON",
+    "MUIRFIELD",
+    "CARNOUSTIE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Languages",
+   "words": [
+    "ARMENIAN",
+    "BASQUE",
+    "CATALAN",
+    "WELSH"
+   ]
+  },
+  {
+   "name": "Art movements",
+   "words": [
+    "CUBISM",
+    "DADA",
+    "FAUVISM",
+    "POP ART"
+   ]
+  },
+  {
+   "name": "Eras of classical music",
+   "words": [
+    "BAROQUE",
+    "CLASSICAL",
+    "ROMANTIC",
+    "RENAISSANCE"
+   ]
+  },
+  {
+   "name": "Styles named after monarchs",
+   "words": [
+    "GEORGIAN",
+    "VICTORIAN",
+    "EDWARDIAN",
+    "JACOBEAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shades of red",
+   "words": [
+    "VERMILION",
+    "CARMINE",
+    "RUBY",
+    "CLARET"
+   ]
+  },
+  {
+   "name": "French regions",
+   "words": [
+    "BRITTANY",
+    "NORMANDY",
+    "PROVENCE",
+    "ALSACE"
+   ]
+  },
+  {
+   "name": "Spanish regions",
+   "words": [
+    "GALICIA",
+    "ANDALUSIA",
+    "CATALONIA",
+    "ASTURIAS"
+   ]
+  },
+  {
+   "name": "Wines named after places",
+   "words": [
+    "CHAMPAGNE",
+    "CHABLIS",
+    "RIOJA",
+    "CHIANTI"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "On Mount Rushmore",
+   "words": [
+    "WASHINGTON",
+    "JEFFERSON",
+    "ROOSEVELT",
+    "LINCOLN"
+   ]
+  },
+  {
+   "name": "US states named after people",
+   "words": [
+    "GEORGIA",
+    "VIRGINIA",
+    "DELAWARE",
+    "LOUISIANA"
+   ]
+  },
+  {
+   "name": "Surnames of two US presidents",
+   "words": [
+    "ADAMS",
+    "HARRISON",
+    "JOHNSON",
+    "BUSH"
+   ]
+  },
+  {
+   "name": "___ Doctrine",
+   "words": [
+    "MONROE",
+    "TRUMAN",
+    "BREZHNEV",
+    "EISENHOWER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Baby animals",
+   "words": [
+    "CUB",
+    "FOAL",
+    "KID",
+    "CALF"
+   ]
+  },
+  {
+   "name": "Cheeses",
+   "words": [
+    "BRIE",
+    "FETA",
+    "EDAM",
+    "HALLOUMI"
+   ]
+  },
+  {
+   "name": "Parts of the leg",
+   "words": [
+    "THIGH",
+    "SHIN",
+    "ANKLE",
+    "KNEE"
+   ]
+  },
+  {
+   "name": "Hidden metals",
+   "words": [
+    "DESTINY",
+    "MARIGOLD",
+    "MISLEAD",
+    "ENVIRONS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Knights of the Round Table",
+   "words": [
+    "LANCELOT",
+    "GAWAIN",
+    "GALAHAD",
+    "PERCIVAL"
+   ]
+  },
+  {
+   "name": "Cornish towns",
+   "words": [
+    "PADSTOW",
+    "ST IVES",
+    "PENZANCE",
+    "FALMOUTH"
+   ]
+  },
+  {
+   "name": "Arthurian legend",
+   "words": [
+    "CAMELOT",
+    "AVALON",
+    "EXCALIBUR",
+    "TINTAGEL"
+   ]
+  },
+  {
+   "name": "HOLY ___",
+   "words": [
+    "GRAIL",
+    "WATER",
+    "SMOKE",
+    "COW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Furniture",
+   "words": [
+    "SOFA",
+    "WARDROBE",
+    "BOOKCASE",
+    "CABINET"
+   ]
+  },
+  {
+   "name": "Legislatures",
+   "words": [
+    "SENATE",
+    "ASSEMBLY",
+    "CONGRESS",
+    "PARLIAMENT"
+   ]
+  },
+  {
+   "name": "Empires",
+   "words": [
+    "OTTOMAN",
+    "MUGHAL",
+    "AZTEC",
+    "BYZANTINE"
+   ]
+  },
+  {
+   "name": "Collective nouns for animals",
+   "words": [
+    "CRASH",
+    "TOWER",
+    "DAZZLE",
+    "BUSINESS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "English and British royal houses",
+   "words": [
+    "TUDOR",
+    "STUART",
+    "HANOVER",
+    "PLANTAGENET"
+   ]
+  },
+  {
+   "name": "Canadian cities",
+   "words": [
+    "HALIFAX",
+    "REGINA",
+    "WINNIPEG",
+    "CALGARY"
+   ]
+  },
+  {
+   "name": "Clothes named after people",
+   "words": [
+    "CARDIGAN",
+    "RAGLAN",
+    "MACKINTOSH",
+    "WELLINGTON"
+   ]
+  },
+  {
+   "name": "RAF aircraft of WWII",
+   "words": [
+    "SPITFIRE",
+    "HURRICANE",
+    "MOSQUITO",
+    "LANCASTER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Marsupials",
+   "words": [
+    "KANGAROO",
+    "KOALA",
+    "WOMBAT",
+    "WALLABY"
+   ]
+  },
+  {
+   "name": "Rugby positions",
+   "words": [
+    "HOOKER",
+    "PROP",
+    "FLANKER",
+    "WING"
+   ]
+  },
+  {
+   "name": "Parts of an aeroplane",
+   "words": [
+    "FUSELAGE",
+    "COCKPIT",
+    "AILERON",
+    "RUDDER"
+   ]
+  },
+  {
+   "name": "___ TIE",
+   "words": [
+    "BOW",
+    "CUP",
+    "ZIP",
+    "BLACK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Garden tools",
+   "words": [
+    "RAKE",
+    "HOE",
+    "TROWEL",
+    "SHEARS"
+   ]
+  },
+  {
+   "name": "Gemstones",
+   "words": [
+    "RUBY",
+    "EMERALD",
+    "OPAL",
+    "TOPAZ"
+   ]
+  },
+  {
+   "name": "Golf terms",
+   "words": [
+    "TEE",
+    "PUTT",
+    "BUNKER",
+    "FAIRWAY"
+   ]
+  },
+  {
+   "name": "Playing card suits",
+   "words": [
+    "HEART",
+    "CLUB",
+    "SPADE",
+    "DIAMOND"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Olympic sports",
+   "words": [
+    "ARCHERY",
+    "ROWING",
+    "DIVING",
+    "JUDO"
+   ]
+  },
+  {
+   "name": "Garden boundaries",
+   "words": [
+    "WALL",
+    "RAILINGS",
+    "HA-HA",
+    "FENCING"
+   ]
+  },
+  {
+   "name": "Parts of a cell",
+   "words": [
+    "NUCLEUS",
+    "MEMBRANE",
+    "VACUOLE",
+    "RIBOSOME"
+   ]
+  },
+  {
+   "name": "___ FUND",
+   "words": [
+    "SLUSH",
+    "TRUST",
+    "PENSION",
+    "HEDGE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "South American capitals",
+   "words": [
+    "LIMA",
+    "QUITO",
+    "BOGOTA",
+    "CARACAS"
+   ]
+  },
+  {
+   "name": "Gulf states",
+   "words": [
+    "OMAN",
+    "QATAR",
+    "KUWAIT",
+    "BAHRAIN"
+   ]
+  },
+  {
+   "name": "Landlocked African countries",
+   "words": [
+    "MALI",
+    "CHAD",
+    "UGANDA",
+    "ZAMBIA"
+   ]
+  },
+  {
+   "name": "Anagrams of countries",
+   "words": [
+    "PURE",
+    "RAIN",
+    "REIGN",
+    "ENEMY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Insects",
+   "words": [
+    "BEETLE",
+    "MOTH",
+    "LOCUST",
+    "WASP"
+   ]
+  },
+  {
+   "name": "Sports played with a bat",
+   "words": [
+    "CRICKET",
+    "BASEBALL",
+    "ROUNDERS",
+    "SOFTBALL"
+   ]
+  },
+  {
+   "name": "Shades of brown",
+   "words": [
+    "TAN",
+    "BEIGE",
+    "KHAKI",
+    "TAUPE"
+   ]
+  },
+  {
+   "name": "Hidden insects",
+   "words": [
+    "PANTRY",
+    "BLOUSE",
+    "SMIDGEN",
+    "SIGNATURE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Breakfast foods",
+   "words": [
+    "BACON",
+    "PORRIDGE",
+    "PANCAKES",
+    "KIPPERS"
+   ]
+  },
+  {
+   "name": "Move stealthily",
+   "words": [
+    "CREEP",
+    "TIPTOE",
+    "SLINK",
+    "PROWL"
+   ]
+  },
+  {
+   "name": "Pushed rudely",
+   "words": [
+    "SHOVED",
+    "JOSTLED",
+    "ELBOWED",
+    "NUDGED"
+   ]
+  },
+  {
+   "name": "Anagrams of animals",
+   "words": [
+    "TOAST",
+    "SNEAK",
+    "DOING",
+    "BARGED"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Planets",
+   "words": [
+    "MERCURY",
+    "SATURN",
+    "NEPTUNE",
+    "VENUS"
+   ]
+  },
+  {
+   "name": "Metallic elements",
+   "words": [
+    "COPPER",
+    "TIN",
+    "ZINC",
+    "NICKEL"
+   ]
+  },
+  {
+   "name": "Greek goddesses",
+   "words": [
+    "HERA",
+    "ATHENA",
+    "DEMETER",
+    "ARTEMIS"
+   ]
+  },
+  {
+   "name": "___ Age",
+   "words": [
+    "STONE",
+    "BRONZE",
+    "ICE",
+    "SPACE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of Italy",
+   "words": [
+    "TIBER",
+    "ARNO",
+    "PO",
+    "ADIGE"
+   ]
+  },
+  {
+   "name": "Julio-Claudian emperors",
+   "words": [
+    "TIBERIUS",
+    "CALIGULA",
+    "CLAUDIUS",
+    "NERO"
+   ]
+  },
+  {
+   "name": "Year of the Four Emperors (AD 69)",
+   "words": [
+    "GALBA",
+    "OTHO",
+    "VITELLIUS",
+    "VESPASIAN"
+   ]
+  },
+  {
+   "name": "Words from Caesar and Augustus",
+   "words": [
+    "KAISER",
+    "TSAR",
+    "JULY",
+    "AUGUST"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Bodies of water",
+   "words": [
+    "LAKE",
+    "POND",
+    "STREAM",
+    "LAGOON"
+   ]
+  },
+  {
+   "name": "Deceive",
+   "words": [
+    "TRICK",
+    "CON",
+    "DUPE",
+    "HOODWINK"
+   ]
+  },
+  {
+   "name": "Chess terms",
+   "words": [
+    "STALEMATE",
+    "GAMBIT",
+    "EN PASSANT",
+    "CHECKMATE"
+   ]
+  },
+  {
+   "name": "Poker terms",
+   "words": [
+    "RIVER",
+    "BLUFF",
+    "CHECK",
+    "FLOP"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Scottish islands",
+   "words": [
+    "LEWIS",
+    "HARRIS",
+    "IONA",
+    "JURA"
+   ]
+  },
+  {
+   "name": "Cattle breeds",
+   "words": [
+    "JERSEY",
+    "HEREFORD",
+    "CHAROLAIS",
+    "DEXTER"
+   ]
+  },
+  {
+   "name": "Regions",
+   "words": [
+    "COUNTY",
+    "PROVINCE",
+    "DISTRICT",
+    "DEPARTMENT"
+   ]
+  },
+  {
+   "name": "Horse breeds",
+   "words": [
+    "SHIRE",
+    "SHETLAND",
+    "FRIESIAN",
+    "ARAB"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Scottish rivers",
+   "words": [
+    "TAY",
+    "SPEY",
+    "CLYDE",
+    "FORTH"
+   ]
+  },
+  {
+   "name": "Characters in Macbeth",
+   "words": [
+    "BANQUO",
+    "MACDUFF",
+    "HECATE",
+    "LADY MACBETH"
+   ]
+  },
+  {
+   "name": "Scottish foods",
+   "words": [
+    "HAGGIS",
+    "CRANACHAN",
+    "BANNOCK",
+    "CULLEN SKINK"
+   ]
+  },
+  {
+   "name": "Kings of Scotland",
+   "words": [
+    "MACBETH",
+    "DUNCAN",
+    "MALCOLM",
+    "KENNETH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Polar explorers",
+   "words": [
+    "AMUNDSEN",
+    "SCOTT",
+    "SHACKLETON",
+    "NANSEN"
+   ]
+  },
+  {
+   "name": "Famous ships",
+   "words": [
+    "TITANIC",
+    "BISMARCK",
+    "MAYFLOWER",
+    "VICTORY"
+   ]
+  },
+  {
+   "name": "Latin names of lands",
+   "words": [
+    "HIBERNIA",
+    "CALEDONIA",
+    "HELVETIA",
+    "LUSITANIA"
+   ]
+  },
+  {
+   "name": "London’s Great ___",
+   "words": [
+    "FIRE",
+    "PLAGUE",
+    "STINK",
+    "EXHIBITION"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rulers",
+   "words": [
+    "SULTAN",
+    "SHAH",
+    "KAISER",
+    "PHARAOH"
+   ]
+  },
+  {
+   "name": "Naval ranks",
+   "words": [
+    "COMMODORE",
+    "CAPTAIN",
+    "ENSIGN",
+    "LIEUTENANT"
+   ]
+  },
+  {
+   "name": "Butterflies",
+   "words": [
+    "COMMA",
+    "MONARCH",
+    "SKIPPER",
+    "BRIMSTONE"
+   ]
+  },
+  {
+   "name": "Anagrams of titles",
+   "words": [
+    "STAR",
+    "MIRE",
+    "REAL",
+    "PINCER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Owls",
+   "words": [
+    "TAWNY",
+    "SNOWY",
+    "BURROWING",
+    "BARN"
+   ]
+  },
+  {
+   "name": "Farm buildings",
+   "words": [
+    "SILO",
+    "BYRE",
+    "STABLE",
+    "PIGSTY"
+   ]
+  },
+  {
+   "name": "Exercises",
+   "words": [
+    "PLANK",
+    "BURPEE",
+    "SQUAT",
+    "LUNGE"
+   ]
+  },
+  {
+   "name": "___ DANCE",
+   "words": [
+    "TAP",
+    "BELLY",
+    "LAP",
+    "BREAK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Conifers",
+   "words": [
+    "CEDAR",
+    "CYPRESS",
+    "JUNIPER",
+    "HEMLOCK"
+   ]
+  },
+  {
+   "name": "Ice",
+   "words": [
+    "ICEBERG",
+    "FLOE",
+    "ICICLE",
+    "PERMAFROST"
+   ]
+  },
+  {
+   "name": "Parts of a church",
+   "words": [
+    "NAVE",
+    "APSE",
+    "TRANSEPT",
+    "CRYPT"
+   ]
+  },
+  {
+   "name": "US national parks",
+   "words": [
+    "ZION",
+    "GLACIER",
+    "SEQUOIA",
+    "ARCHES"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "African capitals",
+   "words": [
+    "NAIROBI",
+    "ACCRA",
+    "DAKAR",
+    "CAIRO"
+   ]
+  },
+  {
+   "name": "African lakes",
+   "words": [
+    "VICTORIA",
+    "TANGANYIKA",
+    "MALAWI",
+    "CHAD"
+   ]
+  },
+  {
+   "name": "Landlocked African countries",
+   "words": [
+    "MALI",
+    "RWANDA",
+    "BURUNDI",
+    "UGANDA"
+   ]
+  },
+  {
+   "name": "Rivers sharing a country’s name",
+   "words": [
+    "NIGER",
+    "CONGO",
+    "SENEGAL",
+    "GAMBIA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Music genres",
+   "words": [
+    "JAZZ",
+    "BLUES",
+    "REGGAE",
+    "FOLK"
+   ]
+  },
+  {
+   "name": "Cookware",
+   "words": [
+    "WOK",
+    "SKILLET",
+    "CASSEROLE",
+    "KETTLE"
+   ]
+  },
+  {
+   "name": "Prizes",
+   "words": [
+    "SHIELD",
+    "PLATE",
+    "MEDAL",
+    "ROSETTE"
+   ]
+  },
+  {
+   "name": "___CAKE",
+   "words": [
+    "FISH",
+    "CUP",
+    "PAN",
+    "ROCK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Herbs",
+   "words": [
+    "BASIL",
+    "ROSEMARY",
+    "MINT",
+    "DILL"
+   ]
+  },
+  {
+   "name": "Wise people",
+   "words": [
+    "GURU",
+    "ORACLE",
+    "PUNDIT",
+    "SAGE"
+   ]
+  },
+  {
+   "name": "Geological time spans",
+   "words": [
+    "EON",
+    "ERA",
+    "EPOCH",
+    "PERIOD"
+   ]
+  },
+  {
+   "name": "Sound like units of time",
+   "words": [
+    "THYME",
+    "WEAK",
+    "DAZE",
+    "OUR"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Gymnastics apparatus",
+   "words": [
+    "BEAM",
+    "RINGS",
+    "BARS",
+    "VAULT"
+   ]
+  },
+  {
+   "name": "In a bank",
+   "words": [
+    "TELLER",
+    "CASHIER",
+    "SAFE",
+    "COUNTER"
+   ]
+  },
+  {
+   "name": "Jewellery",
+   "words": [
+    "BANGLE",
+    "BROOCH",
+    "PENDANT",
+    "LOCKET"
+   ]
+  },
+  {
+   "name": "___BOARD",
+   "words": [
+    "FLOOR",
+    "SKATE",
+    "KEY",
+    "SPRING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Clothing materials",
+   "words": [
+    "SATIN",
+    "VELVET",
+    "DENIM",
+    "TWEED"
+   ]
+  },
+  {
+   "name": "Puzzles",
+   "words": [
+    "RIDDLE",
+    "REBUS",
+    "JIGSAW",
+    "CROSSWORD"
+   ]
+  },
+  {
+   "name": "Mix",
+   "words": [
+    "WHISK",
+    "STIR",
+    "FOLD",
+    "BLEND"
+   ]
+  },
+  {
+   "name": "Sound like vegetables",
+   "words": [
+    "LEAK",
+    "BEAT",
+    "SUEDE",
+    "MAZE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Patron saints of the UK and Ireland",
+   "words": [
+    "GEORGE",
+    "ANDREW",
+    "DAVID",
+    "PATRICK"
+   ]
+  },
+  {
+   "name": "SI units named after people",
+   "words": [
+    "WATT",
+    "HERTZ",
+    "JOULE",
+    "HENRY"
+   ]
+  },
+  {
+   "name": "English and British monarchs with no number",
+   "words": [
+    "JOHN",
+    "STEPHEN",
+    "ANNE",
+    "VICTORIA"
+   ]
+  },
+  {
+   "name": "Flowers named after people",
+   "words": [
+    "DAHLIA",
+    "FUCHSIA",
+    "BEGONIA",
+    "MAGNOLIA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Dutch cities",
+   "words": [
+    "AMSTERDAM",
+    "ROTTERDAM",
+    "UTRECHT",
+    "HAARLEM"
+   ]
+  },
+  {
+   "name": "Cheeses",
+   "words": [
+    "EDAM",
+    "GOUDA",
+    "GRUYERE",
+    "EMMENTAL"
+   ]
+  },
+  {
+   "name": "Pottery and porcelain",
+   "words": [
+    "DELFT",
+    "MEISSEN",
+    "WEDGWOOD",
+    "LIMOGES"
+   ]
+  },
+  {
+   "name": "DUTCH ___",
+   "words": [
+    "COURAGE",
+    "OVEN",
+    "UNCLE",
+    "AUCTION"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Gases",
+   "words": [
+    "OXYGEN",
+    "NITROGEN",
+    "OZONE",
+    "METHANE"
+   ]
+  },
+  {
+   "name": "Dietary minerals",
+   "words": [
+    "ZINC",
+    "IRON",
+    "CALCIUM",
+    "MAGNESIUM"
+   ]
+  },
+  {
+   "name": "Radioactive elements",
+   "words": [
+    "RADIUM",
+    "POLONIUM",
+    "AMERICIUM",
+    "TECHNETIUM"
+   ]
+  },
+  {
+   "name": "Elements named after the Sun, Moon and planets",
+   "words": [
+    "HELIUM",
+    "SELENIUM",
+    "URANIUM",
+    "PLUTONIUM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Ice hockey terms",
+   "words": [
+    "RINK",
+    "STICK",
+    "SLAP SHOT",
+    "ICING"
+   ]
+  },
+  {
+   "name": "Settlements",
+   "words": [
+    "HAMLET",
+    "VILLAGE",
+    "TOWN",
+    "CITY"
+   ]
+  },
+  {
+   "name": "Shakespeare title roles",
+   "words": [
+    "MACBETH",
+    "OTHELLO",
+    "CORIOLANUS",
+    "PERICLES"
+   ]
+  },
+  {
+   "name": "Moons of Uranus",
+   "words": [
+    "PUCK",
+    "ARIEL",
+    "MIRANDA",
+    "OBERON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Deserts",
+   "words": [
+    "NAMIB",
+    "THAR",
+    "MOJAVE",
+    "NEGEV"
+   ]
+  },
+  {
+   "name": "Straits",
+   "words": [
+    "GIBRALTAR",
+    "HORMUZ",
+    "MALACCA",
+    "BOSPORUS"
+   ]
+  },
+  {
+   "name": "Cape ___",
+   "words": [
+    "HORN",
+    "COD",
+    "VERDE",
+    "TOWN"
+   ]
+  },
+  {
+   "name": "Golden ___",
+   "words": [
+    "HORDE",
+    "FLEECE",
+    "HIND",
+    "GATE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pasta sauces",
+   "words": [
+    "PESTO",
+    "ARRABBIATA",
+    "PUTTANESCA",
+    "BOLOGNESE"
+   ]
+  },
+  {
+   "name": "Dickens characters",
+   "words": [
+    "SCROOGE",
+    "FAGIN",
+    "MICAWBER",
+    "PIP"
+   ]
+  },
+  {
+   "name": "Slang and jargon",
+   "words": [
+    "ARGOT",
+    "LINGO",
+    "PATOIS",
+    "CANT"
+   ]
+  },
+  {
+   "name": "Hidden elements",
+   "words": [
+    "JARGON",
+    "CARBONARA",
+    "NICKELODEON",
+    "COPPERFIELD"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Wintry weather",
+   "words": [
+    "SLEET",
+    "FROST",
+    "ICE",
+    "HAIL"
+   ]
+  },
+  {
+   "name": "Fasteners",
+   "words": [
+    "NAIL",
+    "BOLT",
+    "RIVET",
+    "STAPLE"
+   ]
+  },
+  {
+   "name": "Night fliers",
+   "words": [
+    "BAT",
+    "OWL",
+    "NIGHTJAR",
+    "FIREFLY"
+   ]
+  },
+  {
+   "name": "___BALL",
+   "words": [
+    "SNOW",
+    "MEAT",
+    "MOTH",
+    "SCREW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "English counties",
+   "words": [
+    "SURREY",
+    "DORSET",
+    "NORFOLK",
+    "CUMBRIA"
+   ]
+  },
+  {
+   "name": "Chicken breeds",
+   "words": [
+    "LEGHORN",
+    "ORPINGTON",
+    "SILKIE",
+    "SUSSEX"
+   ]
+  },
+  {
+   "name": "Hindu gods",
+   "words": [
+    "SHIVA",
+    "VISHNU",
+    "GANESH",
+    "BRAHMA"
+   ]
+  },
+  {
+   "name": "Hidden gods",
+   "words": [
+    "AUTHOR",
+    "CODING",
+    "HERALD",
+    "EROSION"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Tudor monarchs",
+   "words": [
+    "HENRY",
+    "EDWARD",
+    "MARY",
+    "ELIZABETH"
+   ]
+  },
+  {
+   "name": "Surnames of Henry VIII’s wives",
+   "words": [
+    "BOLEYN",
+    "SEYMOUR",
+    "HOWARD",
+    "PARR"
+   ]
+  },
+  {
+   "name": "Medieval Spanish kingdoms",
+   "words": [
+    "CASTILE",
+    "NAVARRE",
+    "LEON",
+    "ARAGON"
+   ]
+  },
+  {
+   "name": "Elizabethan sea dogs",
+   "words": [
+    "DRAKE",
+    "HAWKINS",
+    "FROBISHER",
+    "RALEIGH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Headlands",
+   "words": [
+    "CAPE",
+    "PROMONTORY",
+    "BILL",
+    "POINT"
+   ]
+  },
+  {
+   "name": "Awe and wonder",
+   "words": [
+    "AMAZEMENT",
+    "MARVEL",
+    "ASTONISHMENT",
+    "REVERENCE"
+   ]
+  },
+  {
+   "name": "Words for a lake",
+   "words": [
+    "TARN",
+    "MERE",
+    "LOUGH",
+    "POOL"
+   ]
+  },
+  {
+   "name": "LOCH ___",
+   "words": [
+    "NESS",
+    "LOMOND",
+    "AWE",
+    "KATRINE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Large dog breeds",
+   "words": [
+    "NEWFOUNDLAND",
+    "MASTIFF",
+    "ROTTWEILER",
+    "BLOODHOUND"
+   ]
+  },
+  {
+   "name": "Alpine peaks",
+   "words": [
+    "MATTERHORN",
+    "EIGER",
+    "JUNGFRAU",
+    "MONT BLANC"
+   ]
+  },
+  {
+   "name": "Mountaineers",
+   "words": [
+    "HILLARY",
+    "TENZING",
+    "MALLORY",
+    "BONINGTON"
+   ]
+  },
+  {
+   "name": "Alpine passes",
+   "words": [
+    "BRENNER",
+    "SIMPLON",
+    "ST BERNARD",
+    "ST GOTTHARD"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Musical ensembles",
+   "words": [
+    "ORCHESTRA",
+    "QUARTET",
+    "CHOIR",
+    "ENSEMBLE"
+   ]
+  },
+  {
+   "name": "Fractions",
+   "words": [
+    "HALVES",
+    "THIRDS",
+    "FIFTHS",
+    "EIGHTHS"
+   ]
+  },
+  {
+   "name": "Academic titles",
+   "words": [
+    "DOCTOR",
+    "PROFESSOR",
+    "BACHELOR",
+    "FELLOW"
+   ]
+  },
+  {
+   "name": "HEAD___",
+   "words": [
+    "MASTER",
+    "LAND",
+    "QUARTERS",
+    "BAND"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Volcanoes",
+   "words": [
+    "ETNA",
+    "VESUVIUS",
+    "KRAKATOA",
+    "FUJI"
+   ]
+  },
+  {
+   "name": "Ancient ruined cities",
+   "words": [
+    "TROY",
+    "CARTHAGE",
+    "POMPEII",
+    "PETRA"
+   ]
+  },
+  {
+   "name": "Battles of the Punic Wars",
+   "words": [
+    "CANNAE",
+    "ZAMA",
+    "TREBIA",
+    "TRASIMENE"
+   ]
+  },
+  {
+   "name": "Words that come from places",
+   "words": [
+    "MEANDER",
+    "LACONIC",
+    "MAGNET",
+    "BEDLAM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Paris landmarks",
+   "words": [
+    "LOUVRE",
+    "NOTRE DAME",
+    "MONTMARTRE",
+    "BASTILLE"
+   ]
+  },
+  {
+   "name": "Rome landmarks",
+   "words": [
+    "COLOSSEUM",
+    "FORUM",
+    "TREVI",
+    "PANTHEON"
+   ]
+  },
+  {
+   "name": "London landmarks",
+   "words": [
+    "BIG BEN",
+    "SHARD",
+    "CENOTAPH",
+    "MONUMENT"
+   ]
+  },
+  {
+   "name": "Pickles",
+   "words": [
+    "ONION",
+    "CAPER",
+    "KIMCHI",
+    "GHERKIN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Tempo markings",
+   "words": [
+    "ADAGIO",
+    "ANDANTE",
+    "ALLEGRO",
+    "LARGO"
+   ]
+  },
+  {
+   "name": "Magic words",
+   "words": [
+    "ABRACADABRA",
+    "HOCUS POCUS",
+    "OPEN SESAME",
+    "PRESTO"
+   ]
+  },
+  {
+   "name": "Italian cities",
+   "words": [
+    "SIENA",
+    "VERONA",
+    "PADUA",
+    "PISA"
+   ]
+  },
+  {
+   "name": "Sorcerers of legend and literature",
+   "words": [
+    "MERLIN",
+    "PROSPERO",
+    "CIRCE",
+    "FAUSTUS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Astronauts and cosmonauts",
+   "words": [
+    "ALDRIN",
+    "GAGARIN",
+    "TERESHKOVA",
+    "ARMSTRONG"
+   ]
+  },
+  {
+   "name": "Jazz greats",
+   "words": [
+    "ELLINGTON",
+    "COLTRANE",
+    "PARKER",
+    "GILLESPIE"
+   ]
+  },
+  {
+   "name": "Jazz terms",
+   "words": [
+    "SCAT",
+    "RIFF",
+    "LICK",
+    "SWING"
+   ]
+  },
+  {
+   "name": "In a playground",
+   "words": [
+    "SLIDE",
+    "SEESAW",
+    "ROUNDABOUT",
+    "SANDPIT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Explorers",
+   "words": [
+    "MAGELLAN",
+    "CABOT",
+    "TASMAN",
+    "DIAS"
+   ]
+  },
+  {
+   "name": "Countries named after people",
+   "words": [
+    "BOLIVIA",
+    "COLOMBIA",
+    "PHILIPPINES",
+    "MAURITIUS"
+   ]
+  },
+  {
+   "name": "Rivers named after people",
+   "words": [
+    "HUDSON",
+    "MURRAY",
+    "DARLING",
+    "MACKENZIE"
+   ]
+  },
+  {
+   "name": "Currencies named after people",
+   "words": [
+    "BOLIVAR",
+    "BALBOA",
+    "COLON",
+    "CORDOBA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seven deadly sins",
+   "words": [
+    "GREED",
+    "ENVY",
+    "LUST",
+    "WRATH"
+   ]
+  },
+  {
+   "name": "Collective nouns",
+   "words": [
+    "MURDER",
+    "PARLIAMENT",
+    "GAGGLE",
+    "PRIDE"
+   ]
+  },
+  {
+   "name": "South American mammals",
+   "words": [
+    "SLOTH",
+    "TAPIR",
+    "LLAMA",
+    "ARMADILLO"
+   ]
+  },
+  {
+   "name": "Anagrams of body parts",
+   "words": [
+    "EARTH",
+    "BELOW",
+    "INCH",
+    "LAMP"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Card games",
+   "words": [
+    "CANASTA",
+    "WHIST",
+    "PATIENCE",
+    "CRIBBAGE"
+   ]
+  },
+  {
+   "name": "Girls’ names that are virtues",
+   "words": [
+    "HOPE",
+    "FAITH",
+    "CHARITY",
+    "PRUDENCE"
+   ]
+  },
+  {
+   "name": "___ Island",
+   "words": [
+    "EASTER",
+    "ELLIS",
+    "RHODE",
+    "BAFFIN"
+   ]
+  },
+  {
+   "name": "___FUL",
+   "words": [
+    "SPOON",
+    "MOUTH",
+    "HAND",
+    "CUP"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fictional detectives",
+   "words": [
+    "POIROT",
+    "MAIGRET",
+    "DUPIN",
+    "MORSE"
+   ]
+  },
+  {
+   "name": "French kings’ names",
+   "words": [
+    "CHARLES",
+    "PHILIP",
+    "HENRI",
+    "CLOVIS"
+   ]
+  },
+  {
+   "name": "Bosses",
+   "words": [
+    "SUPERVISOR",
+    "MANAGER",
+    "GAFFER",
+    "OVERSEER"
+   ]
+  },
+  {
+   "name": "Heavyweight boxing champions",
+   "words": [
+    "ALI",
+    "LOUIS",
+    "FOREMAN",
+    "HOLMES"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Countries in two continents",
+   "words": [
+    "RUSSIA",
+    "TURKEY",
+    "EGYPT",
+    "KAZAKHSTAN"
+   ]
+  },
+  {
+   "name": "North African capitals",
+   "words": [
+    "RABAT",
+    "TUNIS",
+    "ALGIERS",
+    "CAIRO"
+   ]
+  },
+  {
+   "name": "Crusader states",
+   "words": [
+    "JERUSALEM",
+    "EDESSA",
+    "ANTIOCH",
+    "TRIPOLI"
+   ]
+  },
+  {
+   "name": "Fruits named after places",
+   "words": [
+    "TANGERINE",
+    "CURRANT",
+    "DAMSON",
+    "CANTALOUPE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Organs of the body",
+   "words": [
+    "LIVER",
+    "LUNG",
+    "SPLEEN",
+    "KIDNEY"
+   ]
+  },
+  {
+   "name": "Beans",
+   "words": [
+    "BROAD",
+    "BUTTER",
+    "RUNNER",
+    "PINTO"
+   ]
+  },
+  {
+   "name": "Board games",
+   "words": [
+    "CHESS",
+    "LUDO",
+    "GO",
+    "DRAUGHTS"
+   ]
+  },
+  {
+   "name": "Hidden body parts",
+   "words": [
+    "ARMADA",
+    "EARNEST",
+    "SHIPYARD",
+    "BACKGAMMON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a fruit",
+   "words": [
+    "PIP",
+    "STONE",
+    "PEEL",
+    "PITH"
+   ]
+  },
+  {
+   "name": "Cloaks and wraps",
+   "words": [
+    "CAPE",
+    "PONCHO",
+    "SHAWL",
+    "STOLE"
+   ]
+  },
+  {
+   "name": "Plate boundary features",
+   "words": [
+    "FAULT",
+    "RIFT",
+    "TRENCH",
+    "RIDGE"
+   ]
+  },
+  {
+   "name": "Layers of the Earth",
+   "words": [
+    "CRUST",
+    "MANTLE",
+    "CORE",
+    "LITHOSPHERE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Sewing techniques",
+   "words": [
+    "HEM",
+    "DART",
+    "PLEAT",
+    "GATHER"
+   ]
+  },
+  {
+   "name": "___ FEVER",
+   "words": [
+    "HAY",
+    "CABIN",
+    "YELLOW",
+    "GLANDULAR"
+   ]
+  },
+  {
+   "name": "Very much",
+   "words": [
+    "GREATLY",
+    "HUGELY",
+    "VASTLY",
+    "HIGHLY"
+   ]
+  },
+  {
+   "name": "Robin Hood’s merry men and women",
+   "words": [
+    "TUCK",
+    "MUCH",
+    "SCARLET",
+    "MARIAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pre-Columbian civilisations",
+   "words": [
+    "AZTEC",
+    "INCA",
+    "MAYA",
+    "OLMEC"
+   ]
+  },
+  {
+   "name": "Andean countries",
+   "words": [
+    "PERU",
+    "CHILE",
+    "BOLIVIA",
+    "ECUADOR"
+   ]
+  },
+  {
+   "name": "Conquistadors",
+   "words": [
+    "CORTES",
+    "PIZARRO",
+    "CORONADO",
+    "BALBOA"
+   ]
+  },
+  {
+   "name": "English words from Nahuatl",
+   "words": [
+    "TOMATO",
+    "AVOCADO",
+    "CHOCOLATE",
+    "COYOTE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Martial arts",
+   "words": [
+    "JUDO",
+    "KARATE",
+    "KENDO",
+    "AIKIDO"
+   ]
+  },
+  {
+   "name": "Japanese foods",
+   "words": [
+    "SUSHI",
+    "TEMPURA",
+    "UDON",
+    "EDAMAME"
+   ]
+  },
+  {
+   "name": "Japanese stage and screen",
+   "words": [
+    "KABUKI",
+    "NOH",
+    "MANGA",
+    "ANIME"
+   ]
+  },
+  {
+   "name": "Hidden Japanese food and drink",
+   "words": [
+    "FORSAKE",
+    "MINORITY",
+    "DASHING",
+    "SACRAMENT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Languages",
+   "words": [
+    "HINDI",
+    "BENGALI",
+    "SWAHILI",
+    "MANDARIN"
+   ]
+  },
+  {
+   "name": "Spanish cities",
+   "words": [
+    "BILBAO",
+    "MALAGA",
+    "CADIZ",
+    "TOLEDO"
+   ]
+  },
+  {
+   "name": "Oranges",
+   "words": [
+    "NAVEL",
+    "SEVILLE",
+    "JAFFA",
+    "BLOOD"
+   ]
+  },
+  {
+   "name": "___ BATH",
+   "words": [
+    "BUBBLE",
+    "BIRD",
+    "STEAM",
+    "MUD"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shades of blue",
+   "words": [
+    "NAVY",
+    "AZURE",
+    "CYAN",
+    "CERULEAN"
+   ]
+  },
+  {
+   "name": "Ducks",
+   "words": [
+    "MALLARD",
+    "EIDER",
+    "PINTAIL",
+    "TEAL"
+   ]
+  },
+  {
+   "name": "Metals",
+   "words": [
+    "COBALT",
+    "CHROMIUM",
+    "TUNGSTEN",
+    "PLATINUM"
+   ]
+  },
+  {
+   "name": "US coins",
+   "words": [
+    "PENNY",
+    "DIME",
+    "QUARTER",
+    "NICKEL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Four Corners states",
+   "words": [
+    "UTAH",
+    "ARIZONA",
+    "NEW MEXICO",
+    "COLORADO"
+   ]
+  },
+  {
+   "name": "US states with Spanish names",
+   "words": [
+    "FLORIDA",
+    "NEVADA",
+    "MONTANA",
+    "CALIFORNIA"
+   ]
+  },
+  {
+   "name": "Gold rush sites",
+   "words": [
+    "KLONDIKE",
+    "BALLARAT",
+    "OTAGO",
+    "BENDIGO"
+   ]
+  },
+  {
+   "name": "US state nicknames: the ___ State",
+   "words": [
+    "SUNSHINE",
+    "GOLDEN",
+    "EMPIRE",
+    "GARDEN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Coastal waters",
+   "words": [
+    "FJORDS",
+    "ESTUARIES",
+    "LAGOONS",
+    "CREEKS"
+   ]
+  },
+  {
+   "name": "Quiet",
+   "words": [
+    "HUSHED",
+    "MUTE",
+    "SOUNDLESS",
+    "MUM"
+   ]
+  },
+  {
+   "name": "Decorations",
+   "words": [
+    "BAUBLES",
+    "GARLANDS",
+    "STREAMERS",
+    "BUNTING"
+   ]
+  },
+  {
+   "name": "Anagrams of LISTEN",
+   "words": [
+    "SILENT",
+    "ENLIST",
+    "TINSEL",
+    "INLETS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Clubs and societies",
+   "words": [
+    "SOCIETY",
+    "GUILD",
+    "UNION",
+    "LEAGUE"
+   ]
+  },
+  {
+   "name": "Celebrated people",
+   "words": [
+    "IDOL",
+    "ICON",
+    "LEGEND",
+    "STAR"
+   ]
+  },
+  {
+   "name": "Sons of Jacob",
+   "words": [
+    "JUDAH",
+    "LEVI",
+    "JOSEPH",
+    "BENJAMIN"
+   ]
+  },
+  {
+   "name": "Sandwiches",
+   "words": [
+    "CLUB",
+    "HERO",
+    "SUB",
+    "REUBEN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fruits",
+   "words": [
+    "FIG",
+    "DATE",
+    "QUINCE",
+    "APRICOT"
+   ]
+  },
+  {
+   "name": "Toilets",
+   "words": [
+    "LAV",
+    "BOG",
+    "LATRINE",
+    "PRIVY"
+   ]
+  },
+  {
+   "name": "Ways in",
+   "words": [
+    "DOOR",
+    "PORTAL",
+    "ENTRANCE",
+    "HATCH"
+   ]
+  },
+  {
+   "name": "WATER___",
+   "words": [
+    "LOO",
+    "MELON",
+    "CRESS",
+    "GATE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Greek philosophers",
+   "words": [
+    "PLATO",
+    "SOCRATES",
+    "ARISTOTLE",
+    "DIOGENES"
+   ]
+  },
+  {
+   "name": "Ancient historians",
+   "words": [
+    "HERODOTUS",
+    "THUCYDIDES",
+    "TACITUS",
+    "LIVY"
+   ]
+  },
+  {
+   "name": "Alexander the Great’s battles",
+   "words": [
+    "GRANICUS",
+    "ISSUS",
+    "GAUGAMELA",
+    "HYDASPES"
+   ]
+  },
+  {
+   "name": "Words from Greek places",
+   "words": [
+    "MARATHON",
+    "ACADEMY",
+    "LACONIC",
+    "STOIC"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Young animals",
+   "words": [
+    "CYGNET",
+    "LEVERET",
+    "PIGLET",
+    "FAWN"
+   ]
+  },
+  {
+   "name": "Shades of brown",
+   "words": [
+    "SEPIA",
+    "UMBER",
+    "OCHRE",
+    "TAN"
+   ]
+  },
+  {
+   "name": "Coastal features",
+   "words": [
+    "BAY",
+    "CAPE",
+    "SPIT",
+    "COVE"
+   ]
+  },
+  {
+   "name": "Horse colours",
+   "words": [
+    "CHESTNUT",
+    "ROAN",
+    "PALOMINO",
+    "DUN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Common British surnames",
+   "words": [
+    "JONES",
+    "TAYLOR",
+    "BROWN",
+    "WILLIAMS"
+   ]
+  },
+  {
+   "name": "Places to swim",
+   "words": [
+    "LIDO",
+    "LAKE",
+    "BATHS",
+    "LAGOON"
+   ]
+  },
+  {
+   "name": "Golf terms",
+   "words": [
+    "GREEN",
+    "ROUGH",
+    "DRIVE",
+    "CHIP"
+   ]
+  },
+  {
+   "name": "BLACK___",
+   "words": [
+    "SMITH",
+    "JACK",
+    "POOL",
+    "HOLE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Diplomats",
+   "words": [
+    "ENVOY",
+    "CONSUL",
+    "ATTACHE",
+    "EMISSARY"
+   ]
+  },
+  {
+   "name": "Flooring",
+   "words": [
+    "LINO",
+    "PARQUET",
+    "TILES",
+    "LAMINATE"
+   ]
+  },
+  {
+   "name": "Serious",
+   "words": [
+    "GRAVE",
+    "SOMBRE",
+    "STERN",
+    "SOBER"
+   ]
+  },
+  {
+   "name": "Hidden fish",
+   "words": [
+    "AMBASSADOR",
+    "CARPET",
+    "SOLEMN",
+    "SPIKE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Greek gods",
+   "words": [
+    "ZEUS",
+    "HERMES",
+    "ATHENA",
+    "POSEIDON"
+   ]
+  },
+  {
+   "name": "Soviet spacecraft",
+   "words": [
+    "SPUTNIK",
+    "VOSTOK",
+    "SOYUZ",
+    "MIR"
+   ]
+  },
+  {
+   "name": "NASA programmes",
+   "words": [
+    "MERCURY",
+    "GEMINI",
+    "APOLLO",
+    "ARTEMIS"
+   ]
+  },
+  {
+   "name": "Seven Wonders of the ancient world",
+   "words": [
+    "COLOSSUS",
+    "MAUSOLEUM",
+    "LIGHTHOUSE",
+    "PYRAMID"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Irish counties",
+   "words": [
+    "KERRY",
+    "GALWAY",
+    "DONEGAL",
+    "WICKLOW"
+   ]
+  },
+  {
+   "name": "Poetic forms",
+   "words": [
+    "SONNET",
+    "HAIKU",
+    "ODE",
+    "ELEGY"
+   ]
+  },
+  {
+   "name": "Condiments",
+   "words": [
+    "KETCHUP",
+    "MUSTARD",
+    "RELISH",
+    "PICCALILLI"
+   ]
+  },
+  {
+   "name": "Irish counties that are also everyday words",
+   "words": [
+    "CORK",
+    "DOWN",
+    "LIMERICK",
+    "MAYO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of the body",
+   "words": [
+    "ELBOW",
+    "KNEE",
+    "HIP",
+    "SHOULDER"
+   ]
+  },
+  {
+   "name": "Savoury biscuits",
+   "words": [
+    "OATCAKE",
+    "CRISPBREAD",
+    "PRETZEL",
+    "BREADSTICK"
+   ]
+  },
+  {
+   "name": "Dog family",
+   "words": [
+    "WOLF",
+    "FOX",
+    "JACKAL",
+    "DINGO"
+   ]
+  },
+  {
+   "name": "FIRE___",
+   "words": [
+    "WORKS",
+    "ARM",
+    "DOG",
+    "CRACKER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Catholic clergy",
+   "words": [
+    "CARDINAL",
+    "ARCHBISHOP",
+    "MONSIGNOR",
+    "PRIEST"
+   ]
+  },
+  {
+   "name": "Weather",
+   "words": [
+    "FOG",
+    "MIST",
+    "HAIL",
+    "DEW"
+   ]
+  },
+  {
+   "name": "Injuries",
+   "words": [
+    "BRUISES",
+    "CUTS",
+    "SPRAINS",
+    "BLISTERS"
+   ]
+  },
+  {
+   "name": "Poets",
+   "words": [
+    "POPE",
+    "FROST",
+    "BURNS",
+    "HARDY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Old names of Indian cities",
+   "words": [
+    "BOMBAY",
+    "MADRAS",
+    "CALCUTTA",
+    "POONA"
+   ]
+  },
+  {
+   "name": "Old names of African countries",
+   "words": [
+    "ZAIRE",
+    "RHODESIA",
+    "ABYSSINIA",
+    "DAHOMEY"
+   ]
+  },
+  {
+   "name": "British prime ministers",
+   "words": [
+    "PEEL",
+    "PITT",
+    "EDEN",
+    "MAY"
+   ]
+  },
+  {
+   "name": "Old names of today’s capitals",
+   "words": [
+    "EDO",
+    "LEOPOLDVILLE",
+    "CHRISTIANIA",
+    "SALISBURY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Crow family",
+   "words": [
+    "RAVEN",
+    "MAGPIE",
+    "JAY",
+    "ROOK"
+   ]
+  },
+  {
+   "name": "Chess pieces",
+   "words": [
+    "KING",
+    "QUEEN",
+    "KNIGHT",
+    "BISHOP"
+   ]
+  },
+  {
+   "name": "Clergy",
+   "words": [
+    "VICAR",
+    "DEAN",
+    "CURATE",
+    "DEACON"
+   ]
+  },
+  {
+   "name": "___SHOP",
+   "words": [
+    "PAWN",
+    "WORK",
+    "SWEAT",
+    "BOOK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shellfish",
+   "words": [
+    "SCALLOP",
+    "LIMPET",
+    "WINKLE",
+    "PRAWN"
+   ]
+  },
+  {
+   "name": "Chocolates",
+   "words": [
+    "PRALINE",
+    "BONBON",
+    "FONDANT",
+    "GANACHE"
+   ]
+  },
+  {
+   "name": "Fastenings on clothes",
+   "words": [
+    "ZIP",
+    "POPPER",
+    "TOGGLE",
+    "HOOK"
+   ]
+  },
+  {
+   "name": "Mushrooms",
+   "words": [
+    "OYSTER",
+    "BUTTON",
+    "TRUFFLE",
+    "MOREL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Weasel family",
+   "words": [
+    "MINK",
+    "STOAT",
+    "OTTER",
+    "FERRET"
+   ]
+  },
+  {
+   "name": "Shades of blue",
+   "words": [
+    "COBALT",
+    "SAPPHIRE",
+    "INDIGO",
+    "ULTRAMARINE"
+   ]
+  },
+  {
+   "name": "On a coat of arms",
+   "words": [
+    "CREST",
+    "MOTTO",
+    "SHIELD",
+    "HELM"
+   ]
+  },
+  {
+   "name": "Heraldic colours",
+   "words": [
+    "GULES",
+    "VERT",
+    "SABLE",
+    "AZURE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seven Summits",
+   "words": [
+    "EVEREST",
+    "KILIMANJARO",
+    "ACONCAGUA",
+    "ELBRUS"
+   ]
+  },
+  {
+   "name": "Italian volcanoes",
+   "words": [
+    "ETNA",
+    "VESUVIUS",
+    "STROMBOLI",
+    "VULCANO"
+   ]
+  },
+  {
+   "name": "Main islands of Japan",
+   "words": [
+    "HONSHU",
+    "HOKKAIDO",
+    "KYUSHU",
+    "SHIKOKU"
+   ]
+  },
+  {
+   "name": "English words from Japanese",
+   "words": [
+    "TSUNAMI",
+    "TYCOON",
+    "HONCHO",
+    "RICKSHAW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Tools",
+   "words": [
+    "CHISEL",
+    "SAW",
+    "SPANNER",
+    "PLIERS"
+   ]
+  },
+  {
+   "name": "Riding tack",
+   "words": [
+    "SADDLE",
+    "BRIDLE",
+    "REINS",
+    "HALTER"
+   ]
+  },
+  {
+   "name": "Blacksmith’s kit",
+   "words": [
+    "FORGE",
+    "BELLOWS",
+    "TONGS",
+    "HORSESHOE"
+   ]
+  },
+  {
+   "name": "Parts of the ear",
+   "words": [
+    "HAMMER",
+    "ANVIL",
+    "STIRRUP",
+    "LOBE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "In the solar system",
+   "words": [
+    "ASTEROID",
+    "MOON",
+    "SUN",
+    "COMET"
+   ]
+  },
+  {
+   "name": "Gymnastics disciplines",
+   "words": [
+    "ARTISTIC",
+    "RHYTHMIC",
+    "ACROBATIC",
+    "AEROBIC"
+   ]
+  },
+  {
+   "name": "Self-love",
+   "words": [
+    "PRIDE",
+    "CONCEIT",
+    "EGOISM",
+    "NARCISSISM"
+   ]
+  },
+  {
+   "name": "Hidden vehicles",
+   "words": [
+    "VANITY",
+    "TAXIDERMY",
+    "PLANET",
+    "TRAMPOLINE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Types of teeth",
+   "words": [
+    "INCISOR",
+    "CANINE",
+    "MOLAR",
+    "PREMOLAR"
+   ]
+  },
+  {
+   "name": "Swords",
+   "words": [
+    "SABRE",
+    "CUTLASS",
+    "RAPIER",
+    "KATANA"
+   ]
+  },
+  {
+   "name": "Dairy products",
+   "words": [
+    "MILK",
+    "BUTTER",
+    "CREAM",
+    "CHEESE"
+   ]
+  },
+  {
+   "name": "___ TOOTH",
+   "words": [
+    "SWEET",
+    "WISDOM",
+    "BUCK",
+    "SAW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Caribbean nations",
+   "words": [
+    "JAMAICA",
+    "BARBADOS",
+    "GRENADA",
+    "BAHAMAS"
+   ]
+  },
+  {
+   "name": "Cities of Moorish Spain",
+   "words": [
+    "SEVILLE",
+    "CORDOBA",
+    "GRANADA",
+    "TOLEDO"
+   ]
+  },
+  {
+   "name": "Caribbean capitals",
+   "words": [
+    "KINGSTON",
+    "HAVANA",
+    "NASSAU",
+    "CASTRIES"
+   ]
+  },
+  {
+   "name": "Pirates",
+   "words": [
+    "TEACH",
+    "KIDD",
+    "BONNY",
+    "READ"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Border Germany",
+   "words": [
+    "POLAND",
+    "AUSTRIA",
+    "DENMARK",
+    "FRANCE"
+   ]
+  },
+  {
+   "name": "Border Brazil",
+   "words": [
+    "PERU",
+    "GUYANA",
+    "SURINAME",
+    "PARAGUAY"
+   ]
+  },
+  {
+   "name": "Dances",
+   "words": [
+    "FOXTROT",
+    "CHARLESTON",
+    "JIVE",
+    "POLKA"
+   ]
+  },
+  {
+   "name": "Anagrams of countries",
+   "words": [
+    "PANEL",
+    "SERIAL",
+    "CHAIN",
+    "TANGO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Insects",
+   "words": [
+    "WASP",
+    "HORNET",
+    "CICADA",
+    "MANTIS"
+   ]
+  },
+  {
+   "name": "Garden birds",
+   "words": [
+    "WREN",
+    "BLUE TIT",
+    "FINCH",
+    "NUTHATCH"
+   ]
+  },
+  {
+   "name": "Vegetables",
+   "words": [
+    "LEEK",
+    "CABBAGE",
+    "MARROW",
+    "SPROUT"
+   ]
+  },
+  {
+   "name": "Sound like letters",
+   "words": [
+    "BEE",
+    "JAY",
+    "PEA",
+    "QUEUE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Chinese zodiac animals",
+   "words": [
+    "RAT",
+    "OX",
+    "DRAGON",
+    "ROOSTER"
+   ]
+  },
+  {
+   "name": "Arachnids",
+   "words": [
+    "SPIDER",
+    "TICK",
+    "MITE",
+    "TARANTULA"
+   ]
+  },
+  {
+   "name": "Sailing ships",
+   "words": [
+    "FRIGATE",
+    "SLOOP",
+    "CLIPPER",
+    "SCHOONER"
+   ]
+  },
+  {
+   "name": "Hidden star signs",
+   "words": [
+    "VARIES",
+    "LIBRARY",
+    "GALLEON",
+    "SCORPION"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Dog breeds named after places",
+   "words": [
+    "DALMATIAN",
+    "LABRADOR",
+    "CHIHUAHUA",
+    "POMERANIAN"
+   ]
+  },
+  {
+   "name": "Cheeses named after places",
+   "words": [
+    "CHEDDAR",
+    "STILTON",
+    "GOUDA",
+    "CAMEMBERT"
+   ]
+  },
+  {
+   "name": "Drinks named after places",
+   "words": [
+    "CHAMPAGNE",
+    "COGNAC",
+    "TEQUILA",
+    "SHERRY"
+   ]
+  },
+  {
+   "name": "Fabrics named after places",
+   "words": [
+    "DENIM",
+    "CALICO",
+    "MUSLIN",
+    "CASHMERE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Freshwater fish",
+   "words": [
+    "CARP",
+    "PERCH",
+    "TROUT",
+    "BREAM"
+   ]
+  },
+  {
+   "name": "Medieval weapons",
+   "words": [
+    "HALBERD",
+    "FLAIL",
+    "LANCE",
+    "PIKE"
+   ]
+  },
+  {
+   "name": "Spices",
+   "words": [
+    "NUTMEG",
+    "CLOVE",
+    "CUMIN",
+    "MACE"
+   ]
+  },
+  {
+   "name": "Sound like sea creatures",
+   "words": [
+    "SOUL",
+    "PLACE",
+    "MUSCLE",
+    "WAIL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Kitchen appliances",
+   "words": [
+    "TOASTER",
+    "BLENDER",
+    "OVEN",
+    "MICROWAVE"
+   ]
+  },
+  {
+   "name": "Birds",
+   "words": [
+    "STARLING",
+    "LARK",
+    "HAWK",
+    "GOLDFINCH"
+   ]
+  },
+  {
+   "name": "Quarks",
+   "words": [
+    "UP",
+    "DOWN",
+    "STRANGE",
+    "BOTTOM"
+   ]
+  },
+  {
+   "name": "Collective nouns for birds",
+   "words": [
+    "MURMURATION",
+    "EXALTATION",
+    "KETTLE",
+    "CHARM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Newspaper names",
+   "words": [
+    "TIMES",
+    "HERALD",
+    "GAZETTE",
+    "CHRONICLE"
+   ]
+  },
+  {
+   "name": "People who check things",
+   "words": [
+    "INSPECTOR",
+    "AUDITOR",
+    "EXAMINER",
+    "ASSESSOR"
+   ]
+  },
+  {
+   "name": "Opera houses",
+   "words": [
+    "LA SCALA",
+    "MET",
+    "BOLSHOI",
+    "GLYNDEBOURNE"
+   ]
+  },
+  {
+   "name": "Roman magistrates",
+   "words": [
+    "CONSUL",
+    "TRIBUNE",
+    "CENSOR",
+    "PRAETOR"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of France",
+   "words": [
+    "LOIRE",
+    "SEINE",
+    "RHONE",
+    "GARONNE"
+   ]
+  },
+  {
+   "name": "First World War battles",
+   "words": [
+    "SOMME",
+    "VERDUN",
+    "YPRES",
+    "MARNE"
+   ]
+  },
+  {
+   "name": "First World War commanders",
+   "words": [
+    "FOCH",
+    "HAIG",
+    "PERSHING",
+    "JOFFRE"
+   ]
+  },
+  {
+   "name": "Weapons named after people",
+   "words": [
+    "SHRAPNEL",
+    "GATLING",
+    "BOWIE",
+    "MAXIM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Royal regalia",
+   "words": [
+    "SCEPTRE",
+    "ORB",
+    "MACE",
+    "CROWN"
+   ]
+  },
+  {
+   "name": "Parts of a pair of glasses",
+   "words": [
+    "LENS",
+    "HINGE",
+    "TEMPLE",
+    "BRIDGE"
+   ]
+  },
+  {
+   "name": "At the dentist",
+   "words": [
+    "FILLING",
+    "PLAQUE",
+    "ENAMEL",
+    "CAVITY"
+   ]
+  },
+  {
+   "name": "Paint finishes",
+   "words": [
+    "GLOSS",
+    "MATT",
+    "EGGSHELL",
+    "SATIN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fortified wines",
+   "words": [
+    "SHERRY",
+    "MADEIRA",
+    "MARSALA",
+    "VERMOUTH"
+   ]
+  },
+  {
+   "name": "Harbour structures",
+   "words": [
+    "QUAY",
+    "JETTY",
+    "WHARF",
+    "MARINA"
+   ]
+  },
+  {
+   "name": "Directions on a ship",
+   "words": [
+    "STARBOARD",
+    "AFT",
+    "ASTERN",
+    "BOW"
+   ]
+  },
+  {
+   "name": "___HOLE",
+   "words": [
+    "PORT",
+    "PIGEON",
+    "LOOP",
+    "BUTTON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Ballet terms",
+   "words": [
+    "PLIE",
+    "ARABESQUE",
+    "PIROUETTE",
+    "CHASSE"
+   ]
+  },
+  {
+   "name": "Cooking methods",
+   "words": [
+    "BRAISE",
+    "BLANCH",
+    "SEAR",
+    "SAUTE"
+   ]
+  },
+  {
+   "name": "Ways to steal",
+   "words": [
+    "PINCH",
+    "SWIPE",
+    "FILCH",
+    "POACH"
+   ]
+  },
+  {
+   "name": "Hidden birds",
+   "words": [
+    "WRENCH",
+    "ROOKIE",
+    "BEMUSED",
+    "SCOWL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Countries ending in -LAND",
+   "words": [
+    "POLAND",
+    "THAILAND",
+    "SWITZERLAND",
+    "IRELAND"
+   ]
+  },
+  {
+   "name": "Nordic cross flags",
+   "words": [
+    "DENMARK",
+    "NORWAY",
+    "SWEDEN",
+    "ICELAND"
+   ]
+  },
+  {
+   "name": "Union Jack on the flag",
+   "words": [
+    "AUSTRALIA",
+    "NEW ZEALAND",
+    "FIJI",
+    "TUVALU"
+   ]
+  },
+  {
+   "name": "A bird on the flag",
+   "words": [
+    "UGANDA",
+    "DOMINICA",
+    "KIRIBATI",
+    "ZAMBIA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Hats",
+   "words": [
+    "HOMBURG",
+    "PORKPIE",
+    "CLOCHE",
+    "FEDORA"
+   ]
+  },
+  {
+   "name": "Neckwear",
+   "words": [
+    "CRAVAT",
+    "SCARF",
+    "BOW TIE",
+    "ASCOT"
+   ]
+  },
+  {
+   "name": "Racecourses",
+   "words": [
+    "AINTREE",
+    "CHELTENHAM",
+    "GOODWOOD",
+    "NEWMARKET"
+   ]
+  },
+  {
+   "name": "Famous horse races",
+   "words": [
+    "OAKS",
+    "ST LEGER",
+    "GOLD CUP",
+    "DERBY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "In court",
+   "words": [
+    "JURY",
+    "JUDGE",
+    "BAILIFF",
+    "DOCK"
+   ]
+  },
+  {
+   "name": "Sediments",
+   "words": [
+    "SAND",
+    "SILT",
+    "CLAY",
+    "SHINGLE"
+   ]
+  },
+  {
+   "name": "Composers who worked in England",
+   "words": [
+    "HANDEL",
+    "ELGAR",
+    "HOLST",
+    "PURCELL"
+   ]
+  },
+  {
+   "name": "Hidden composers",
+   "words": [
+    "BACHELOR",
+    "VERDICT",
+    "GRAVEL",
+    "SATIETY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seas of Europe",
+   "words": [
+    "BALTIC",
+    "ADRIATIC",
+    "AEGEAN",
+    "IONIAN"
+   ]
+  },
+  {
+   "name": "Months",
+   "words": [
+    "MARCH",
+    "JUNE",
+    "APRIL",
+    "AUGUST"
+   ]
+  },
+  {
+   "name": "Beans",
+   "words": [
+    "HARICOT",
+    "CANNELLINI",
+    "BORLOTTI",
+    "MUNG"
+   ]
+  },
+  {
+   "name": "___POLE",
+   "words": [
+    "TOTEM",
+    "MAY",
+    "BEAN",
+    "FLAG"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Egyptian gods",
+   "words": [
+    "RA",
+    "ISIS",
+    "OSIRIS",
+    "ANUBIS"
+   ]
+  },
+  {
+   "name": "Egyptian cities",
+   "words": [
+    "CAIRO",
+    "LUXOR",
+    "ASWAN",
+    "ALEXANDRIA"
+   ]
+  },
+  {
+   "name": "Pharaohs",
+   "words": [
+    "DJOSER",
+    "HATSHEPSUT",
+    "CLEOPATRA",
+    "RAMESSES"
+   ]
+  },
+  {
+   "name": "Hidden Egyptian gods",
+   "words": [
+    "CRISIS",
+    "AMUNDSEN",
+    "LATENT",
+    "CHORUS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Stationery",
+   "words": [
+    "STAPLER",
+    "PAPERCLIP",
+    "HOLE PUNCH",
+    "ENVELOPE"
+   ]
+  },
+  {
+   "name": "Heads of state",
+   "words": [
+    "SOVEREIGN",
+    "MONARCH",
+    "PRESIDENT",
+    "RULER"
+   ]
+  },
+  {
+   "name": "Parts of a fish",
+   "words": [
+    "FIN",
+    "GILL",
+    "TAIL",
+    "SCALE"
+   ]
+  },
+  {
+   "name": "Measuring instruments",
+   "words": [
+    "GAUGE",
+    "METER",
+    "CALIPERS",
+    "SEXTANT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pasta shapes",
+   "words": [
+    "PENNE",
+    "FUSILLI",
+    "RIGATONI",
+    "ORZO"
+   ]
+  },
+  {
+   "name": "Clouds",
+   "words": [
+    "CIRRUS",
+    "CUMULUS",
+    "STRATUS",
+    "NIMBUS"
+   ]
+  },
+  {
+   "name": "Italian cities",
+   "words": [
+    "TURIN",
+    "GENOA",
+    "BOLOGNA",
+    "PARMA"
+   ]
+  },
+  {
+   "name": "Hidden numbers",
+   "words": [
+    "ATONE",
+    "OFTEN",
+    "CANINE",
+    "NETWORK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Verdi operas",
+   "words": [
+    "AIDA",
+    "RIGOLETTO",
+    "NABUCCO",
+    "FALSTAFF"
+   ]
+  },
+  {
+   "name": "Shakespeare characters",
+   "words": [
+    "SHYLOCK",
+    "MALVOLIO",
+    "YORICK",
+    "BOTTOM"
+   ]
+  },
+  {
+   "name": "Italian desserts",
+   "words": [
+    "TIRAMISU",
+    "PANNA COTTA",
+    "ZABAGLIONE",
+    "CANNOLI"
+   ]
+  },
+  {
+   "name": "___ LINE",
+   "words": [
+    "PUNCH",
+    "DEAD",
+    "BEE",
+    "SKY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Oceans",
+   "words": [
+    "PACIFIC",
+    "ATLANTIC",
+    "INDIAN",
+    "ARCTIC"
+   ]
+  },
+  {
+   "name": "Empires",
+   "words": [
+    "PERSIAN",
+    "ROMAN",
+    "OTTOMAN",
+    "MONGOL"
+   ]
+  },
+  {
+   "name": "Gulf of ___",
+   "words": [
+    "MEXICO",
+    "BENGAL",
+    "ADEN",
+    "GUINEA"
+   ]
+  },
+  {
+   "name": "Old British coins",
+   "words": [
+    "CROWN",
+    "FARTHING",
+    "SHILLING",
+    "GROAT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Greek gods",
+   "words": [
+    "HEPHAESTUS",
+    "DIONYSUS",
+    "APOLLO",
+    "HERMES"
+   ]
+  },
+  {
+   "name": "Eyewear",
+   "words": [
+    "GOGGLES",
+    "MONOCLE",
+    "SPECTACLES",
+    "BIFOCALS"
+   ]
+  },
+  {
+   "name": "Tools",
+   "words": [
+    "WRENCH",
+    "HACKSAW",
+    "MALLET",
+    "SCREWDRIVER"
+   ]
+  },
+  {
+   "name": "Hidden Greek gods",
+   "words": [
+    "SHARES",
+    "SHADES",
+    "ZEROS",
+    "SPANNER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Disgrace",
+   "words": [
+    "SHAME",
+    "DISHONOUR",
+    "INFAMY",
+    "IGNOMINY"
+   ]
+  },
+  {
+   "name": "Elegance",
+   "words": [
+    "FLAIR",
+    "ELAN",
+    "CHIC",
+    "PANACHE"
+   ]
+  },
+  {
+   "name": "Threads",
+   "words": [
+    "STRAND",
+    "FIBRE",
+    "YARN",
+    "TWINE"
+   ]
+  },
+  {
+   "name": "Parts of a flower",
+   "words": [
+    "STIGMA",
+    "STYLE",
+    "FILAMENT",
+    "ANTHER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Currencies replaced by the euro",
+   "words": [
+    "FRANC",
+    "LIRA",
+    "PESETA",
+    "DRACHMA"
+   ]
+  },
+  {
+   "name": "Hairpieces",
+   "words": [
+    "TOUPEE",
+    "EXTENSIONS",
+    "WEAVE",
+    "RUG"
+   ]
+  },
+  {
+   "name": "Electrical fittings",
+   "words": [
+    "SOCKET",
+    "FUSE",
+    "SWITCH",
+    "CABLE"
+   ]
+  },
+  {
+   "name": "EAR___",
+   "words": [
+    "WIG",
+    "MARK",
+    "PLUG",
+    "SHOT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Scottish islands",
+   "words": [
+    "SKYE",
+    "MULL",
+    "ISLAY",
+    "ARRAN"
+   ]
+  },
+  {
+   "name": "English counties",
+   "words": [
+    "KENT",
+    "ESSEX",
+    "DEVON",
+    "CORNWALL"
+   ]
+  },
+  {
+   "name": "Anglo-Saxon kingdoms",
+   "words": [
+    "WESSEX",
+    "MERCIA",
+    "NORTHUMBRIA",
+    "EAST ANGLIA"
+   ]
+  },
+  {
+   "name": "Roman roads in Britain",
+   "words": [
+    "WATLING",
+    "FOSSE",
+    "ERMINE",
+    "DERE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Hospital staff",
+   "words": [
+    "SURGEON",
+    "PORTER",
+    "MIDWIFE",
+    "PARAMEDIC"
+   ]
+  },
+  {
+   "name": "Striped animals",
+   "words": [
+    "ZEBRA",
+    "OKAPI",
+    "BADGER",
+    "SKUNK"
+   ]
+  },
+  {
+   "name": "Citrus fruits",
+   "words": [
+    "LIME",
+    "KUMQUAT",
+    "YUZU",
+    "POMELO"
+   ]
+  },
+  {
+   "name": "Sharks",
+   "words": [
+    "NURSE",
+    "TIGER",
+    "LEMON",
+    "BULL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Root vegetables",
+   "words": [
+    "CARROT",
+    "PARSNIP",
+    "TURNIP",
+    "BEETROOT"
+   ]
+  },
+  {
+   "name": "Lengths of wood",
+   "words": [
+    "ROD",
+    "STAFF",
+    "STAKE",
+    "BATON"
+   ]
+  },
+  {
+   "name": "Field events",
+   "words": [
+    "JAVELIN",
+    "DISCUS",
+    "HAMMER",
+    "SHOT PUT"
+   ]
+  },
+  {
+   "name": "Nationalities",
+   "words": [
+    "SWEDE",
+    "POLE",
+    "FINN",
+    "DANE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Songbirds",
+   "words": [
+    "THRUSH",
+    "BLACKBIRD",
+    "ROBIN",
+    "LINNET"
+   ]
+  },
+  {
+   "name": "Medical instruments",
+   "words": [
+    "STETHOSCOPE",
+    "SCALPEL",
+    "SYRINGE",
+    "FORCEPS"
+   ]
+  },
+  {
+   "name": "Pioneering nurses",
+   "words": [
+    "NIGHTINGALE",
+    "SEACOLE",
+    "CAVELL",
+    "BARTON"
+   ]
+  },
+  {
+   "name": "___SONG",
+   "words": [
+    "SWAN",
+    "FOLK",
+    "PLAIN",
+    "SING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Allied wartime leaders",
+   "words": [
+    "ROOSEVELT",
+    "ATTLEE",
+    "DE GAULLE",
+    "TRUMAN"
+   ]
+  },
+  {
+   "name": "Second World War tanks",
+   "words": [
+    "SHERMAN",
+    "PANTHER",
+    "TIGER",
+    "CHURCHILL"
+   ]
+  },
+  {
+   "name": "Second World War operations",
+   "words": [
+    "OVERLORD",
+    "BARBAROSSA",
+    "DYNAMO",
+    "TORCH"
+   ]
+  },
+  {
+   "name": "Codebreaking at Bletchley Park",
+   "words": [
+    "ENIGMA",
+    "BOMBE",
+    "COLOSSUS",
+    "ULTRA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shades of grey",
+   "words": [
+    "CHARCOAL",
+    "PEWTER",
+    "GUNMETAL",
+    "DOVE"
+   ]
+  },
+  {
+   "name": "Scottish cities",
+   "words": [
+    "GLASGOW",
+    "ABERDEEN",
+    "INVERNESS",
+    "STIRLING"
+   ]
+  },
+  {
+   "name": "Ancient queens",
+   "words": [
+    "BOUDICCA",
+    "CLEOPATRA",
+    "NEFERTITI",
+    "ZENOBIA"
+   ]
+  },
+  {
+   "name": "Cakes with place names",
+   "words": [
+    "DUNDEE",
+    "ECCLES",
+    "BLACK FOREST",
+    "MADEIRA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a ship",
+   "words": [
+    "HULL",
+    "BOW",
+    "MAST",
+    "RUDDER"
+   ]
+  },
+  {
+   "name": "Parts of a clock",
+   "words": [
+    "HAND",
+    "FACE",
+    "PENDULUM",
+    "CHIME"
+   ]
+  },
+  {
+   "name": "Computer keys",
+   "words": [
+    "SHIFT",
+    "ENTER",
+    "ESCAPE",
+    "DELETE"
+   ]
+  },
+  {
+   "name": "Anagrams of painters",
+   "words": [
+    "DIAL",
+    "KEEL",
+    "MEANT",
+    "RETURN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of England",
+   "words": [
+    "SEVERN",
+    "THAMES",
+    "TRENT",
+    "AVON"
+   ]
+  },
+  {
+   "name": "Parts of the foot",
+   "words": [
+    "HEEL",
+    "SOLE",
+    "INSTEP",
+    "ARCH"
+   ]
+  },
+  {
+   "name": "Types of bridge",
+   "words": [
+    "SUSPENSION",
+    "CANTILEVER",
+    "BASCULE",
+    "TRUSS"
+   ]
+  },
+  {
+   "name": "___SIDE",
+   "words": [
+    "TYNE",
+    "MERSEY",
+    "FIRE",
+    "COUNTRY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Dwellings",
+   "words": [
+    "HUT",
+    "BUNGALOW",
+    "COTTAGE",
+    "VILLA"
+   ]
+  },
+  {
+   "name": "Music notation",
+   "words": [
+    "SHARP",
+    "FLAT",
+    "CLEF",
+    "STAVE"
+   ]
+  },
+  {
+   "name": "Carry out",
+   "words": [
+    "PERFORM",
+    "ACCOMPLISH",
+    "IMPLEMENT",
+    "FULFIL"
+   ]
+  },
+  {
+   "name": "Hidden rivers",
+   "words": [
+    "HOUSE",
+    "EXECUTE",
+    "NATURAL",
+    "CAMEL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "German rivers",
+   "words": [
+    "RHINE",
+    "ELBE",
+    "WESER",
+    "MAIN"
+   ]
+  },
+  {
+   "name": "German states",
+   "words": [
+    "BAVARIA",
+    "SAXONY",
+    "HESSE",
+    "THURINGIA"
+   ]
+  },
+  {
+   "name": "Hanseatic League cities",
+   "words": [
+    "LUBECK",
+    "HAMBURG",
+    "BREMEN",
+    "ROSTOCK"
+   ]
+  },
+  {
+   "name": "Named after German inventors",
+   "words": [
+    "DIESEL",
+    "ZEPPELIN",
+    "BUNSEN",
+    "GEIGER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Currencies",
+   "words": [
+    "YEN",
+    "RAND",
+    "PESO",
+    "RUPEE"
+   ]
+  },
+  {
+   "name": "Additionally",
+   "words": [
+    "ALSO",
+    "BESIDES",
+    "MOREOVER",
+    "FURTHERMORE"
+   ]
+  },
+  {
+   "name": "Dined",
+   "words": [
+    "SUPPED",
+    "FEASTED",
+    "LUNCHED",
+    "BREAKFASTED"
+   ]
+  },
+  {
+   "name": "Sound like numbers",
+   "words": [
+    "WON",
+    "TOO",
+    "FOR",
+    "ATE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Sewing kit",
+   "words": [
+    "THIMBLE",
+    "BOBBIN",
+    "THREAD",
+    "SPOOL"
+   ]
+  },
+  {
+   "name": "Kitchen utensils",
+   "words": [
+    "WHISK",
+    "LADLE",
+    "SPATULA",
+    "COLANDER"
+   ]
+  },
+  {
+   "name": "Chess terms",
+   "words": [
+    "GAMBIT",
+    "CASTLING",
+    "FORK",
+    "SKEWER"
+   ]
+  },
+  {
+   "name": "___POINT",
+   "words": [
+    "NEEDLE",
+    "PIN",
+    "GUN",
+    "VIEW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Dinosaurs",
+   "words": [
+    "STEGOSAURUS",
+    "TRICERATOPS",
+    "DIPLODOCUS",
+    "IGUANODON"
+   ]
+  },
+  {
+   "name": "Geological periods",
+   "words": [
+    "JURASSIC",
+    "CRETACEOUS",
+    "TRIASSIC",
+    "CAMBRIAN"
+   ]
+  },
+  {
+   "name": "Lizards",
+   "words": [
+    "GECKO",
+    "IGUANA",
+    "SKINK",
+    "CHAMELEON"
+   ]
+  },
+  {
+   "name": "Prehistoric, but not dinosaurs",
+   "words": [
+    "MAMMOTH",
+    "PTERODACTYL",
+    "PLESIOSAUR",
+    "MEGALODON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Indian cities",
+   "words": [
+    "DELHI",
+    "MUMBAI",
+    "KOLKATA",
+    "CHENNAI"
+   ]
+  },
+  {
+   "name": "Mughal emperors",
+   "words": [
+    "BABUR",
+    "AKBAR",
+    "HUMAYUN",
+    "AURANGZEB"
+   ]
+  },
+  {
+   "name": "Indian rivers",
+   "words": [
+    "GANGES",
+    "YAMUNA",
+    "GODAVARI",
+    "BRAHMAPUTRA"
+   ]
+  },
+  {
+   "name": "English words from Hindi",
+   "words": [
+    "SHAMPOO",
+    "BUNGALOW",
+    "JUNGLE",
+    "THUG"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Swellings",
+   "words": [
+    "LUMP",
+    "BUMP",
+    "BUNION",
+    "BLISTER"
+   ]
+  },
+  {
+   "name": "Irish rivers",
+   "words": [
+    "SHANNON",
+    "LIFFEY",
+    "LEE",
+    "BARROW"
+   ]
+  },
+  {
+   "name": "African rivers",
+   "words": [
+    "ORANGE",
+    "LIMPOPO",
+    "ZAMBEZI",
+    "VOLTA"
+   ]
+  },
+  {
+   "name": "Battle of the ___",
+   "words": [
+    "BULGE",
+    "BOYNE",
+    "NILE",
+    "ALAMO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Snakes",
+   "words": [
+    "PYTHON",
+    "MAMBA",
+    "ADDER",
+    "VIPER"
+   ]
+  },
+  {
+   "name": "Yoga poses",
+   "words": [
+    "COBRA",
+    "TREE",
+    "WARRIOR",
+    "PLANK"
+   ]
+  },
+  {
+   "name": "Card games",
+   "words": [
+    "SNAP",
+    "WHIST",
+    "RUMMY",
+    "BRIDGE"
+   ]
+  },
+  {
+   "name": "Hidden trees",
+   "words": [
+    "ASHORE",
+    "SOAKED",
+    "HELMET",
+    "FIRST"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Farmyard birds",
+   "words": [
+    "GOOSE",
+    "HEN",
+    "COCKEREL",
+    "BANTAM"
+   ]
+  },
+  {
+   "name": "Ten-pin bowling terms",
+   "words": [
+    "STRIKE",
+    "SPARE",
+    "GUTTER",
+    "TURKEY"
+   ]
+  },
+  {
+   "name": "Cricket terms",
+   "words": [
+    "DUCK",
+    "YORKER",
+    "GOOGLY",
+    "BOUNCER"
+   ]
+  },
+  {
+   "name": "___NAME",
+   "words": [
+    "NICK",
+    "PEN",
+    "CODE",
+    "MAIDEN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "American Civil War battles",
+   "words": [
+    "GETTYSBURG",
+    "ANTIETAM",
+    "SHILOH",
+    "BULL RUN"
+   ]
+  },
+  {
+   "name": "Civil War generals",
+   "words": [
+    "LEE",
+    "SHERMAN",
+    "MEADE",
+    "CUSTER"
+   ]
+  },
+  {
+   "name": "Faces on US banknotes",
+   "words": [
+    "WASHINGTON",
+    "LINCOLN",
+    "JACKSON",
+    "GRANT"
+   ]
+  },
+  {
+   "name": "Native American figures",
+   "words": [
+    "GERONIMO",
+    "TECUMSEH",
+    "SACAGAWEA",
+    "POCAHONTAS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Chemical bonds",
+   "words": [
+    "COVALENT",
+    "METALLIC",
+    "HYDROGEN",
+    "DOUBLE"
+   ]
+  },
+  {
+   "name": "Parts of a classical building",
+   "words": [
+    "PEDIMENT",
+    "FRIEZE",
+    "ARCHITRAVE",
+    "CORNICE"
+   ]
+  },
+  {
+   "name": "Sculptors",
+   "words": [
+    "RODIN",
+    "CANOVA",
+    "BERNINI",
+    "MOORE"
+   ]
+  },
+  {
+   "name": "Classical orders of columns",
+   "words": [
+    "DORIC",
+    "IONIC",
+    "CORINTHIAN",
+    "TUSCAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Hats",
+   "words": [
+    "BEANIE",
+    "BEARSKIN",
+    "SOMBRERO",
+    "TURBAN"
+   ]
+  },
+  {
+   "name": "Farm machinery",
+   "words": [
+    "TRACTOR",
+    "HARROW",
+    "COMBINE",
+    "BALER"
+   ]
+  },
+  {
+   "name": "Footwear",
+   "words": [
+    "SANDAL",
+    "LOAFER",
+    "MOCCASIN",
+    "STILETTO"
+   ]
+  },
+  {
+   "name": "SNOW___",
+   "words": [
+    "DROP",
+    "SHOE",
+    "CAP",
+    "PLOUGH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Antelopes",
+   "words": [
+    "GAZELLE",
+    "IMPALA",
+    "KUDU",
+    "ELAND"
+   ]
+  },
+  {
+   "name": "Marsupials",
+   "words": [
+    "KANGAROO",
+    "KOALA",
+    "POSSUM",
+    "BANDICOOT"
+   ]
+  },
+  {
+   "name": "Big cats",
+   "words": [
+    "TIGER",
+    "JAGUAR",
+    "LEOPARD",
+    "CHEETAH"
+   ]
+  },
+  {
+   "name": "Rugby nicknames, in the singular",
+   "words": [
+    "SPRINGBOK",
+    "WALLABY",
+    "PUMA",
+    "LION"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Queens who reigned in their own right",
+   "words": [
+    "VICTORIA",
+    "ANNE",
+    "MARY",
+    "ELIZABETH"
+   ]
+  },
+  {
+   "name": "Belgian cities",
+   "words": [
+    "BRUGES",
+    "ANTWERP",
+    "LIEGE",
+    "WATERLOO"
+   ]
+  },
+  {
+   "name": "Treaty of ___",
+   "words": [
+    "GHENT",
+    "UTRECHT",
+    "VERSAILLES",
+    "TORDESILLAS"
+   ]
+  },
+  {
+   "name": "London railway termini",
+   "words": [
+    "PADDINGTON",
+    "EUSTON",
+    "MARYLEBONE",
+    "ST PANCRAS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Asian capitals",
+   "words": [
+    "HANOI",
+    "BANGKOK",
+    "JAKARTA",
+    "MANILA"
+   ]
+  },
+  {
+   "name": "Rope fibres",
+   "words": [
+    "SISAL",
+    "HEMP",
+    "JUTE",
+    "COIR"
+   ]
+  },
+  {
+   "name": "Noodle dishes",
+   "words": [
+    "PHO",
+    "LAKSA",
+    "PAD THAI",
+    "CHOW MEIN"
+   ]
+  },
+  {
+   "name": "___MAIL",
+   "words": [
+    "BLACK",
+    "CHAIN",
+    "SNAIL",
+    "VOICE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Coats",
+   "words": [
+    "PARKA",
+    "ANORAK",
+    "DUFFEL",
+    "TRENCH"
+   ]
+  },
+  {
+   "name": "Landforms",
+   "words": [
+    "PLATEAU",
+    "CANYON",
+    "MESA",
+    "GORGE"
+   ]
+  },
+  {
+   "name": "Units of length",
+   "words": [
+    "METRE",
+    "FURLONG",
+    "CUBIT",
+    "LEAGUE"
+   ]
+  },
+  {
+   "name": "Sound like trees",
+   "words": [
+    "YOU",
+    "FUR",
+    "BEACH",
+    "PLAIN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a river",
+   "words": [
+    "SOURCE",
+    "MOUTH",
+    "MEANDER",
+    "DELTA"
+   ]
+  },
+  {
+   "name": "Greek letters",
+   "words": [
+    "KAPPA",
+    "EPSILON",
+    "IOTA",
+    "THETA"
+   ]
+  },
+  {
+   "name": "Electromagnetic waves",
+   "words": [
+    "RADIO",
+    "MICROWAVE",
+    "INFRARED",
+    "GAMMA"
+   ]
+  },
+  {
+   "name": "___PHONE",
+   "words": [
+    "SAXO",
+    "XYLO",
+    "MEGA",
+    "GRAMO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Norse gods",
+   "words": [
+    "ODIN",
+    "THOR",
+    "LOKI",
+    "FREYA"
+   ]
+  },
+  {
+   "name": "Lands settled by Norsemen",
+   "words": [
+    "ICELAND",
+    "GREENLAND",
+    "NORMANDY",
+    "VINLAND"
+   ]
+  },
+  {
+   "name": "Days named after Germanic gods",
+   "words": [
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY"
+   ]
+  },
+  {
+   "name": "English words from Old Norse",
+   "words": [
+    "SKY",
+    "EGG",
+    "KNIFE",
+    "WINDOW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fire",
+   "words": [
+    "EMBER",
+    "FLAME",
+    "CINDER",
+    "ASH"
+   ]
+  },
+  {
+   "name": "Wading birds",
+   "words": [
+    "HERON",
+    "STORK",
+    "EGRET",
+    "IBIS"
+   ]
+  },
+  {
+   "name": "Shout",
+   "words": [
+    "HOLLER",
+    "YELL",
+    "ROAR",
+    "BAWL"
+   ]
+  },
+  {
+   "name": "Novelists",
+   "words": [
+    "SWIFT",
+    "BELLOW",
+    "CRANE",
+    "SPARK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a shirt",
+   "words": [
+    "COLLAR",
+    "SLEEVE",
+    "BUTTON",
+    "YOKE"
+   ]
+  },
+  {
+   "name": "Tremble",
+   "words": [
+    "QUIVER",
+    "SHIVER",
+    "SHUDDER",
+    "QUAKE"
+   ]
+  },
+  {
+   "name": "On the railway",
+   "words": [
+    "TRACK",
+    "SLEEPER",
+    "SIGNAL",
+    "POINTS"
+   ]
+  },
+  {
+   "name": "HAND___",
+   "words": [
+    "CUFF",
+    "RAIL",
+    "SHAKE",
+    "BOOK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Gun dogs",
+   "words": [
+    "POINTER",
+    "SETTER",
+    "SPANIEL",
+    "WEIMARANER"
+   ]
+  },
+  {
+   "name": "Cage birds",
+   "words": [
+    "BUDGERIGAR",
+    "COCKATIEL",
+    "LOVEBIRD",
+    "PARAKEET"
+   ]
+  },
+  {
+   "name": "Penguins",
+   "words": [
+    "EMPEROR",
+    "KING",
+    "ADELIE",
+    "GENTOO"
+   ]
+  },
+  {
+   "name": "Ocean currents",
+   "words": [
+    "LABRADOR",
+    "CANARY",
+    "HUMBOLDT",
+    "GULF STREAM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Explorers",
+   "words": [
+    "MAGELLAN",
+    "CABOT",
+    "COLUMBUS",
+    "RALEIGH"
+   ]
+  },
+  {
+   "name": "Famous WWII warships",
+   "words": [
+    "BISMARCK",
+    "YAMATO",
+    "TIRPITZ",
+    "HOOD"
+   ]
+  },
+  {
+   "name": "Heroes of the Texas Revolution",
+   "words": [
+    "HOUSTON",
+    "CROCKETT",
+    "BOWIE",
+    "TRAVIS"
+   ]
+  },
+  {
+   "name": "US state capitals named after people",
+   "words": [
+    "AUSTIN",
+    "DENVER",
+    "MADISON",
+    "PIERRE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Female animals",
+   "words": [
+    "VIXEN",
+    "DOE",
+    "EWE",
+    "MARE"
+   ]
+  },
+  {
+   "name": "Astronomical objects",
+   "words": [
+    "COMET",
+    "METEOR",
+    "NEBULA",
+    "QUASAR"
+   ]
+  },
+  {
+   "name": "Roman gods",
+   "words": [
+    "CUPID",
+    "JUNO",
+    "MARS",
+    "BACCHUS"
+   ]
+  },
+  {
+   "name": "Santa’s reindeer",
+   "words": [
+    "DASHER",
+    "DANCER",
+    "PRANCER",
+    "BLITZEN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Birds of prey",
+   "words": [
+    "EAGLE",
+    "HAWK",
+    "FALCON",
+    "KITE"
+   ]
+  },
+  {
+   "name": "Golf scores",
+   "words": [
+    "BIRDIE",
+    "ALBATROSS",
+    "BOGEY",
+    "PAR"
+   ]
+  },
+  {
+   "name": "Knots",
+   "words": [
+    "BOWLINE",
+    "REEF",
+    "SHEEPSHANK",
+    "GRANNY"
+   ]
+  },
+  {
+   "name": "___FLY",
+   "words": [
+    "DRAGON",
+    "BUTTER",
+    "FIRE",
+    "HORSE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "The five senses",
+   "words": [
+    "SIGHT",
+    "HEARING",
+    "SMELL",
+    "TOUCH"
+   ]
+  },
+  {
+   "name": "Punctuation marks",
+   "words": [
+    "COMMA",
+    "HYPHEN",
+    "BRACKET",
+    "COLON"
+   ]
+  },
+  {
+   "name": "Parts of the digestive system",
+   "words": [
+    "STOMACH",
+    "GULLET",
+    "BOWEL",
+    "APPENDIX"
+   ]
+  },
+  {
+   "name": "A small amount",
+   "words": [
+    "HINT",
+    "DROP",
+    "PINCH",
+    "DASH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Japanese cities",
+   "words": [
+    "TOKYO",
+    "OSAKA",
+    "KYOTO",
+    "HIROSHIMA"
+   ]
+  },
+  {
+   "name": "Japanese art forms",
+   "words": [
+    "BONSAI",
+    "ORIGAMI",
+    "IKEBANA",
+    "HAIKU"
+   ]
+  },
+  {
+   "name": "Figures of feudal Japan",
+   "words": [
+    "SHOGUN",
+    "DAIMYO",
+    "SAMURAI",
+    "RONIN"
+   ]
+  },
+  {
+   "name": "Periods of Japanese history",
+   "words": [
+    "EDO",
+    "MEIJI",
+    "HEIAN",
+    "NARA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fencing terms",
+   "words": [
+    "EPEE",
+    "PARRY",
+    "LUNGE",
+    "TOUCHE"
+   ]
+  },
+  {
+   "name": "Skiing terms",
+   "words": [
+    "SLALOM",
+    "SCHUSS",
+    "PISTE",
+    "MOGUL"
+   ]
+  },
+  {
+   "name": "Big shots",
+   "words": [
+    "MAGNATE",
+    "BARON",
+    "TYCOON",
+    "FAT CAT"
+   ]
+  },
+  {
+   "name": "TIN ___",
+   "words": [
+    "FOIL",
+    "WHISTLE",
+    "MINE",
+    "OPENER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Oils",
+   "words": [
+    "OLIVE",
+    "SESAME",
+    "LINSEED",
+    "PALM"
+   ]
+  },
+  {
+   "name": "Bright stars",
+   "words": [
+    "ARCTURUS",
+    "ALDEBARAN",
+    "BETELGEUSE",
+    "CAPELLA"
+   ]
+  },
+  {
+   "name": "Sugars",
+   "words": [
+    "DEMERARA",
+    "MUSCOVADO",
+    "ICING",
+    "CASTER"
+   ]
+  },
+  {
+   "name": "Twins of myth",
+   "words": [
+    "CASTOR",
+    "POLLUX",
+    "ROMULUS",
+    "REMUS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of the hand",
+   "words": [
+    "KNUCKLE",
+    "THUMB",
+    "WRIST",
+    "FINGER"
+   ]
+  },
+  {
+   "name": "Christian festivals",
+   "words": [
+    "ADVENT",
+    "LENT",
+    "PENTECOST",
+    "EPIPHANY"
+   ]
+  },
+  {
+   "name": "Snooker terms",
+   "words": [
+    "CUE",
+    "CUSHION",
+    "POCKET",
+    "BAULK"
+   ]
+  },
+  {
+   "name": "___ SUNDAY",
+   "words": [
+    "PALM",
+    "MOTHERING",
+    "TRINITY",
+    "REMEMBRANCE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Soviet leaders",
+   "words": [
+    "LENIN",
+    "STALIN",
+    "BREZHNEV",
+    "GORBACHEV"
+   ]
+  },
+  {
+   "name": "Russian rivers",
+   "words": [
+    "VOLGA",
+    "LENA",
+    "DON",
+    "AMUR"
+   ]
+  },
+  {
+   "name": "Old names of Russian cities",
+   "words": [
+    "LENINGRAD",
+    "STALINGRAD",
+    "PETROGRAD",
+    "KONIGSBERG"
+   ]
+  },
+  {
+   "name": "English words from Russian",
+   "words": [
+    "MAMMOTH",
+    "STEPPE",
+    "VODKA",
+    "SPUTNIK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Circle geometry",
+   "words": [
+    "ARC",
+    "SECTOR",
+    "TANGENT",
+    "SEGMENT"
+   ]
+  },
+  {
+   "name": "Bones",
+   "words": [
+    "FEMUR",
+    "ULNA",
+    "STERNUM",
+    "RADIUS"
+   ]
+  },
+  {
+   "name": "Music theory",
+   "words": [
+    "SCALE",
+    "OCTAVE",
+    "INTERVAL",
+    "CHORD"
+   ]
+  },
+  {
+   "name": "Sound like coastal features",
+   "words": [
+    "KEY",
+    "BEECH",
+    "SEE",
+    "CREAK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rocks",
+   "words": [
+    "GRANITE",
+    "BASALT",
+    "CHALK",
+    "PUMICE"
+   ]
+  },
+  {
+   "name": "Cakes",
+   "words": [
+    "MADEIRA",
+    "SPONGE",
+    "CARROT",
+    "MARBLE"
+   ]
+  },
+  {
+   "name": "SI units named after scientists",
+   "words": [
+    "NEWTON",
+    "PASCAL",
+    "KELVIN",
+    "WEBER"
+   ]
+  },
+  {
+   "name": "Anagrams of STEAL",
+   "words": [
+    "SLATE",
+    "LEAST",
+    "TESLA",
+    "TALES"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Animal sounds",
+   "words": [
+    "PURR",
+    "BLEAT",
+    "NEIGH",
+    "HOWL"
+   ]
+  },
+  {
+   "name": "Pastry dishes",
+   "words": [
+    "TART",
+    "PASTY",
+    "QUICHE",
+    "FLAN"
+   ]
+  },
+  {
+   "name": "Deer",
+   "words": [
+    "FALLOW",
+    "SIKA",
+    "MUNTJAC",
+    "REINDEER"
+   ]
+  },
+  {
+   "name": "Sound like Greek letters",
+   "words": [
+    "MEW",
+    "KNEW",
+    "PIE",
+    "ROE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Pacific island nations",
+   "words": [
+    "FIJI",
+    "SAMOA",
+    "TONGA",
+    "PALAU"
+   ]
+  },
+  {
+   "name": "Hawaiian islands",
+   "words": [
+    "OAHU",
+    "MAUI",
+    "KAUAI",
+    "MOLOKAI"
+   ]
+  },
+  {
+   "name": "Captain Cook’s ships",
+   "words": [
+    "ENDEAVOUR",
+    "RESOLUTION",
+    "DISCOVERY",
+    "ADVENTURE"
+   ]
+  },
+  {
+   "name": "Pacific battles of WWII",
+   "words": [
+    "MIDWAY",
+    "GUADALCANAL",
+    "OKINAWA",
+    "IWO JIMA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Whales",
+   "words": [
+    "HUMPBACK",
+    "MINKE",
+    "BELUGA",
+    "NARWHAL"
+   ]
+  },
+  {
+   "name": "Cooking fats",
+   "words": [
+    "LARD",
+    "SUET",
+    "DRIPPING",
+    "GHEE"
+   ]
+  },
+  {
+   "name": "Wet weather",
+   "words": [
+    "DRIZZLE",
+    "SLEET",
+    "HAIL",
+    "MIST"
+   ]
+  },
+  {
+   "name": "Countries that sound like other words",
+   "words": [
+    "GREECE",
+    "CHILE",
+    "HUNGARY",
+    "WALES"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "String instruments",
+   "words": [
+    "VIOLIN",
+    "CELLO",
+    "BANJO",
+    "SITAR"
+   ]
+  },
+  {
+   "name": "Golf clubs",
+   "words": [
+    "DRIVER",
+    "IRON",
+    "PUTTER",
+    "WEDGE"
+   ]
+  },
+  {
+   "name": "Shoes",
+   "words": [
+    "CLOG",
+    "MULE",
+    "PUMP",
+    "BROGUE"
+   ]
+  },
+  {
+   "name": "___WOOD",
+   "words": [
+    "SANDAL",
+    "HOLLY",
+    "DRIFT",
+    "FIRE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Whiskies",
+   "words": [
+    "BOURBON",
+    "RYE",
+    "MALT",
+    "BLEND"
+   ]
+  },
+  {
+   "name": "Pizza styles",
+   "words": [
+    "NEAPOLITAN",
+    "CHICAGO",
+    "DETROIT",
+    "NEW YORK"
+   ]
+  },
+  {
+   "name": "Spanish painters",
+   "words": [
+    "GOYA",
+    "VELAZQUEZ",
+    "MURILLO",
+    "EL GRECO"
+   ]
+  },
+  {
+   "name": "Chess openings",
+   "words": [
+    "SICILIAN",
+    "CARO-KANN",
+    "RUY LOPEZ",
+    "SCOTCH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US presidents",
+   "words": [
+    "FORD",
+    "TAFT",
+    "POLK",
+    "TYLER"
+   ]
+  },
+  {
+   "name": "Ancient scripts",
+   "words": [
+    "CUNEIFORM",
+    "HIEROGLYPHS",
+    "RUNES",
+    "OGHAM"
+   ]
+  },
+  {
+   "name": "Archaeologists",
+   "words": [
+    "SCHLIEMANN",
+    "EVANS",
+    "LEAKEY",
+    "CARTER"
+   ]
+  },
+  {
+   "name": "___ Man (famous finds)",
+   "words": [
+    "PEKING",
+    "JAVA",
+    "PILTDOWN",
+    "CHEDDAR"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Parts of a play",
+   "words": [
+    "SCENES",
+    "PROLOGUE",
+    "EPILOGUE",
+    "INTERVAL"
+   ]
+  },
+  {
+   "name": "People in a courtroom",
+   "words": [
+    "JURORS",
+    "USHERS",
+    "CLERKS",
+    "BARRISTERS"
+   ]
+  },
+  {
+   "name": "Chess pieces",
+   "words": [
+    "ROOKS",
+    "PAWNS",
+    "BISHOPS",
+    "KNIGHTS"
+   ]
+  },
+  {
+   "name": "Books of the Bible",
+   "words": [
+    "NUMBERS",
+    "JUDGES",
+    "KINGS",
+    "ACTS"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Wild weather",
+   "words": [
+    "CYCLONE",
+    "BLIZZARD",
+    "SQUALL",
+    "DRIZZLE"
+   ]
+  },
+  {
+   "name": "Birds of prey",
+   "words": [
+    "KESTREL",
+    "BUZZARD",
+    "OSPREY",
+    "HARRIER"
+   ]
+  },
+  {
+   "name": "RAF aircraft",
+   "words": [
+    "SPITFIRE",
+    "TYPHOON",
+    "HURRICANE",
+    "TORNADO"
+   ]
+  },
+  {
+   "name": "___ FORCE",
+   "words": [
+    "AIR",
+    "TASK",
+    "BRUTE",
+    "GALE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Missiles",
+   "words": [
+    "TRIDENT",
+    "EXOCET",
+    "TOMAHAWK",
+    "PATRIOT"
+   ]
+  },
+  {
+   "name": "Constellations",
+   "words": [
+    "CASSIOPEIA",
+    "ANDROMEDA",
+    "PERSEUS",
+    "CEPHEUS"
+   ]
+  },
+  {
+   "name": "Ways to find your way",
+   "words": [
+    "MAP",
+    "SATNAV",
+    "GUIDEBOOK",
+    "SIGNPOST"
+   ]
+  },
+  {
+   "name": "Stars",
+   "words": [
+    "POLARIS",
+    "VEGA",
+    "SIRIUS",
+    "RIGEL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "South American countries",
+   "words": [
+    "BRAZIL",
+    "PARAGUAY",
+    "VENEZUELA",
+    "COLOMBIA"
+   ]
+  },
+  {
+   "name": "A crescent on the flag",
+   "words": [
+    "TURKEY",
+    "PAKISTAN",
+    "ALGERIA",
+    "MALAYSIA"
+   ]
+  },
+  {
+   "name": "A weapon on the flag",
+   "words": [
+    "MOZAMBIQUE",
+    "KENYA",
+    "ANGOLA",
+    "OMAN"
+   ]
+  },
+  {
+   "name": "A sun on the flag",
+   "words": [
+    "ARGENTINA",
+    "URUGUAY",
+    "NAMIBIA",
+    "MALAWI"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Waterfalls",
+   "words": [
+    "NIAGARA",
+    "IGUAZU",
+    "VICTORIA",
+    "ANGEL"
+   ]
+  },
+  {
+   "name": "Supernatural beings",
+   "words": [
+    "DEMON",
+    "GOBLIN",
+    "BANSHEE",
+    "POLTERGEIST"
+   ]
+  },
+  {
+   "name": "Ballets",
+   "words": [
+    "GISELLE",
+    "COPPELIA",
+    "SWAN LAKE",
+    "NUTCRACKER"
+   ]
+  },
+  {
+   "name": "___FISH that are not fish",
+   "words": [
+    "STAR",
+    "JELLY",
+    "CUTTLE",
+    "CRAY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Arguing",
+   "words": [
+    "BICKERING",
+    "SQUABBLING",
+    "FEUDING",
+    "WRANGLING"
+   ]
+  },
+  {
+   "name": "Packing",
+   "words": [
+    "WRAPPING",
+    "CRATING",
+    "BAGGING",
+    "BUNDLING"
+   ]
+  },
+  {
+   "name": "Hairstyling",
+   "words": [
+    "CRIMPING",
+    "BRAIDING",
+    "PLAITING",
+    "BACKCOMBING"
+   ]
+  },
+  {
+   "name": "Olympic sports",
+   "words": [
+    "FENCING",
+    "BOXING",
+    "ROWING",
+    "CURLING"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Knitwear",
+   "words": [
+    "CARDIGAN",
+    "PULLOVER",
+    "TWINSET",
+    "SWEATER"
+   ]
+  },
+  {
+   "name": "Channel Islands",
+   "words": [
+    "ALDERNEY",
+    "SARK",
+    "HERM",
+    "JERSEY"
+   ]
+  },
+  {
+   "name": "Cattle breeds",
+   "words": [
+    "ANGUS",
+    "HEREFORD",
+    "FRIESIAN",
+    "LONGHORN"
+   ]
+  },
+  {
+   "name": "___HORN",
+   "words": [
+    "FOG",
+    "SHOE",
+    "FRENCH",
+    "CAPE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Renaissance artists",
+   "words": [
+    "LEONARDO",
+    "MICHELANGELO",
+    "RAPHAEL",
+    "DONATELLO"
+   ]
+  },
+  {
+   "name": "Italian city-states",
+   "words": [
+    "FLORENCE",
+    "VENICE",
+    "GENOA",
+    "MILAN"
+   ]
+  },
+  {
+   "name": "Renaissance dynasties",
+   "words": [
+    "MEDICI",
+    "SFORZA",
+    "BORGIA",
+    "GONZAGA"
+   ]
+  },
+  {
+   "name": "Words from Italian places",
+   "words": [
+    "JEANS",
+    "MAGENTA",
+    "FAIENCE",
+    "PARMESAN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fish",
+   "words": [
+    "COD",
+    "HAKE",
+    "POLLOCK",
+    "HADDOCK"
+   ]
+  },
+  {
+   "name": "Cleaning",
+   "words": [
+    "POLISH",
+    "SWEEP",
+    "MOP",
+    "SCRUB"
+   ]
+  },
+  {
+   "name": "Committees",
+   "words": [
+    "PANEL",
+    "COUNCIL",
+    "COMMITTEE",
+    "TRIBUNAL"
+   ]
+  },
+  {
+   "name": "STAR___",
+   "words": [
+    "LING",
+    "BOARD",
+    "DUST",
+    "FISH"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Types of heel",
+   "words": [
+    "STILETTO",
+    "KITTEN",
+    "CUBAN",
+    "BLOCK"
+   ]
+  },
+  {
+   "name": "Hardware",
+   "words": [
+    "NUT",
+    "WASHER",
+    "HINGE",
+    "BRACKET"
+   ]
+  },
+  {
+   "name": "Door furniture",
+   "words": [
+    "HANDLE",
+    "KNOB",
+    "KNOCKER",
+    "LATCH"
+   ]
+  },
+  {
+   "name": "Simple machines",
+   "words": [
+    "LEVER",
+    "PULLEY",
+    "WEDGE",
+    "SCREW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seats",
+   "words": [
+    "STOOL",
+    "BENCH",
+    "PEW",
+    "THRONE"
+   ]
+  },
+  {
+   "name": "In the post",
+   "words": [
+    "PARCEL",
+    "POSTCARD",
+    "ENVELOPE",
+    "PACKAGE"
+   ]
+  },
+  {
+   "name": "Public spectacles",
+   "words": [
+    "DISPLAY",
+    "EXPO",
+    "FAIR",
+    "PAGEANT"
+   ]
+  },
+  {
+   "name": "___MAN",
+   "words": [
+    "POST",
+    "BOGEY",
+    "CHAIR",
+    "SHOW"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Middle Eastern capitals",
+   "words": [
+    "BAGHDAD",
+    "DAMASCUS",
+    "BEIRUT",
+    "AMMAN"
+   ]
+  },
+  {
+   "name": "Rivers of the Middle East",
+   "words": [
+    "TIGRIS",
+    "EUPHRATES",
+    "JORDAN",
+    "ORONTES"
+   ]
+  },
+  {
+   "name": "Cities of ancient Mesopotamia",
+   "words": [
+    "UR",
+    "BABYLON",
+    "NINEVEH",
+    "URUK"
+   ]
+  },
+  {
+   "name": "English words from Arabic",
+   "words": [
+    "ALGEBRA",
+    "ADMIRAL",
+    "MAGAZINE",
+    "TARIFF"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Colours of the rainbow",
+   "words": [
+    "RED",
+    "ORANGE",
+    "INDIGO",
+    "VIOLET"
+   ]
+  },
+  {
+   "name": "Stage shows",
+   "words": [
+    "BALLET",
+    "MUSICAL",
+    "PANTOMIME",
+    "REVUE"
+   ]
+  },
+  {
+   "name": "Strength",
+   "words": [
+    "MIGHT",
+    "FORCE",
+    "MUSCLE",
+    "VIGOUR"
+   ]
+  },
+  {
+   "name": "___HOUSE",
+   "words": [
+    "LIGHT",
+    "POWER",
+    "OPERA",
+    "GREEN"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Rivers of China",
+   "words": [
+    "YANGTZE",
+    "PEARL",
+    "YELLOW",
+    "MEKONG"
+   ]
+  },
+  {
+   "name": "Wedding anniversaries",
+   "words": [
+    "PAPER",
+    "SILVER",
+    "RUBY",
+    "DIAMOND"
+   ]
+  },
+  {
+   "name": "Asian currencies",
+   "words": [
+    "RINGGIT",
+    "DONG",
+    "BAHT",
+    "RUPIAH"
+   ]
+  },
+  {
+   "name": "Chinese dynasties",
+   "words": [
+    "YUAN",
+    "SONG",
+    "ZHOU",
+    "SHANG"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Mistakes",
+   "words": [
+    "ERROR",
+    "BLUNDER",
+    "GAFFE",
+    "HOWLER"
+   ]
+  },
+  {
+   "name": "Steep-sided valleys",
+   "words": [
+    "GORGE",
+    "RAVINE",
+    "CHASM",
+    "GULCH"
+   ]
+  },
+  {
+   "name": "Parts of a book",
+   "words": [
+    "SPINE",
+    "JACKET",
+    "BLURB",
+    "INDEX"
+   ]
+  },
+  {
+   "name": "Cricket fielding positions",
+   "words": [
+    "SLIP",
+    "GULLY",
+    "POINT",
+    "COVER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Famous palaces",
+   "words": [
+    "BUCKINGHAM",
+    "KREMLIN",
+    "ALHAMBRA",
+    "TOPKAPI"
+   ]
+  },
+  {
+   "name": "Famous squares",
+   "words": [
+    "TRAFALGAR",
+    "TIANANMEN",
+    "TAHRIR",
+    "RED"
+   ]
+  },
+  {
+   "name": "Treaty of ___",
+   "words": [
+    "UTRECHT",
+    "NANKING",
+    "WAITANGI",
+    "VERSAILLES"
+   ]
+  },
+  {
+   "name": "Famous gates",
+   "words": [
+    "BRANDENBURG",
+    "ISHTAR",
+    "MENIN",
+    "JAFFA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Swiss cities",
+   "words": [
+    "ZURICH",
+    "BASEL",
+    "BERN",
+    "LAUSANNE"
+   ]
+  },
+  {
+   "name": "Lakes",
+   "words": [
+    "COMO",
+    "GARDA",
+    "GENEVA",
+    "LUCERNE"
+   ]
+  },
+  {
+   "name": "Swiss foods",
+   "words": [
+    "FONDUE",
+    "ROSTI",
+    "RACLETTE",
+    "MUESLI"
+   ]
+  },
+  {
+   "name": "SWISS ___",
+   "words": [
+    "ROLL",
+    "CHARD",
+    "CHEESE",
+    "GUARD"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Boats",
+   "words": [
+    "CANOE",
+    "DINGHY",
+    "PUNT",
+    "YACHT"
+   ]
+  },
+  {
+   "name": "Navigation aids",
+   "words": [
+    "SONAR",
+    "COMPASS",
+    "LIGHTHOUSE",
+    "BUOY"
+   ]
+  },
+  {
+   "name": "DIY tools",
+   "words": [
+    "DRILL",
+    "SANDER",
+    "PLANE",
+    "JIGSAW"
+   ]
+  },
+  {
+   "name": "Palindromes",
+   "words": [
+    "KAYAK",
+    "RADAR",
+    "ROTOR",
+    "LEVEL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Seabirds",
+   "words": [
+    "PUFFIN",
+    "CORMORANT",
+    "GUILLEMOT",
+    "RAZORBILL"
+   ]
+  },
+  {
+   "name": "Greedy eaters",
+   "words": [
+    "PIG",
+    "GLUTTON",
+    "GUZZLER",
+    "GANNET"
+   ]
+  },
+  {
+   "name": "Road surfaces",
+   "words": [
+    "TARMAC",
+    "ASPHALT",
+    "CONCRETE",
+    "COBBLES"
+   ]
+  },
+  {
+   "name": "ROAD ___",
+   "words": [
+    "HOG",
+    "RAGE",
+    "WORKS",
+    "BLOCK"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Turkish cities",
+   "words": [
+    "ANKARA",
+    "IZMIR",
+    "BURSA",
+    "KONYA"
+   ]
+  },
+  {
+   "name": "Ottoman sultans",
+   "words": [
+    "SULEIMAN",
+    "MEHMED",
+    "SELIM",
+    "OSMAN"
+   ]
+  },
+  {
+   "name": "Old names of Turkish cities",
+   "words": [
+    "ANGORA",
+    "SMYRNA",
+    "BYZANTIUM",
+    "TREBIZOND"
+   ]
+  },
+  {
+   "name": "Hidden countries",
+   "words": [
+    "CHADOR",
+    "MACHINATION",
+    "ROMANCE",
+    "PIRANHA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Mythical creatures",
+   "words": [
+    "CENTAUR",
+    "MINOTAUR",
+    "GRIFFIN",
+    "KRAKEN"
+   ]
+  },
+  {
+   "name": "US cities",
+   "words": [
+    "PHOENIX",
+    "MEMPHIS",
+    "AUSTIN",
+    "DENVER"
+   ]
+  },
+  {
+   "name": "Constellations",
+   "words": [
+    "PEGASUS",
+    "HYDRA",
+    "ORION",
+    "DRACO"
+   ]
+  },
+  {
+   "name": "Elements named after mythical figures",
+   "words": [
+    "TITANIUM",
+    "PROMETHIUM",
+    "TANTALUM",
+    "THORIUM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Balearic Islands",
+   "words": [
+    "MAJORCA",
+    "MINORCA",
+    "IBIZA",
+    "FORMENTERA"
+   ]
+  },
+  {
+   "name": "Canary Islands",
+   "words": [
+    "TENERIFE",
+    "LANZAROTE",
+    "LA PALMA",
+    "GRAN CANARIA"
+   ]
+  },
+  {
+   "name": "Spanish dances",
+   "words": [
+    "FLAMENCO",
+    "PASO DOBLE",
+    "BOLERO",
+    "FANDANGO"
+   ]
+  },
+  {
+   "name": "Hidden islands",
+   "words": [
+    "CONCRETE",
+    "WARRANT",
+    "PASSIONATE",
+    "INCUBATE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Woodwind instruments",
+   "words": [
+    "OBOE",
+    "CLARINET",
+    "BASSOON",
+    "PICCOLO"
+   ]
+  },
+  {
+   "name": "Drinking glasses",
+   "words": [
+    "TUMBLER",
+    "GOBLET",
+    "SNIFTER",
+    "FLUTE"
+   ]
+  },
+  {
+   "name": "Darts terms",
+   "words": [
+    "OCHE",
+    "BULLSEYE",
+    "DOUBLE",
+    "TREBLE"
+   ]
+  },
+  {
+   "name": "Anagrams of instruments",
+   "words": [
+    "ABUT",
+    "STAIR",
+    "GROAN",
+    "RELY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Inventors",
+   "words": [
+    "EDISON",
+    "BELL",
+    "MARCONI",
+    "BAIRD"
+   ]
+  },
+  {
+   "name": "SI units named after people",
+   "words": [
+    "TESLA",
+    "WATT",
+    "OHM",
+    "NEWTON"
+   ]
+  },
+  {
+   "name": "Elements named after people",
+   "words": [
+    "CURIUM",
+    "FERMIUM",
+    "NOBELIUM",
+    "EINSTEINIUM"
+   ]
+  },
+  {
+   "name": "Elements named after places",
+   "words": [
+    "STRONTIUM",
+    "YTTERBIUM",
+    "POLONIUM",
+    "FRANCIUM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Car parts",
+   "words": [
+    "AXLE",
+    "RADIATOR",
+    "CHASSIS",
+    "SPARK PLUG"
+   ]
+  },
+  {
+   "name": "On a map",
+   "words": [
+    "SCALE",
+    "KEY",
+    "COMPASS",
+    "GRID"
+   ]
+  },
+  {
+   "name": "Nuts",
+   "words": [
+    "HAZELNUT",
+    "PISTACHIO",
+    "MACADAMIA",
+    "BRAZIL"
+   ]
+  },
+  {
+   "name": "Hidden body parts",
+   "words": [
+    "WHEEL",
+    "BROWSE",
+    "LEGEND",
+    "CHESTNUT"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Brass instruments",
+   "words": [
+    "TRUMPET",
+    "TROMBONE",
+    "TUBA",
+    "CORNET"
+   ]
+  },
+  {
+   "name": "Dog breeds",
+   "words": [
+    "BOXER",
+    "POODLE",
+    "BEAGLE",
+    "POINTER"
+   ]
+  },
+  {
+   "name": "Boxing punches",
+   "words": [
+    "JAB",
+    "HOOK",
+    "UPPERCUT",
+    "CROSS"
+   ]
+  },
+  {
+   "name": "Anagrams of fruits",
+   "words": [
+    "REAP",
+    "MILE",
+    "LUMP",
+    "PAGER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Journeys",
+   "words": [
+    "TREK",
+    "VOYAGE",
+    "EXPEDITION",
+    "PILGRIMAGE"
+   ]
+  },
+  {
+   "name": "Drool",
+   "words": [
+    "SLOBBER",
+    "DROOL",
+    "SLAVER",
+    "SALIVATE"
+   ]
+  },
+  {
+   "name": "Recover",
+   "words": [
+    "RALLY",
+    "RECUPERATE",
+    "BOUNCE BACK",
+    "REVIVE"
+   ]
+  },
+  {
+   "name": "Basketball terms",
+   "words": [
+    "DUNK",
+    "DRIBBLE",
+    "TRAVEL",
+    "REBOUND"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "New Seven Wonders",
+   "words": [
+    "PETRA",
+    "COLOSSEUM",
+    "TAJ MAHAL",
+    "MACHU PICCHU"
+   ]
+  },
+  {
+   "name": "Famous dams",
+   "words": [
+    "HOOVER",
+    "ASWAN",
+    "ITAIPU",
+    "THREE GORGES"
+   ]
+  },
+  {
+   "name": "Egyptian presidents",
+   "words": [
+    "SADAT",
+    "MUBARAK",
+    "MORSI",
+    "NAGUIB"
+   ]
+  },
+  {
+   "name": "Lakes made by dams",
+   "words": [
+    "MEAD",
+    "NASSER",
+    "VOLTA",
+    "KARIBA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Plums and their kin",
+   "words": [
+    "DAMSON",
+    "GREENGAGE",
+    "MIRABELLE",
+    "SLOE"
+   ]
+  },
+  {
+   "name": "RAF bombers of the Second World War",
+   "words": [
+    "LANCASTER",
+    "WELLINGTON",
+    "STIRLING",
+    "BLENHEIM"
+   ]
+  },
+  {
+   "name": "Biggest city in their province, but not the capital",
+   "words": [
+    "CALGARY",
+    "MONTREAL",
+    "VANCOUVER",
+    "SASKATOON"
+   ]
+  },
+  {
+   "name": "Canadian provincial capitals",
+   "words": [
+    "VICTORIA",
+    "REGINA",
+    "HALIFAX",
+    "TORONTO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Garden creepy-crawlies",
+   "words": [
+    "SLUG",
+    "SNAIL",
+    "WOODLOUSE",
+    "CENTIPEDE"
+   ]
+  },
+  {
+   "name": "Tennis terms",
+   "words": [
+    "ACE",
+    "RALLY",
+    "SMASH",
+    "LOB"
+   ]
+  },
+  {
+   "name": "Football positions",
+   "words": [
+    "STRIKER",
+    "WINGER",
+    "SWEEPER",
+    "DEFENDER"
+   ]
+  },
+  {
+   "name": "BOOK___",
+   "words": [
+    "WORM",
+    "KEEPER",
+    "LET",
+    "MAKER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "US rivers",
+   "words": [
+    "MISSOURI",
+    "ARKANSAS",
+    "RIO GRANDE",
+    "SNAKE"
+   ]
+  },
+  {
+   "name": "Large birds",
+   "words": [
+    "CONDOR",
+    "PELICAN",
+    "VULTURE",
+    "ALBATROSS"
+   ]
+  },
+  {
+   "name": "Dictionaries",
+   "words": [
+    "OXFORD",
+    "CHAMBERS",
+    "WEBSTER",
+    "CAMBRIDGE"
+   ]
+  },
+  {
+   "name": "The Apollo 11 Moon landing",
+   "words": [
+    "EAGLE",
+    "COLUMBIA",
+    "COLLINS",
+    "TRANQUILITY"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "19th-century ___ War",
+   "words": [
+    "CRIMEAN",
+    "BOER",
+    "OPIUM",
+    "ZULU"
+   ]
+  },
+  {
+   "name": "___ Years’ War",
+   "words": [
+    "HUNDRED",
+    "THIRTY",
+    "SEVEN",
+    "EIGHTY"
+   ]
+  },
+  {
+   "name": "Crimean War battles and sieges",
+   "words": [
+    "ALMA",
+    "BALACLAVA",
+    "INKERMAN",
+    "SEVASTOPOL"
+   ]
+  },
+  {
+   "name": "Wars named after odd things",
+   "words": [
+    "EAR",
+    "PIG",
+    "PASTRY",
+    "FOOTBALL"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Blemishes",
+   "words": [
+    "PIMPLE",
+    "ZIT",
+    "WART",
+    "BLACKHEAD"
+   ]
+  },
+  {
+   "name": "Light",
+   "words": [
+    "SHAFT",
+    "GLEAM",
+    "GLINT",
+    "FLASH"
+   ]
+  },
+  {
+   "name": "Caress",
+   "words": [
+    "PAT",
+    "PET",
+    "CUDDLE",
+    "NUZZLE"
+   ]
+  },
+  {
+   "name": "SUN___",
+   "words": [
+    "DIAL",
+    "STROKE",
+    "SPOT",
+    "BEAM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Empires",
+   "words": [
+    "ROMAN",
+    "MONGOL",
+    "INCA",
+    "KHMER"
+   ]
+  },
+  {
+   "name": "Tiger subspecies",
+   "words": [
+    "AMUR",
+    "SUMATRAN",
+    "SOUTH CHINA",
+    "INDOCHINESE"
+   ]
+  },
+  {
+   "name": "Twins",
+   "words": [
+    "IDENTICAL",
+    "FRATERNAL",
+    "CONJOINED",
+    "MIRROR"
+   ]
+  },
+  {
+   "name": "Cat breeds",
+   "words": [
+    "PERSIAN",
+    "BENGAL",
+    "ABYSSINIAN",
+    "SIAMESE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Overindulgences",
+   "words": [
+    "BENDER",
+    "BINGE",
+    "JAG",
+    "BLOWOUT"
+   ]
+  },
+  {
+   "name": "Fishing gear",
+   "words": [
+    "TRAWL",
+    "LURE",
+    "TACKLE",
+    "HARPOON"
+   ]
+  },
+  {
+   "name": "Pub drinks",
+   "words": [
+    "STOUT",
+    "LAGER",
+    "CIDER",
+    "PORTER"
+   ]
+  },
+  {
+   "name": "Rivers through capital cities",
+   "words": [
+    "SPREE",
+    "SEINE",
+    "LIFFEY",
+    "TIBER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "European microstates",
+   "words": [
+    "MONACO",
+    "ANDORRA",
+    "SAN MARINO",
+    "VATICAN"
+   ]
+  },
+  {
+   "name": "Atlantic island groups",
+   "words": [
+    "AZORES",
+    "MADEIRA",
+    "CANARIES",
+    "FAROES"
+   ]
+  },
+  {
+   "name": "Only one land neighbour",
+   "words": [
+    "PORTUGAL",
+    "DENMARK",
+    "IRELAND",
+    "LESOTHO"
+   ]
+  },
+  {
+   "name": "Reigning royal houses",
+   "words": [
+    "GRIMALDI",
+    "BERNADOTTE",
+    "WINDSOR",
+    "BOURBON"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fish",
+   "words": [
+    "MULLET",
+    "HADDOCK",
+    "PLAICE",
+    "HALIBUT"
+   ]
+  },
+  {
+   "name": "Hairstyles",
+   "words": [
+    "BEEHIVE",
+    "QUIFF",
+    "PERM",
+    "PIGTAIL"
+   ]
+  },
+  {
+   "name": "Breads",
+   "words": [
+    "BAP",
+    "BLOOMER",
+    "BAGEL",
+    "BUN"
+   ]
+  },
+  {
+   "name": "Male animals",
+   "words": [
+    "COB",
+    "DRAKE",
+    "BOAR",
+    "RAM"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Wild cats",
+   "words": [
+    "LEOPARD",
+    "CHEETAH",
+    "OCELOT",
+    "SERVAL"
+   ]
+  },
+  {
+   "name": "Winds",
+   "words": [
+    "MISTRAL",
+    "SIROCCO",
+    "ZEPHYR",
+    "MONSOON"
+   ]
+  },
+  {
+   "name": "Native American peoples",
+   "words": [
+    "CHEROKEE",
+    "NAVAJO",
+    "MOHAWK",
+    "HOPI"
+   ]
+  },
+  {
+   "name": "Helicopters",
+   "words": [
+    "APACHE",
+    "CHINOOK",
+    "LYNX",
+    "PUMA"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Wrapped in a tortilla",
+   "words": [
+    "TACO",
+    "BURRITO",
+    "ENCHILADA",
+    "QUESADILLA"
+   ]
+  },
+  {
+   "name": "Latin American dances",
+   "words": [
+    "MAMBO",
+    "MERENGUE",
+    "BACHATA",
+    "CHA-CHA"
+   ]
+  },
+  {
+   "name": "Burrowing animals",
+   "words": [
+    "BADGER",
+    "RABBIT",
+    "MEERKAT",
+    "AARDVARK"
+   ]
+  },
+  {
+   "name": "Mexican sauces and dips",
+   "words": [
+    "SALSA",
+    "MOLE",
+    "GUACAMOLE",
+    "QUESO"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Mediterranean islands",
+   "words": [
+    "CORSICA",
+    "SARDINIA",
+    "SICILY",
+    "CRETE"
+   ]
+  },
+  {
+   "name": "Italian regions",
+   "words": [
+    "TUSCANY",
+    "UMBRIA",
+    "LAZIO",
+    "PUGLIA"
+   ]
+  },
+  {
+   "name": "Islands of exile or prison",
+   "words": [
+    "ALCATRAZ",
+    "ROBBEN",
+    "ELBA",
+    "ST HELENA"
+   ]
+  },
+  {
+   "name": "Anagrams of capital cities",
+   "words": [
+    "MOLE",
+    "MEAL",
+    "ANTHER",
+    "MAUSER"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Shapes",
+   "words": [
+    "HEXAGON",
+    "OCTAGON",
+    "RHOMBUS",
+    "TRAPEZIUM"
+   ]
+  },
+  {
+   "name": "Flightless birds",
+   "words": [
+    "EMU",
+    "OSTRICH",
+    "RHEA",
+    "KIWI"
+   ]
+  },
+  {
+   "name": "Tropical fruits",
+   "words": [
+    "MANGO",
+    "LYCHEE",
+    "GUAVA",
+    "PAPAYA"
+   ]
+  },
+  {
+   "name": "English Test cricket grounds",
+   "words": [
+    "OVAL",
+    "HEADINGLEY",
+    "EDGBASTON",
+    "TRENT BRIDGE"
+   ]
+  }
+ ],
+ [
+  {
+   "name": "Fashion",
+   "words": [
+    "VOGUE",
+    "TREND",
+    "FAD",
+    "CRAZE"
+   ]
+  },
+  {
+   "name": "Ungenerous",
+   "words": [
+    "TIGHT",
+    "MISERLY",
+    "CHEAP",
+    "PARSIMONIOUS"
+   ]
+  },
+  {
+   "name": "Things you cook on",
+   "words": [
+    "HOB",
+    "GRILL",
+    "GRIDDLE",
+    "BARBECUE"
+   ]
+  },
+  {
+   "name": "Statistics terms",
+   "words": [
+    "MEAN",
+    "MEDIAN",
+    "MODE",
+    "RANGE"
+   ]
+  }
+ ]
+]

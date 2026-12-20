@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily puzzles about history, geography, science and words.">
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/leaderboards/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Leaderboards · Inkling">
+<meta property="og:description" content="Daily puzzles about history, geography, science and words.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Leaderboards · Inkling</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script>
+(async () => {
+  const A = window.Inkling; A.header(null);
+  const page = document.getElementById("page");
+  const q = new URLSearchParams(location.search);
+  let game = A.game(q.get("game")) ? q.get("game") : A.GAMES[0].slug;
+  let day = q.get("when") === "yesterday" ? A.today - 1 : A.today;
+  const go = () => history.replaceState(null, "", `?game=${game}${day < A.today ? "&when=yesterday" : ""}`);
+
+  async function render() {
+    const g = A.game(game), when = day === A.today ? "today" : "yesterday";
+    page.innerHTML = `<h1>Leaderboards</h1><p class="sub">Every game’s top scores for each daily puzzle. Archive plays don’t count.</p>
+      <div class="seg" role="tablist" style="max-width:320px"><button role="tab" data-d="0" aria-selected="${day === A.today}">Today</button><button role="tab" data-d="1" aria-selected="${day < A.today}">Yesterday</button></div>
+      <nav class="gchips" aria-label="Choose a game">${A.GAMES.map(x => `<a href="?game=${x.slug}" data-g="${x.slug}"${x.slug === game ? ' aria-current="true"' : ""}>${A.badge(x.slug)}${A.esc(x.name)}</a>`).join("")}</nav>
+      <div class="boards"><section class="board" aria-live="polite"><h2>${A.esc(g.name)}, No. ${day}</h2><div id="main"><p class="note" style="text-align:left">Loading…</p></div></section>
+      <aside><section class="board"><h2>Most solved ${when}</h2><div id="solvers"></div></section><section class="board"><h2>Longest streaks going</h2><div id="streaks"></div></section></aside></div>`;
+    page.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { day = b.dataset.d === "1" ? A.today - 1 : A.today; go(); render(); });
+    page.querySelectorAll("[data-g]").forEach(a => a.onclick = e => { e.preventDefault(); game = a.dataset.g; go(); render(); });
+    const cur = page.querySelector('.gchips [aria-current]'); if (cur) cur.scrollIntoView({block: "nearest", inline: "center"});
+
+    const main = page.querySelector("#main"), sol = page.querySelector("#solvers"), str = page.querySelector("#streaks");
+    if (!A.cloud) {
+      main.innerHTML = `<div class="empty"><h3>Leaderboards switch on with accounts</h3><p>This copy of Inkling doesn’t have accounts connected yet, so there’s no one to rank against. Your own bests are below.</p></div>${bests()}`;
+      sol.innerHTML = str.innerHTML = `<p class="note" style="text-align:left">Appears once players can log in.</p>`;
+      return;
+    }
+    const me = A.profile && A.profile.username;
+    const [rows, mine, solvers, streaks] = await Promise.all([A.lb.board(game, day, 50), A.lb.myRank(game, day), A.lb.solvers(day), A.lb.streaks(A.today)]);
+    const mineRow = mine ? `<p class="note" style="text-align:left;margin:0 0 10px">You placed <b>${A.ordinal(mine.rank)}</b> of ${A.num(mine.total)}${mine.score != null ? ` with ${A.num(mine.score)}` : ""}.</p>` : A.user ? "" : `<p class="note" style="text-align:left;margin:0 0 10px"><a href="../account/index.html">Log in</a> to get on the board.</p>`;
+    main.innerHTML = rows == null ? `<div class="empty"><h3>Couldn’t load the leaderboard</h3><p>Check your connection and refresh the page.</p></div>`
+      : !rows.length ? `${mineRow}<div class="empty"><h3>No scores yet</h3><p>${day === A.today ? `Be the first: <a href="${A.url(game)}">play ${A.esc(g.name)}</a>.` : "Nobody with an account played this one."}</p></div>`
+      : `${mineRow}<table class="lb">${rows.map((r, i) => `<tr class="${r.username === me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${A.esc(r.username)}</td><td>${r.score == null ? (r.won ? "Solved" : "–") : A.num(r.score)}</td></tr>`).join("")}</table>`;
+    sol.innerHTML = solvers && solvers.length ? `<table class="lb">${solvers.slice(0, 10).map((r, i) => `<tr class="${r.username === me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${A.esc(r.username)}</td><td>${r.solved} of ${r.played}</td></tr>`).join("")}</table>` : `<p class="note" style="text-align:left">No one yet.</p>`;
+    str.innerHTML = streaks && streaks.length ? `<table class="lb">${streaks.slice(0, 10).map((r, i) => { const gg = A.game(r.game); return `<tr class="${r.username === me ? "me" : ""}"><td class="rk">${i + 1}</td><td>${A.esc(r.username)} <span class="note">${gg ? A.esc(gg.name) : ""}</span></td><td>${r.streak} day${r.streak === 1 ? "" : "s"}</td></tr>`; }).join("")}</table>` : `<p class="note" style="text-align:left">No streaks yet.</p>`;
+  }
+  function bests() {
+    const rows = A.GAMES.map(g => [g, A.stats(g.slug)]).filter(([, s]) => s.played);
+    if (!rows.length) return `<p class="note" style="text-align:left">Play a game and your best scores will show up here.</p>`;
+    return `<table class="lb">${rows.map(([g, s]) => `<tr><td style="width:42px">${A.badge(g.slug, "xs")}</td><td>${A.esc(g.name)}</td><td>${s.best != null ? A.num(s.best) : s.wins + " won"}</td></tr>`).join("")}</table>`;
+  }
+  await A.ready; render(); A.on("auth", render);
+})();
+</script>
+</body>
+</html>

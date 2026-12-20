@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Inkling: daily puzzles for curious minds">
+<meta property="og:description" content="Short daily puzzles about history, geography, science and words. New every midnight, free to play.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Inkling: daily puzzles for curious minds</title>
+<meta name="description" content="Short daily puzzles about history, geography, science and words. New every midnight, free to play.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<main class="home">
+  <section class="today-h">
+    <div>
+      <h1 id="date"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="quick"><a class="btn small" href="stats/index.html">Your stats</a><a class="btn small" href="leaderboards/index.html">Leaderboards</a><a class="btn small" href="archive/index.html">Past puzzles</a></div>
+    </div>
+    <div class="ledger" aria-label="Today’s progress">
+      <div class="dots" id="dots"></div>
+      <span class="lbl" id="count"></span>
+      <button class="btn small" id="shareday" hidden>Share your day</button>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="four-h">
+    <div class="sec-h"><h2 id="four-h">Today’s four</h2><p>One each from history, geography, science, and words and logic. A new four every day.</p></div>
+    <div class="four" id="four"></div>
+  </section>
+
+  <div id="subjects"></div>
+
+  <section class="join" id="join" hidden>
+    <div><h2>Keep your streaks on every device.</h2><p>A free account saves your results, follows you from phone to laptop, and puts your score on each day’s leaderboard.</p></div>
+    <div><a class="btn" href="account/index.html#create">Create a free account</a><a class="alt" href="account/index.html">Log in</a></div>
+  </section>
+
+  <footer class="foot">
+    <span class="mark">Inkling</span>
+    <a href="stats/index.html">Your stats</a>
+    <a href="leaderboards/index.html">Leaderboards</a>
+    <a href="archive/index.html">Past puzzles</a>
+    <a href="about/index.html">About and data sources</a>
+    <a href="account/index.html">Account</a>
+    <span>© <span id="yr"></span></span>
+  </footer>
+</main>
+<script>
+(() => {
+  const A = window.Inkling;
+  A.header(null, {home: true});
+  const now = new Date();
+  document.getElementById("date").textContent = now.toLocaleDateString("en-US", {weekday: "long", month: "long", day: "numeric"});
+  document.getElementById("yr").textContent = now.getFullYear();
+
+  // what a game's slot should say: Play, Continue, or how today went
+  const act = (g, big) => {
+    const s = A.stats(g.slug), t = s.today;
+    const streak = s.streak > 1 ? `<span class="streakn">${s.streak}-day streak</span>` : "";
+    if (t) return `<span class="state"><i></i>${t.won ? "Solved" : "Played"}${t.score != null ? ", " + A.num(t.score) : ""}</span>${big ? streak : ""}`;
+    const label = A.loadState(g.slug) ? "Continue" : "Play";
+    return `<span class="btn primary play">${label}</span>${big ? streak : ""}`;
+  };
+  const big = g => `<a class="big" href="${A.url(g.slug)}" style="--c:${g.color}"><div class="art">${A.icon(g.slug)}</div><div class="txt"><h3>${A.esc(g.name)}</h3><p>${A.esc(g.tag)}</p><div class="act">${act(g, true)}</div></div></a>`;
+  const item = g => `<a class="item" href="${A.url(g.slug)}">${A.badge(g.slug)}<div><h3>${A.esc(g.name)}</h3><p>${A.esc(g.tag)}</p></div><div>${act(g, false)}</div></a>`;
+
+  function render() {
+    const r = A.rng("set:" + A.day());
+    const four = A.SUBJECTS.map(s => A.shuffle(A.GAMES.filter(g => g.subject === s.id), r)[0]);
+    document.getElementById("four").innerHTML = four.map(big).join("");
+
+    const played = A.GAMES.filter(g => A.stats(g.slug).today);
+    document.getElementById("dots").innerHTML = A.GAMES.map(g => { const on = !!A.stats(g.slug).today; return `<a class="dot${on ? " on" : ""}" style="--c:${g.color}" href="${A.url(g.slug)}" title="${A.esc(g.name)}${on ? " (played)" : ""}">${A.icon(g.slug)}</a>`; }).join("");
+    const n = played.length, fourDone = four.filter(g => A.stats(g.slug).today).length;
+    const streak = A.dayStreak();
+    document.getElementById("count").textContent = (n === A.GAMES.length ? "Every game played today" : `${n} of ${A.GAMES.length} played today`) + (streak > 1 ? `, ${streak} days in a row` : "");
+    const sd = document.getElementById("shareday"); sd.hidden = !n; sd.onclick = () => A.share(A.dayShare(), sd);
+
+    const best = A.GAMES.map(g => [g, A.stats(g.slug).streak]).sort((a, b) => b[1] - a[1])[0];
+    document.getElementById("sub").textContent =
+      fourDone === 4 ? "You’ve finished today’s four. Share your day, or keep going below." :
+      best && best[1] > 1 ? `Puzzle No. ${A.day()}. Your longest run going is ${best[1]} days of ${best[0].name}.` :
+      `Puzzle No. ${A.day()}. Short daily puzzles about history, geography, science and words, new at midnight.`;
+
+    document.getElementById("subjects").innerHTML = A.SUBJECTS.map(s => `<section class="sec"><div class="sec-h"><h2>${s.name}</h2><p>${s.blurb}</p></div><div class="list">${A.GAMES.filter(g => g.subject === s.id).map(item).join("")}</div></section>`).join("");
+    document.getElementById("join").hidden = !!A.user;
+  }
+  render();
+  A.on("auth", render); A.on("sync", render);
+  window.addEventListener("pageshow", render);
+})();
+</script>
+</body>
+</html>

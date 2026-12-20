@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the famous figure as the clues sharpen. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/whos-who/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Who’s Who · Inkling">
+<meta property="og:description" content="Name the famous figure as the clues sharpen. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Who’s Who · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.alm-game.ww{height:calc(100vh - 57px);height:calc(100dvh - 57px);max-height:920px;padding:12px 14px 14px;gap:10px;overflow:hidden}
+.ww .meta-line{align-items:center;flex:none}
+.ww .pips{display:flex;gap:4px}
+.ww .pips i{width:12px;height:12px;border-radius:2px;border:1.5px solid var(--line);display:block}
+.ww .pips i.used{background:var(--ink);border-color:var(--ink)}
+.ww .pips i.skip{background:var(--line);border-color:var(--line)}
+.ww .pips i.win{background:var(--good);border-color:var(--good)}
+.ww .pips i.now{border-color:var(--ink)}
+.ww-map{flex:none;aspect-ratio:2/1;max-height:34vh;border:1px solid var(--line)}
+.ww-map svg{width:100%;height:100%}
+.ww-map .land{stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .5s}
+.ww-map .land.cont{fill:color-mix(in srgb,var(--game) 40%,#d9d6cc)}
+:root[data-theme="dark"] .ww-map .land.cont{fill:color-mix(in srgb,var(--game) 35%,#4a4a4e)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ww-map .land.cont{fill:color-mix(in srgb,var(--game) 35%,#4a4a4e)}}
+.ww-map .land.hit{fill:var(--game);stroke:var(--ink);stroke-width:1}
+.ww-map .gdot{fill:var(--bg);stroke:var(--muted);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.ww-map .pin{fill:var(--ink);stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}
+.ww-map .ring{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;opacity:.6}
+.ww-map .mnote{position:absolute;left:8px;bottom:6px;font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);padding:2px 6px;border-radius:3px}
+.ww-map .mnote:empty{display:none}
+.feed{position:relative;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px 1px 4px;scroll-behavior:smooth;overscroll-behavior:contain}
+.clue{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:6px;padding:6px 12px 7px 9px;background:var(--bg)}
+.clue .n{width:24px;height:24px;border-radius:50%;background:var(--game);color:#121212;font-family:var(--display);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.clue .k{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.clue .t{display:block;font-family:var(--display);font-size:17px;font-weight:600;line-height:1.2;margin-top:1px}
+.clue .t small{display:inline-block;margin-left:4px;font-family:var(--body);font-size:13px;white-space:nowrap;font-weight:500;color:var(--muted)}
+.clue.latest{border-color:var(--ink)}
+.clue.ghost{border-style:dashed;padding-top:5px;padding-bottom:5px;align-items:center}
+.clue.ghost .n{background:none;border:1.5px solid var(--line);color:var(--muted);font-size:13px}
+.clue.ghost .k{font-size:13px}
+.clue.ghost.more .k{font-weight:500}
+.clue.hc .n{background:var(--ink);color:var(--bg)}
+.clue.hc .n svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shape{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:4px}
+.shape .w{display:inline-flex;gap:2px;align-items:flex-end}
+.shape i{font-style:normal;width:15px;height:20px;border-bottom:2px solid var(--ink);display:inline-flex;align-items:flex-end;justify-content:center;font-family:var(--display);font-weight:700;font-size:16px;line-height:1}
+.shape i.o{border-bottom-color:var(--line)}
+.shape i.p{width:auto;border:0;padding:0 1px;font-weight:600}
+.clue.in{animation:clueIn .45s ease-out}
+@keyframes clueIn{0%{opacity:0;transform:perspective(500px) rotateX(-70deg);transform-origin:top}100%{opacity:1;transform:none}}
+.sect{font-size:13px;font-weight:600;color:var(--muted);margin:8px 0 0;display:flex;align-items:center;gap:8px}
+.sect:after{content:"";flex:1;border-top:1px solid var(--line)}
+.gr{position:relative;border-top:1px solid var(--line);padding:7px 0 4px}
+.gr:first-of-type{border-top:0}
+.gr .who{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:15px;margin-bottom:5px}
+.gr .who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.gr .who small{color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+.gr .who .x{color:var(--bad);font-weight:800}
+.gr .who .ok{color:var(--good);font-weight:800}
+.gr.skipped .who{color:var(--muted);font-weight:600;margin:0}
+.tiles{display:grid;grid-template-columns:1.1fr 1fr .95fr 1.2fr;gap:5px}
+.tl.d .v{white-space:nowrap}
+.tl{position:relative;border-radius:4px;padding:4px 5px 5px;background:var(--soft);border-left:4px solid var(--line);min-width:0}
+.tl .l{display:block;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .v{display:block;font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:break-word}
+.tl.good{border-left-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--bg))}
+.tl.near{border-left-color:var(--near);background:color-mix(in srgb,var(--near) 20%,var(--bg))}
+.tl.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,var(--bg))}
+.tl.flip{animation:tflip .42s ease-out both}
+@keyframes tflip{0%{transform:rotateX(90deg)}100%{transform:none}}
+.answer{background:var(--game);color:#121212;border-radius:6px;padding:12px 14px;text-align:center}
+.answer .k{font-size:13px;font-weight:600}
+.answer h2{font-size:28px;margin:2px 0 4px}
+.answer p{margin:0;font-size:14px;font-weight:500}
+.answer.in{animation:pop .3s}
+.bar[hidden],.endbar[hidden]{display:none!important}
+.bar{flex:none;display:flex;gap:8px;align-items:stretch;position:relative}
+.qwrap{flex:1;position:relative;min-width:0}
+.qwrap .field{padding:11px 12px;font-size:17px}
+.qwrap .suggest{position:absolute;left:0;right:0;bottom:calc(100% + 4px);margin:0;z-index:20}
+.qwrap .suggest li{flex-direction:column;gap:0;padding:6px 12px;line-height:1.25}
+.qwrap .suggest li span{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qwrap .suggest li small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qwrap .suggest li.none{cursor:default;color:var(--muted)}
+.bar .btn{padding:0 16px;flex:none}
+.endbar{flex:none;display:flex;gap:8px;justify-content:center}
+.endbar .btn{flex:1;max-width:220px}
+.wrec{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);font-size:14px}
+.wrec li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.wrec .sq{width:18px;height:18px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.wrec .sq.g{background:var(--good);color:#fff}.wrec .sq.n{background:var(--near);color:#121212}.wrec .sq.b{background:var(--ink);color:var(--bg)}.wrec .sq.s{background:var(--line);color:var(--ink)}
+.wrec b{font-weight:600}
+.wrec small{color:var(--muted);font-size:13px;white-space:nowrap}
+.ex-tiles{grid-template-columns:1fr 1fr;max-width:300px;margin:6px 0 12px}
+@media (min-width:600px){.alm-game.ww{padding-top:18px}.clue .t{font-size:19px}.clue{padding:8px 12px 9px 9px}}
+@media (max-height:640px){.ww-map{max-height:26vh}}
+</style>
+</head>
+<body data-game="whos-who">
+<main class="alm-game ww" id="game">
+  <div class="meta-line"><span id="mode">Loading…</span><span class="pips" id="pips" role="img" aria-label="Guesses"></span></div>
+  <div class="map-wrap ww-map" id="map" aria-hidden="true"><span class="mnote" id="mnote"></span></div>
+  <div class="feed" id="feed" aria-live="polite"></div>
+  <form class="bar" id="bar" autocomplete="off">
+    <div class="qwrap">
+      <label for="q" class="sr">Guess a famous person</label>
+      <input id="q" class="field" type="text" placeholder="Who is it? Type a name" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" spellcheck="false" autocapitalize="words" disabled>
+      <ul class="suggest" id="sug" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <button class="btn" type="button" id="skip" disabled>Skip</button>
+  </form>
+  <div class="endbar" id="end" hidden></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "whos-who", MAX = 6, POINTS = [100, 80, 60, 40, 25, 10];
+const $ = id => document.getElementById(id);
+const feed = $("feed"), q = $("q"), sug = $("sug"), skipBtn = $("skip"), bar = $("bar"), endBar = $("end"), mapEl = $("map");
+
+A.statsOpts[SLUG] = {buckets: ["1","2","3","4","5","6","X"], bucketLabel: k => k, distTitle: "Guess distribution", scoreUnit: "pts", showScore: true};
+A.help(SLUG, `<p>Name the day’s famous historical figure. You get six clues, from vague to specific, and six guesses.</p>
+<ul><li>Type a name and pick it from the list. Every wrong guess (or a skip) reveals the next clue.</li>
+<li>The map zooms to the continent at clue 3, lights up the birth country at clue 4 and drops a pin on the birthplace at clue 6.</li></ul>
+<p>Each wrong guess is compared with the answer:</p>
+<div class="tiles ex-tiles"><div class="tl near"><span class="l">Answer born</span><span class="v">25 yrs later</span></div><div class="tl bad"><span class="l">Job</span><span class="v">Writer ✗</span></div><div class="tl good"><span class="l">Continent</span><span class="v">Europe ✓</span></div><div class="tl bad"><span class="l">Distance</span><span class="v">1,240 km ↗</span></div></div>
+<p>Here the answer was born 25 years after your guess, was not a writer, was also born in Europe, and was born 1,240 km to the north-east of your guess’s birthplace.</p>
+<p><b>Score:</b> 100 points on the first guess, then 80, 60, 40, 25 and 10. A new person every day, plus unlimited Practice.</p>
+<p><b>Hint:</b> the lightbulb shows the shape of the name, with the first letter of each word and a space for every other letter (like <b>M _ _ _ _   C _ _ _ _</b>). It halves your points, once per puzzle.</p>`);
+
+/* ---------- data helpers ---------- */
+const SKIP_NAMES = new Set(["Adolf Hitler","Joseph Stalin","Vladimir Lenin","Benito Mussolini","Mao Zedong","Saddam Hussein","Kim Il-sung","Kim Jong-il","Francisco Franco","Nicolae Ceaușescu","Josip Broz Tito","Fidel Castro","Pol Pot","Idi Amin","Augusto Pinochet","Enver Hoxha","Muammar Gaddafi","Osama bin Laden",
+  "Augustine of Hippo","Thomas Aquinas","Umar","Pontius Pilate","Franz Kafka","Attila","Spartacus","Charlemagne","Ptolemy","Huang Xianfan","Pocahontas"]);
+const SKIP_OCC = new Set(["Religious figure","Extremist","Mafioso","Companion","Inspiration","Pirate"]);
+/* a few birthplaces in the source are cut short or named after the person themselves */
+const PLACE_FIX = {"Abraham Lincoln": "near Hodgenville, Kentucky", "René Descartes": "La Haye en Touraine", "Virgil": "Andes, near Mantua"};
+const MANUAL_CONT = {"Kosovo":"Europe","Martinique":"North America","Guadeloupe":"North America","U.S. Virgin Islands":"North America","Bermuda":"North America","Isle of Man":"Europe","Réunion":"Africa","Myanmar (Burma)":"Asia","Democratic Republic of the Congo":"Africa","Turkey":"Asia"};
+const MANUAL_ISO = {"Myanmar (Burma)":"104","Democratic Republic of the Congo":"180","Turkey":"792","Kosovo":"-99"};
+const OCC_LABEL = {"Ruler":"Ruler or statesman","Nobleman":"Noble","Martial arts":"Martial artist","Public worker":"Public servant"};
+const CONT_BOX = {"Europe":[[-25,35],[45,71]],"Asia":[[26,-8],[146,60]],"Africa":[[-18,-35],[52,37]],"North America":[[-168,8],[-52,72]],"South America":[[-82,-55],[-34,12]],"Oceania":[[112,-47],[180,-2]]};
+
+let people = [], cIdx = {}, world = null, pool = [], search = [];
+const occLabel = o => OCC_LABEL[o] || o;
+const countryOf = p => A.findCountry(cIdx, p.country) || null;
+const regionCont = c => c.region === "Americas" ? (c.sub === "South America" ? "South America" : "North America") : c.region;
+/* Russia and Turkey span two continents: east of the Urals is Asia, Thrace (west of the Bosphorus) is Europe */
+const continentOf = p => { const c = countryOf(p);
+  if (c && c.code === "RUS") return p.lng > 60 ? "Asia" : "Europe";
+  if (c && c.code === "TUR") return p.lng < 29 && p.lat > 40.5 ? "Europe" : "Asia";
+  if (c) return regionCont(c); return MANUAL_CONT[p.country] || null; };
+const isoOf = p => { const c = countryOf(p); return c ? c.num : (MANUAL_ISO[p.country] || null); };
+const placeOf = p => { if (PLACE_FIX[p.n]) return PLACE_FIX[p.n]; const s = String(p.place || ""); if (s.length < 34) return s; const c = s.lastIndexOf(","); return c > 0 ? s.slice(0, c) : s.replace(/\s+\S*$/, ""); };
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th","st","nd","rd"][n % 10] || "th");
+const ageOf = p => p.d - p.b - (p.b < 0 && p.d > 0 ? 1 : 0);
+const centuryOf = b => b >= 1000 ? `the ${Math.floor(b / 100) * 100}s` : b > 0 ? `the ${ord(Math.ceil(b / 100))} century` : `the ${ord(Math.ceil(-b / 100))} century BCE`;
+const theName = n => /^(United |Netherlands|Philippines|Czech Republic|Central African|Dominican Republic|Bahamas|Gambia|Maldives|Democratic Republic|Comoros|Solomon|Marshall|U\.S\.)/.test(n) ? "the " + n : n;
+const PARTICLES = new Set(["of","the","da","de","di","del","della","van","von","der","den","du","la","le","ibn","bin","al","y"]);
+const initials = n => n.replace(/,/g, "").split(/\s+/).filter(Boolean).map(w => /^[IVXLC]+$/.test(w) ? w : w.split("-").map(s => PARTICLES.has(s) ? s : s[0] + ".").join("-")).join(" ");
+const nameWords = n => n.replace(/,/g, "").split(/\s+/).filter(Boolean);
+/* the hint: each word's first letter and a blank for every other letter; particles and regnal numbers are shown whole */
+function shapeHTML(n) {
+  return `<span class="shape" aria-hidden="true">` + nameWords(n).map(w => {
+    if (PARTICLES.has(w) || /^[IVXLC]+$/.test(w)) return `<span class="w"><i class="p">${A.esc(w)}</i></span>`;
+    const cs = [...w]; return `<span class="w">${cs.map((ch, j) => !/\p{L}/u.test(ch) ? `<i class="p">${A.esc(ch)}</i>` : j === 0 || cs[j - 1] === "-" ? `<i>${A.esc(ch)}</i>` : `<i class="o"></i>`).join("")}</span>`;
+  }).join("") + `</span>`;
+}
+const shapeText = n => nameWords(n).map(w => PARTICLES.has(w) || /^[IVXLC]+$/.test(w) ? w : `${w[0]} and ${[...w].filter(ch => /\p{L}/u.test(ch)).length - 1} more letters`).join(", then ");
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>';
+
+function clues(p) {
+  const age = ageOf(p), life = age >= 70 ? `Lived to old age (about ${age})` : age < 40 ? `Died young (about ${age})` : `Died at about ${age}`;
+  const w = nameWords(p.n), ini = w.length === 1 ? `Known by a single name starting with ${p.n[0]}` : `Initials ${initials(p.n)}`;
+  const cn = theName(p.country);
+  return [
+    {k: "Era", t: `Born in ${centuryOf(p.b)}`, s: life},
+    {k: "Occupation", t: occLabel(p.occ)},
+    {k: "Continent", t: `Born in ${continentOf(p)}`},
+    {k: "Country", t: `Born in ${p.b < 1945 ? "what is now " : ""}${cn}`},
+    {k: "Lifespan", t: A.span(p.b, p.d)},
+    {k: "Birthplace", t: placeOf(p), s: ini}
+  ];
+}
+
+/* ---------- game state ---------- */
+let st = null;          // {guesses:[index|-1], done, won}
+let ans = null, ansIdx = -1, practice = false, finishedOnce = false;
+let sel = -1, sugItems = [];
+
+function dailyIndex() { const order = A.shuffle(pool, A.rng("whos-who:order:v1")); return order[(A.day() - 1 + order.length * 1000) % order.length]; }
+
+function start(isPractice, restore) {
+  practice = isPractice;
+  ansIdx = practice ? A.pick(pool.filter(i => i !== ansIdx)) : dailyIndex();
+  ans = people[ansIdx];
+  st = restore || {guesses: [], done: false, won: false};
+  finishedOnce = false;
+  $("mode").textContent = practice ? "Practice" : `No. ${A.day()}`;
+  feed.innerHTML = ""; feed.scrollTop = 0;
+  bar.hidden = false; endBar.hidden = true; q.value = ""; closeSug();
+  q.disabled = st.done; skipBtn.disabled = st.done;
+  renderAll(false);
+  if (st.done) showEnd(false);
+  else if (matchMedia("(pointer:fine)").matches) q.focus({preventScroll: true});
+}
+
+function cluesShown() { return st.done ? MAX : Math.min(MAX, st.guesses.length + 1); }
+
+function save() { if (!practice) A.saveState(SLUG, st); }
+
+/* ---------- rendering ---------- */
+function clueEl(c, i, latest, anim) {
+  const d = A.el(`<div class="clue${latest ? " latest" : ""}${anim ? " in" : ""}"><span class="n" aria-hidden="true">${i + 1}</span><div><span class="k"><span class="sr">Clue ${i + 1}: </span>${A.esc(c.k)}</span><span class="t">${A.esc(c.t)}${c.s ? ` <small>${A.esc(c.s)}</small>` : ""}</span></div></div>`);
+  return d;
+}
+function compare(g) {
+  const dy = ans.b - g.b, ca = continentOf(ans), cg = continentOf(g);
+  const km = A.km(g, ans), deg = A.bearing(g, ans);
+  return {
+    year: {cls: dy === 0 ? "good" : Math.abs(dy) <= 50 ? "near" : "bad", l: "Answer born", v: dy === 0 ? "Same year" : A.num(Math.abs(dy)) + (Math.abs(dy) === 1 ? " yr " : " yrs ") + (dy > 0 ? "later" : "earlier"),
+      sr: dy === 0 ? "born the same year" : `the answer was born ${A.num(Math.abs(dy))} years ${dy > 0 ? "later" : "earlier"}`},
+    occ: {cls: g.occ === ans.occ ? "good" : "bad", l: "Job", v: occLabel(g.occ) + (g.occ === ans.occ ? " ✓" : " ✗"), sr: g.occ === ans.occ ? "same occupation" : "different occupation"},
+    cont: {cls: cg && cg === ca ? "good" : "bad", l: "Continent", v: (cg || "Unknown") + (cg && cg === ca ? " ✓" : " ✗"), sr: cg && cg === ca ? "same continent" : "different continent"},
+    dist: {cls: km < 1 ? "good" : km <= 500 ? "near" : "bad", l: "Distance", v: km < 1 ? "Same place" : A.num(km) + " km " + A.arrow(deg), sr: km < 1 ? "born in the same place" : `born ${A.num(km)} kilometres away, direction ${A.arrow(deg)}`},
+    warm: (g.occ === ans.occ) + (cg && cg === ca) + (Math.abs(dy) <= 50) >= 2
+  };
+}
+function guessEl(gi, n, anim) {
+  if (gi < 0) return A.el(`<div class="gr skipped"><div class="who">${n}. Skipped</div></div>`);
+  const g = people[gi], hit = gi === ansIdx;
+  const head = `<div class="who"><span class="${hit ? "ok" : "x"}" aria-hidden="true">${hit ? "✓" : "✗"}</span><b>${n}. ${A.esc(g.n)}</b><small>${A.esc(A.span(g.b, g.d))}</small><span class="sr">${hit ? "correct" : "wrong"}</span></div>`;
+  if (hit) return A.el(`<div class="gr">${head}</div>`);
+  const c = compare(g);
+  const tiles = ["year", "occ", "cont", "dist"].map((k, j) => `<div class="tl ${c[k].cls}${k === "dist" ? " d" : ""}${anim ? " flip" : ""}" style="${anim ? `animation-delay:${j * 110}ms` : ""}"><span class="l" aria-hidden="true">${A.esc(c[k].l)}</span><span class="v" aria-hidden="true">${A.esc(c[k].v)}</span><span class="sr">${A.esc(c[k].sr)}</span></div>`).join("");
+  return A.el(`<div class="gr">${head}<div class="tiles">${tiles}</div></div>`);
+}
+function answerEl(anim) {
+  const p = ans, place = placeOf(p);
+  return A.el(`<div class="answer${anim ? " in" : ""}"><div class="k">${st.won ? "You found" : "It was"}</div><h2>${A.esc(p.n)}</h2><p>${A.esc(occLabel(p.occ))}, ${A.esc(A.span(p.b, p.d))}</p><p>Born in ${A.esc(place ? place + ", " : "")}${A.esc(p.country)}</p></div>`);
+}
+function renderPips() {
+  const P = $("pips"); P.innerHTML = "";
+  for (let i = 0; i < MAX; i++) {
+    const g = st.guesses[i]; const e = document.createElement("i");
+    if (g === undefined) { if (i === st.guesses.length && !st.done) e.className = "now"; }
+    else e.className = g === ansIdx ? "win" : g < 0 ? "skip" : "used";
+    P.appendChild(e);
+  }
+  P.setAttribute("aria-label", `${st.guesses.length} of ${MAX} guesses used`);
+}
+function renderAll(animLatest) {
+  feed.innerHTML = "";
+  const cs = clues(ans), n = cluesShown();
+  if (st.done) feed.appendChild(answerEl(animLatest));
+  let latestClue = null;
+  for (let i = 0; i < n; i++) { const e = clueEl(cs[i], i, !st.done && i === n - 1, animLatest && !st.done && i === n - 1); feed.appendChild(e); latestClue = e; }
+  if (st.hint && !st.done) { const h = A.el(`<div class="clue hc${hintAnim ? " in" : ""}"><span class="n" aria-hidden="true">${BULB}</span><div><span class="k">Hint: the name</span><span class="sr">${A.esc(shapeText(ans.n))}</span>${shapeHTML(ans.n)}</div></div>`); feed.appendChild(h); if (hintAnim) latestClue = h; hintAnim = false; }
+  /* before the first guess every locked clue gets its own row (it shows what is coming); after that they fold into one
+     line so the clues already revealed and the guess feedback stay in view on a phone */
+  if (!st.done && n < MAX && st.guesses.length) feed.appendChild(A.el(`<div class="clue ghost more" aria-hidden="true"><span class="n">${n + 1}</span><span class="k">Still to come: ${cs.slice(n).map(c => A.esc(c.k)).join(", ")}</span></div>`));
+  else for (let i = n; i < MAX; i++) feed.appendChild(A.el(`<div class="clue ghost" aria-hidden="true"><span class="n">${i + 1}</span><span class="k">${A.esc(cs[i].k)}</span></div>`));
+  let newest = null;
+  if (st.guesses.length) {
+    feed.appendChild(A.el(`<div class="sect">Your guesses</div>`));
+    for (let i = st.guesses.length - 1; i >= 0; i--) { const e = guessEl(st.guesses[i], i + 1, animLatest && i === st.guesses.length - 1); feed.appendChild(e); if (!newest) newest = e; }
+  }
+  renderPips();
+  skipBtn.textContent = st.guesses.length === MAX - 1 ? "Give up" : "Skip";
+  drawMap(animLatest);
+  offerHint();
+  requestAnimationFrame(() => {
+    if (st.done) { feed.scrollTop = 0; return; }
+    // show the newest guess's feedback, but never push the newest clue off the top
+    let t = feed.scrollTop; const H = feed.clientHeight;
+    if (newest) { const bot = newest.offsetTop + newest.offsetHeight; if (bot > t + H) t = bot - H + 4; }
+    if (latestClue) { const top = latestClue.offsetTop; if (top < t) t = top - 4; else if (top + latestClue.offsetHeight > t + H) t = top + latestClue.offsetHeight - H + 4; }
+    feed.scrollTop = Math.max(0, t);
+  });
+}
+
+let hintAnim = false;
+function offerHint() {
+  if (!st || st.done || st.hint) { A.hint(null); return; }
+  A.hint({label: "Show the shape of the name", cost: "Halves your points for this puzzle", left: 1, counts: !practice,
+    use: () => { if (!st || st.done || st.hint) return; st.hint = true; save(); hintAnim = true; renderAll(false); }});
+}
+
+/* ---------- map ---------- */
+let mapState = {x: 0, y: 0, k: 1}, mapKey = "";
+function drawMap(animate) {
+  if (!world) { mapEl.hidden = true; return; }
+  const W = mapEl.clientWidth, H = mapEl.clientHeight; if (!W || !H) return;
+  const n = cluesShown(), key = W + "x" + H;
+  let svg = mapEl.querySelector("svg");
+  const feats = world.features.filter(f => String(f.id) !== "010");
+  if (!svg || mapKey !== key) {
+    if (svg) svg.remove();
+    mapKey = key;
+    const proj = d3.geoEqualEarth().fitExtent([[6, 6], [W - 6, H - 6]], {type: "FeatureCollection", features: feats});
+    const path = d3.geoPath(proj);
+    svg = d3.select(mapEl).insert("svg", ":first-child").attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet");
+    const g = svg.append("g").attr("class", "zg");
+    g.append("g").selectAll("path").data(feats).enter().append("path").attr("class", "land").attr("d", path).attr("data-num", f => String(f.id).padStart(3, "0"));
+    g.append("g").attr("class", "marks");
+    mapEl._proj = proj; mapEl._path = path; mapState = {x: 0, y: 0, k: 1}; animate = false;
+    svg = svg.node();
+  }
+  const proj = mapEl._proj, path = mapEl._path, sv = d3.select(svg);
+  const cont = continentOf(ans), iso = isoOf(ans);
+  const contNums = new Set();
+  if (n >= 3) { Object.values(cIdx).forEach(c => { if (regionCont(c) === cont) contNums.add(c.num); }); if (iso) contNums.add(iso); }
+  sv.selectAll(".land").classed("cont", function(){ return n >= 3 && n < 4 && contNums.has(this.dataset.num); })
+    .classed("hit", function(){ return n >= 4 && this.dataset.num === iso; });
+  // markers
+  const marks = sv.select(".marks"); marks.selectAll("*").remove();
+  st.guesses.forEach(gi => { if (gi < 0 || gi === ansIdx) return; const g = people[gi], pt = proj([g.lng, g.lat]); if (pt) marks.append("circle").attr("class", "gdot").attr("cx", pt[0]).attr("cy", pt[1]).attr("data-r", 2.6); });
+  const feat = world.byNum[iso];
+  if (n >= 4 && !feat) { const c = countryOf(ans); const pt = c && proj([c.lng, c.lat]); if (pt) marks.append("circle").attr("class", "ring").attr("cx", pt[0]).attr("cy", pt[1]).attr("data-r", 9); }
+  if (n >= 6) { const pt = proj([ans.lng, ans.lat]); if (pt) { marks.append("circle").attr("class", "ring").attr("cx", pt[0]).attr("cy", pt[1]).attr("data-r", 8); marks.append("circle").attr("class", "pin").attr("cx", pt[0]).attr("cy", pt[1]).attr("data-r", 4.5); } }
+  // focus
+  let b = null;
+  if (n >= 4) {
+    if (feat) {
+      let f = feat;
+      if (feat.geometry.type === "MultiPolygon") { let best = null, ba = -1; feat.geometry.coordinates.forEach(c => { const p = {type: "Polygon", coordinates: c}, a = d3.geoArea(p); if (a > ba) { ba = a; best = p; } }); f = best; }
+      b = path.bounds(f);
+    } else { const c = countryOf(ans); const pt = c && proj([c.lng, c.lat]); if (pt) b = [[pt[0] - 6, pt[1] - 6], [pt[0] + 6, pt[1] + 6]]; }
+    if (b && n >= 6) { const pt = proj([ans.lng, ans.lat]); if (pt) b = [[Math.min(b[0][0], pt[0]), Math.min(b[0][1], pt[1])], [Math.max(b[1][0], pt[0]), Math.max(b[1][1], pt[1])]]; }
+  } else if (n >= 3 && CONT_BOX[cont]) {
+    const [[a0, b0], [a1, b1]] = CONT_BOX[cont]; const pts = [];
+    for (let t = 0; t <= 1.0001; t += .125) { pts.push([a0 + (a1 - a0) * t, b0], [a0 + (a1 - a0) * t, b1], [a0, b0 + (b1 - b0) * t], [a1, b0 + (b1 - b0) * t]); }
+    const pp = pts.map(p => proj(p)).filter(Boolean);
+    b = [[d3.min(pp, p => p[0]), d3.min(pp, p => p[1])], [d3.max(pp, p => p[0]), d3.max(pp, p => p[1])]];
+  }
+  let target = {x: 0, y: 0, k: 1};
+  if (b) {
+    const minSpan = n >= 4 ? W * 0.12 : 0;
+    const bw = Math.max(b[1][0] - b[0][0], minSpan), bh = Math.max(b[1][1] - b[0][1], minSpan * H / W);
+    const k = Math.max(1, Math.min(n >= 4 ? 9 : 5, 0.82 / Math.max(bw / W, bh / H)));
+    const cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[1][1]) / 2;
+    target = {k, x: W / 2 - k * cx, y: H / 2 - k * cy};
+  }
+  const from = Object.assign({}, mapState), zg = sv.select(".zg");
+  const apply = s => { zg.attr("transform", `translate(${s.x},${s.y}) scale(${s.k})`); marks.selectAll("circle").attr("r", function(){ return +this.dataset.r / s.k; }); };
+  if (animate) { const i = d3.interpolateObject(from, target); zg.transition().duration(800).ease(d3.easeCubicInOut).tween("zoom", () => t => apply(i(t))); }
+  else { zg.interrupt(); apply(target); }
+  mapState = target;
+  $("mnote").textContent = n < 3 ? "The map zooms in at clue 3" : "";
+}
+let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (ans) drawMap(false); }, 120); });
+
+/* ---------- autocomplete ---------- */
+function findMatches(text) {
+  const qs = A.norm(text).split(" ").filter(Boolean); if (!qs.length) return [];
+  const out = [];
+  for (const s of search) { if (qs.every(t => s.w.some(w => w.startsWith(t)))) { out.push(s); if (out.length >= 6) break; } }
+  return out;
+}
+function openSug(items) {
+  sugItems = items; sel = items.length ? 0 : -1;
+  if (!q.value.trim()) return closeSug();
+  sug.innerHTML = items.length ? items.map((s, i) => { const p = people[s.i]; return `<li role="option" id="sg${i}" data-i="${i}" aria-selected="${i === sel}"><span>${A.esc(p.n)}</span><small>${A.esc(occLabel(p.occ))}, ${A.esc(A.span(p.b, p.d))}</small></li>`; }).join("") : `<li class="none" aria-disabled="true">No one by that name in our list. Try a surname</li>`;
+  sug.hidden = false; q.setAttribute("aria-expanded", "true"); q.setAttribute("aria-activedescendant", sel >= 0 ? "sg" + sel : "");
+}
+function closeSug() { sug.hidden = true; sug.innerHTML = ""; sugItems = []; sel = -1; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); }
+function moveSel(d) {
+  if (!sugItems.length) return; sel = (sel + d + sugItems.length) % sugItems.length;
+  sug.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", i === sel)); q.setAttribute("aria-activedescendant", "sg" + sel);
+}
+q.addEventListener("input", () => openSug(findMatches(q.value)));
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); if (sug.hidden) openSug(findMatches(q.value)); else moveSel(1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); moveSel(-1); }
+  else if (e.key === "Escape") closeSug();
+  else if (e.key === "Enter") { e.preventDefault(); if (sel >= 0 && sugItems[sel]) guess(sugItems[sel].i); else invalid("Pick a name from the list"); }
+});
+sug.addEventListener("mousedown", e => e.preventDefault());
+sug.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) guess(sugItems[+li.dataset.i].i); });
+q.addEventListener("blur", () => setTimeout(closeSug, 120));
+skipBtn.addEventListener("click", () => { if (!st.done) guess(-1); });
+
+function invalid(msg) { A.toast(msg); A.sound("bad"); q.classList.remove("shake"); void q.offsetWidth; q.classList.add("shake"); }
+
+/* ---------- play ---------- */
+function guess(gi) {
+  if (!st || st.done) return;
+  if (gi >= 0 && st.guesses.includes(gi)) { invalid("Already guessed"); return; }
+  closeSug(); q.value = "";
+  st.guesses.push(gi);
+  const hit = gi === ansIdx;
+  if (hit) { st.done = true; st.won = true; }
+  else if (st.guesses.length >= MAX) { st.done = true; st.won = false; }
+  save();
+  if (hit) A.sound("win"); else if (gi < 0) A.sound("flip"); else A.sound("bad");
+  renderAll(true);
+  if (st.done) finish();
+  else if (matchMedia("(pointer:fine)").matches) q.focus({preventScroll: true});
+}
+function score() { return st.won ? Math.round(POINTS[st.guesses.length - 1] / (st.hint ? 2 : 1)) : 0; }
+function bucket() { return st.won ? String(st.guesses.length) : "X"; }
+function squares() { return st.guesses.map(gi => gi === ansIdx ? "🟩" : gi < 0 ? "⬜" : compare(people[gi]).warm ? "🟨" : "⬛").join(""); }
+function shareText() { return `Who’s Who No. ${A.day()}  ${st.won ? st.guesses.length : "X"}/${MAX}${st.hint ? "  💡" : ""}\n${squares()}`; }
+
+function finish() {
+  q.disabled = true; skipBtn.disabled = true;
+  A.hint(null);
+  if (!practice) A.record(SLUG, {won: st.won, score: score(), bucket: bucket(), detail: {g: st.guesses.length, a: ans.n}});
+  if (!st.won) A.sound("bad");
+  showEnd(true);
+}
+function showEnd(anim) {
+  bar.hidden = true; endBar.hidden = false;
+  endBar.innerHTML = practice ? `<button class="btn primary" data-again>Play another</button>` : `<button class="btn primary" data-res>See results</button><button class="btn" data-prac>Practice</button>`;
+  const a = endBar.querySelector("[data-again]"); if (a) a.onclick = () => start(true);
+  const r = endBar.querySelector("[data-res]"); if (r) r.onclick = openResults;
+  const p = endBar.querySelector("[data-prac]"); if (p) p.onclick = () => start(true);
+  if (anim) setTimeout(() => practice ? practiceCard() : openResults(), 1300);
+}
+function answerExtra() {
+  const p = ans, place = placeOf(p);
+  return `<div class="answer" style="margin:6px 0 4px"><div class="k">${st.won ? "You found" : "It was"}</div><h2>${A.esc(p.n)}</h2><p>${A.esc(occLabel(p.occ))}, ${A.esc(A.span(p.b, p.d))}</p><p>Born in ${A.esc(place ? place + ", " : "")}${A.esc(p.country)}</p></div>` + recapHTML();
+}
+/* the player's guesses, in order, with the same colours as the share squares */
+function recapHTML() {
+  if (!st.guesses.length) return "";
+  return `<ol class="wrec">` + st.guesses.map((gi, i) => {
+    if (gi < 0) return `<li><span class="sq s" aria-hidden="true">${i + 1}</span><span>${i === MAX - 1 ? "Gave up" : "Skipped"}</span><small>${i === MAX - 1 ? "" : `Clue ${i + 2} shown`}</small></li>`;
+    const g = people[gi];
+    if (gi === ansIdx) return `<li><span class="sq g" aria-hidden="true">✓</span><span><b>${A.esc(g.n)}</b><span class="sr"> correct</span></span><small>after ${i + 1} clue${i ? "s" : ""}</small></li>`;
+    const c = compare(g), hint = [Math.abs(ans.b - g.b) <= 50 ? "born within 50 years" : "", g.occ === ans.occ ? "same job" : "", c.cont.cls === "good" ? "same continent" : ""].filter(Boolean).join(", ");
+    return `<li><span class="sq ${c.warm ? "n" : "b"}" aria-hidden="true">${i + 1}</span><span><b>${A.esc(g.n)}</b></span><small>${A.esc(hint || "not close")}</small></li>`;
+  }).join("") + `</ol>`;
+}
+function openResults() {
+  if (practice) return practiceCard();
+  const sc = score();
+  A.results({title: st.won ? (st.guesses.length === 1 ? "First guess!" : "Found it") : "Not this time",
+    big: `${sc} pts`, sub: (st.won ? `Found with ${st.guesses.length} of ${MAX} clues` : `All six clues used`) + (st.hint ? ". Points halved for the hint." : ""), shareText: shareText(), extra: answerExtra()});
+}
+function practiceCard() {
+  const m = A.modal({title: st.won ? "Found it" : "Not this time", body: `${answerExtra()}<p class="note">${st.won ? `Found with ${st.guesses.length} of ${MAX} clues${st.hint ? " and a hint" : ""}: ${score()} points.` : "Practice rounds don’t count towards your stats."}</p><div class="row center"><button class="btn primary" data-again>Play another</button></div>`});
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); start(true); };
+}
+
+/* ---------- boot ---------- */
+window.__test = {answer: () => ans && ans.n, answerIndex: () => ansIdx, state: () => st && JSON.parse(JSON.stringify(st)), practice: () => practice, pool: () => pool.length, find: n => people.findIndex(p => p.n === n), people: () => people,
+  dump: () => pool.map(i => [people[i].n, clues(people[i]).map(c => c.t + (c.s ? " | " + c.s : "")).join(" / "), !!(world && world.byNum[isoOf(people[i])])])};
+
+Promise.all([A.data("people.json"), A.data("countries.json"), A.world("110m").catch(() => null)]).then(([P, C, Wd]) => {
+  people = P; cIdx = A.countryIndex(C); world = Wd;
+  pool = [];
+  P.slice(0, 250).forEach((p, i) => {
+    if (SKIP_OCC.has(p.occ) || SKIP_NAMES.has(p.n) || p.b < -500 || p.d == null || ageOf(p) > 100 || !continentOf(p) || !placeOf(p)) return;
+    const pw = nameWords(p.n).filter(w => w.length > 3).map(w => w.toLowerCase());
+    if (!PLACE_FIX[p.n] && pw.some(w => placeOf(p).toLowerCase().includes(w))) return;
+    pool.push(i);
+  });
+  search = P.slice(0, 3000).map((p, i) => ({i, w: A.norm(p.n).split(" ")}));
+  q.disabled = false; skipBtn.disabled = false;
+  const saved = A.loadState(SLUG), done = A.result(SLUG);
+  A.splash({
+    onPlay: () => start(false, saved),
+    onPractice: () => start(true),
+    onResults: () => { start(false, saved && saved.done ? saved : {guesses: [], done: true, won: !!done.won}); setTimeout(openResults, 350); }
+  });
+}).catch(e => { console.error(e); $("mode").textContent = "Could not load the puzzle. Please reload the page."; });
+})();
+</script>
+</body>
+</html>

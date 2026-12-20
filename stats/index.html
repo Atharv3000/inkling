@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily puzzles about history, geography, science and words.">
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/stats/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Your stats · Inkling">
+<meta property="og:description" content="Daily puzzles about history, geography, science and words.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Your stats · Inkling</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<main class="wrap" id="page"></main>
+<script>
+(async () => {
+  const A = window.Inkling; A.header(null);
+  const page = document.getElementById("page");
+  const WEEKS = 26;
+
+  function render() {
+    const rows = A.GAMES.map(g => ({g, s: A.stats(g.slug), r: A.records(g.slug)}));
+    const played = rows.reduce((t, x) => t + x.s.played, 0), wins = rows.reduce((t, x) => t + x.s.wins, 0);
+    const cur = rows.reduce((b, x) => x.s.streak > b.s.streak ? x : b, rows[0]);
+    const best = Math.max(0, ...rows.map(x => x.s.max));
+    // games played on each day, for the activity grid
+    const perDay = {}; rows.forEach(x => Object.keys(x.r).forEach(d => perDay[d] = (perDay[d] || 0) + 1));
+    const daysActive = Object.keys(perDay).length;
+    const today = A.today, todayDate = A.dateOf(today);
+    const end = today + (6 - todayDate.getDay()), start = end - WEEKS * 7 + 1;
+    const lvl = n => !n ? "" : n <= 1 ? "l1" : n <= 3 ? "l2" : n <= 6 ? "l3" : "l4";
+    let cells = ""; for (let d = start; d <= end; d++) { const n = perDay[d] || 0; const dt = A.dateOf(d); cells += d > today ? `<i class="fut"></i>` : `<i class="${lvl(n)}" title="${dt.toLocaleDateString("en-US", {month: "short", day: "numeric"})}: ${n} game${n === 1 ? "" : "s"}"></i>`; }
+
+    const who = A.user ? `Synced to your account${A.profile && A.profile.username ? ` as ${A.esc(A.profile.username)}` : ""}. These follow you to any device.` : A.cloud ? `Saved in this browser. <a href="../account/index.html">Log in</a> to keep them on every device and see your leaderboard ranks.` : `Saved in this browser.`;
+    page.innerHTML = `<h1>Your stats</h1><p class="sub">${who}</p>
+      <div class="statgrid"><div><b>${played}</b><span>Puzzles played</span></div><div><b>${wins}</b><span>Solved</span></div><div><b>${cur && cur.s.streak ? cur.s.streak : 0}</b><span>${cur && cur.s.streak ? "Best streak going (" + A.esc(cur.g.name) + ")" : "Best streak going"}</span></div><div><b>${best}</b><span>Longest streak ever</span></div></div>
+      <section class="sec" style="margin-top:0"><div class="sec-h"><h2>Activity</h2><p>${daysActive ? `You’ve played on ${daysActive} day${daysActive === 1 ? "" : "s"}.` : "Each square is a day. Play a game and today’s square fills in."}</p></div>
+        <div class="heat"><div class="g">${cells}</div><div class="key">Fewer <i style="width:12px;height:12px;border-radius:3px;background:var(--soft);display:inline-block"></i><i class="l1" style="width:12px;height:12px;border-radius:3px;display:inline-block"></i><i class="l2" style="width:12px;height:12px;border-radius:3px;display:inline-block"></i><i class="l3" style="width:12px;height:12px;border-radius:3px;display:inline-block"></i><i class="l4" style="width:12px;height:12px;border-radius:3px;display:inline-block"></i> More</div></div>
+      </section>
+      <section class="sec"><div class="sec-h"><h2>By game</h2><p>The strip shows your last 14 days: filled is a win, outlined is a loss.</p></div>
+        <div class="gcards">${rows.map(card).join("")}</div></section>`;
+    if (A.user) rows.forEach(async x => { if (!x.s.today) return; const m = await A.lb.myRank(x.g.slug); const el = page.querySelector(`[data-rank="${x.g.slug}"]`); if (m && el) el.innerHTML = `Today: <b>${A.ordinal(m.rank)} of ${A.num(m.total)}</b>`; });
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+  function card({g, s, r}) {
+    let strip = ""; for (let d = A.today - 13; d <= A.today; d++) { const x = r[d]; strip += `<i class="${x ? (x.won ? "w" : "l") : ""}" title="No. ${d}${x ? (x.won ? ": won" : ": lost") : ": not played"}"></i>`; }
+    const hints = Object.values(r).reduce((t, x) => t + (x.detail && x.detail.hints || 0), 0);
+    const opts = A.statsOpts[g.slug] || {};
+    return `<article class="gcard" id="${g.slug}" style="--c:${g.color}">
+      <div class="gcard-h">${A.badge(g.slug, "sm")}<h3>${A.esc(g.name)}</h3><a class="btn small ${s.today ? "" : "primary"}" href="${A.url(g.slug)}">${s.today ? "See today" : "Play"}</a></div>
+      <div class="nums"><div><b>${s.played}</b><span>Played</span></div><div><b>${s.played ? s.winPct + "%" : "–"}</b><span>Won</span></div><div><b>${s.streak}</b><span>Streak</span></div><div><b>${s.max}</b><span>Best streak</span></div></div>
+      <div class="strip">${strip}</div>
+      <div class="meta">${s.best != null ? `<span>Best score <b>${A.num(s.best)}</b></span><span>Average <b>${A.num(s.avg)}</b></span>` : ""}${hints ? `<span>Hints used <b>${hints}</b></span>` : ""}<span data-rank="${g.slug}"></span><a href="../archive/index.html?game=${g.slug}">Past puzzles</a></div>
+    </article>`;
+  }
+  await A.ready; render();
+  A.on("auth", render); A.on("sync", render); window.addEventListener("pageshow", render);
+})();
+</script>
+</body>
+</html>

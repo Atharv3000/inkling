@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Name the country from its shape. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/outline/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Outline · Inkling">
+<meta property="og:description" content="Name the country from its shape. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Outline · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.ol [hidden]{display:none!important}
+.alm-game.ol{height:calc(100dvh - 58px);max-height:880px;padding:12px 14px 14px;gap:10px}
+.ol .stage{position:relative;flex:1 1 auto;min-height:150px;background:var(--soft);border-radius:8px;overflow:hidden}
+.ol .stage > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sil{fill:var(--ink);transition:fill .5s ease}
+.sil.won{fill:var(--good)}
+.sil.lost{fill:var(--bad)}
+.inset{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.ol .stage svg.in{animation:silIn .45s ease-out}
+@keyframes silIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.ol .stage svg.mapv.in{animation:pullBack .8s cubic-bezier(.2,.7,.3,1)}
+@keyframes pullBack{from{opacity:.2;transform:scale(1.7)}to{opacity:1;transform:none}}
+.ol .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.ol .loc{position:absolute;right:8px;bottom:8px;width:44%;max-width:230px;aspect-ratio:1.9;background:var(--bg);border-radius:6px;overflow:hidden;animation:pop .3s}
+.ol .loc svg{display:block;width:100%;height:100%}
+.ol .hit{fill:var(--ink)}
+.ol .ring{fill:none;stroke:var(--bad);stroke-width:1.6}
+.ol .ans{stroke:var(--bg);stroke-width:.6}
+.ol .ans.won{fill:var(--good)}
+.ol .ans.lost{fill:var(--bad)}
+.ol .capdot{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.ol .caplbl{font:700 12px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round}
+.ol .reveal{position:absolute;left:10px;top:8px;right:10px;pointer-events:none}
+.ol .reveal h2{font-size:26px;line-height:1.1;text-shadow:0 0 6px var(--soft);animation:pop .3s}
+.ol .reveal p{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink);text-shadow:0 0 4px var(--soft)}
+.ol .vt{position:absolute;right:8px;bottom:8px}
+.ol .vt.btn{background:var(--bg)}
+.ol .hints{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ol .hint{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:32px;padding:6px 10px;border-radius:4px;background:var(--soft);font-size:13px;min-width:0}
+.ol .hint .k{font-size:12px;font-weight:600;color:var(--muted);flex:none}
+.ol .hint .v{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.ol .hint.locked{background:none;border:1px dashed var(--line)}
+.ol .hint.locked .v{font-weight:500;color:var(--muted)}
+.ol .hint.new{animation:pop .3s}
+.ol button.hint{font:inherit;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.ol button.hint.next{border:1px solid var(--ink);background:var(--bg)}
+.ol button.hint.next .v{color:var(--ink);font-weight:700}
+.ol button.hint:disabled{cursor:default}
+.ol .guesses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ol .g{position:relative;display:grid;grid-template-columns:1fr auto 26px 44px;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:4px;border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums;overflow:hidden}
+.ol .g.blank{border-style:solid;background:none}
+.ol .g.blank .n{color:var(--muted);font-weight:500}
+.ol .g.wrong{background:var(--soft);border-color:var(--soft)}
+.ol .g.right{background:var(--good);border-color:var(--good);color:#fff;grid-template-columns:1fr auto}
+.ol .g .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ol .g .d{text-align:right}
+.ol .g .a{font-size:18px;text-align:center;line-height:1}
+.ol .g .p{text-align:right;font-weight:700}
+.ol .g .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--near)}
+.ol .g.flip{animation:rowIn .45s ease-out}
+@keyframes rowIn{0%{transform:rotateX(90deg);opacity:.2}100%{transform:none;opacity:1}}
+.ol .entry{display:flex;gap:8px;align-items:stretch}
+.ol .combo{position:relative;flex:1;min-width:0}
+.ol .combo .field{height:48px}
+.ol .suggest{position:absolute;left:0;right:0;bottom:calc(100% + 4px);margin:0;z-index:20}
+.ol .entry .btn{padding:0 20px}
+.ol .endbar{display:flex;gap:8px;justify-content:center;min-height:48px}
+.ol .endbar .btn{flex:1;max-width:220px;padding:0 14px}
+.ol-recap{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;margin:14px 0 4px}
+.ol-recap svg{width:120px;height:96px;background:var(--soft);border-radius:6px}
+.ol-recap .ol-ans{font-family:var(--display);font-weight:700;font-size:20px;margin:0;line-height:1.1}
+.ol-recap .ol-fact{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ol-recap ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.ol-recap li{margin:0;display:grid;grid-template-columns:16px 1fr auto;gap:6px;font-size:13px;border-top:1px solid var(--line);padding-top:3px;font-variant-numeric:tabular-nums}
+.ol-recap li .i{color:var(--muted)}
+.ol-recap li .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ol-recap li.ok .st{color:var(--good);font-weight:700}
+@media (max-height:640px){.ol .g{height:28px}.ol .hint{min-height:28px;padding:4px 10px}}
+</style>
+</head>
+<body data-game="outline">
+<main class="alm-game ol" id="game">
+  <div class="meta-line"><span id="mode">Loading…</span><span id="count"></span></div>
+  <div class="stage" id="stage" aria-live="polite"><div class="loading">Loading shapes…</div></div>
+  <div class="hints" id="hints" role="group" aria-label="Hints"></div>
+  <ol class="guesses" id="guesses" aria-label="Your guesses"></ol>
+  <form class="entry" id="entry" autocomplete="off">
+    <label class="sr" for="q">Guess a country</label>
+    <div class="combo">
+      <input class="field" id="q" type="text" placeholder="Type a country…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+      <ul class="suggest" id="sug" role="listbox" hidden></ul>
+    </div>
+    <button class="btn primary" type="submit" id="go">Guess</button>
+  </form>
+  <div class="endbar" id="endbar" hidden></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "outline", MAX = 6, R = 6371;
+const SCORES = [100, 80, 60, 40, 25, 10], HINT_COST = 10, CLUES = 4;
+const CLUE_LABEL = ["Show the region", "Show the population", "Show the capital’s first letter", "Show where it is on a world map"];
+const DIRS = ["north","north-east","east","south-east","south","south-west","west","north-west"];
+const POP_FALLBACK = {TWN: 23590000};
+const $ = id => document.getElementById(id);
+const stage = $("stage"), hintsEl = $("hints"), listEl = $("guesses"), form = $("entry"), input = $("q"), sugEl = $("sug"), endbar = $("endbar");
+
+let C = [], BY = {}, IDX = {}, NAMES = [], POOL = [], W = null, CITIES = [], FEAT_INFO = {};
+let S = null; // current game: {mode, code, g:[codes], over, won, view}
+let sugg = [], active = -1, resizeT = null;
+
+A.help(SLUG, `<p>Name the country from its outline in <b>six guesses</b>.</p>
+<ul><li>Type a country and pick it from the list.</li>
+<li>A wrong guess shows how far its centre is from the answer, which way to head, and how close you are:</li></ul>
+<div class="row" style="gap:6px;margin:4px 0 12px;font-variant-numeric:tabular-nums;font-size:14px"><span class="chip">France</span><span class="chip">1,054 km</span><span class="chip">↘</span><span class="chip">94%</span></div>
+<p>Stuck? The <b>lightbulb</b> at the top (or the next hint box) opens four clues in order: the <b>region</b>, the <b>population</b>, the <b>capital’s first letter</b> and a small <b>world map</b>. Each costs 10 points.</p>
+<p>Islands and detached parts are drawn too. Faraway parts, like Alaska for the United States, sit in small boxes in a corner and are not to scale.</p>
+<p>Score: 100, 80, 60, 40, 25 or 10 points for finding it on guess 1 to 6, less 10 for each hint (never below 5 for a find).</p>`);
+A.statsOpts[SLUG] = {buckets: ["1","2","3","4","5","6","X"], bucketLabel: k => k, distTitle: "Guess distribution", scoreUnit: "pts", showScore: true};
+
+/* ---------- data helpers ---------- */
+const popOf = c => c.pop != null ? c.pop : (POP_FALLBACK[c.code] || null);
+const fmtPop = p => p == null ? "unknown" : p >= 1e9 ? (p / 1e9).toFixed(2) + " billion" : p >= 1e6 ? (p / 1e6).toFixed(1) + " million" : A.num(p);
+function popBand(p) {
+  if (p == null) return "Unknown";
+  if (p < 1e6) return "Under 1 million"; if (p < 5e6) return "1–5 million"; if (p < 1e7) return "5–10 million";
+  if (p < 5e7) return "10–50 million"; if (p < 1e8) return "50–100 million"; if (p < 1e9) return "0.1–1 billion"; return "Over 1 billion";
+}
+const eligible = c => c.code !== "ESH" && ((c.area || 0) >= 20000 || (popOf(c) || 0) >= 5e6);
+
+const memo = {};
+function dailyCode(d) {
+  if (memo[d]) return memo[d];
+  const recent = []; let ans = null;
+  for (let i = Math.min(1, d); i <= d; i++) {
+    const r = A.rng(SLUG + ":answer:" + i), avail = POOL.filter(c => !recent.includes(c));
+    ans = avail[Math.floor(r() * avail.length)]; recent.push(ans); if (recent.length > 60) recent.shift();
+  }
+  return memo[d] = ans;
+}
+
+/* ---------- shapes ---------- */
+function parts(g) { return !g ? [] : g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; }
+function sample(ring, n = 90) { const step = Math.max(1, Math.ceil(ring.length / n)), out = []; for (let i = 0; i < ring.length; i += step) out.push(ring[i]); return out; }
+function gapKm(a, b) { let m = Infinity; for (const p of a.s) for (const q of b.s) { const d = d3.geoDistance(p, q); if (d < m) m = d; } return m * R; }
+function polyArea(co) { let a = d3.geoArea({type: "Polygon", coordinates: co}); if (a > 2 * Math.PI) a = 4 * Math.PI - a; return a * R * R; }
+const shapeCache = {};
+/* A country's shape in three layers:
+   near  - the largest polygon plus every piece close to it, however small (islands, exclaves like Cabinda or Kaliningrad);
+           this is what the main frame is fitted to;
+   far   - sizeable pieces far away (Alaska, Galapagos, French Guiana), grouped into at most two clusters drawn as insets so they
+           never shrink the main body; tiny far-off specks are left out. */
+function shapeModel(code) {
+  if (shapeCache[code]) return shapeCache[code];
+  const c = BY[code], f = W.byNum[c.num]; if (!f) return null;
+  const ps = parts(f.geometry).map(co => ({co, a: polyArea(co)})).sort((x, y) => y.a - x.a);
+  if (!ps.length) return null;
+  const main = ps[0], floor = Math.max(15, main.a * 0.0005), thr = Math.max(450, 0.35 * Math.sqrt(main.a / Math.PI));
+  const cand = ps.filter(p => p === main || p.a >= floor);
+  cand.forEach(p => { p.s = sample(p.co[0]); p.c = d3.geoCentroid({type: "Polygon", coordinates: p.co}); p.r = Math.max(0, ...p.s.map(q => d3.geoDistance(p.c, q))) * R; });
+  const close = (k, p, t) => d3.geoDistance(k.c, p.c) * R - k.r - p.r <= t && gapKm(k, p) <= t;
+  main.k = true; const kept = [main];
+  // small pieces only link up over short stretches of sea, so a chain of specks (Bear Island to Svalbard) cannot pull in a faraway island
+  const link = p => Math.min(thr, Math.max(120, 4 * Math.sqrt(p.a)));
+  for (let i = 0; i < kept.length; i++) for (const p of cand) if (!p.k && (p.a >= 0.3 * main.a || close(kept[i], p, link(p)))) { p.k = true; kept.push(p); }
+  // far pieces, clustered
+  const rest = cand.filter(p => !p.k), clusters = [];
+  rest.forEach(p => { if (p.cl) return; const cl = [p]; p.cl = true; for (let i = 0; i < cl.length; i++) for (const q of rest) if (!q.cl && close(cl[i], q, 600)) { q.cl = true; cl.push(q); } clusters.push(cl); });
+  const nearArea = kept.reduce((s, p) => s + p.a, 0);
+  const far = clusters.map(cl => ({a: cl.reduce((s, p) => s + p.a, 0), geo: {type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: cl.map(p => p.co)}}}))
+    .filter(x => x.a >= Math.max(2500, 0.02 * nearArea)).sort((x, y) => y.a - x.a).slice(0, 2);
+  const geo = {type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: kept.map(p => p.co)}};
+  return shapeCache[code] = {geo, kept, far, n: kept.length, total: ps.length, area: nearArea};
+}
+const mainland = shapeModel;
+function projFor(geo, rect) {
+  const c = d3.geoCentroid(geo), b = d3.geoBounds(geo);
+  const lonSpan = ((b[1][0] - b[0][0]) + 360) % 360, maxLat = Math.max(Math.abs(b[0][1]), Math.abs(b[1][1]));
+  let p;
+  if (maxLat > 60 && lonSpan > 40) { const s = b[1][1] - b[0][1]; p = d3.geoConicConformal().rotate([-c[0], 0]).parallels([b[0][1] + s / 6, b[1][1] - s / 6]); }
+  else p = d3.geoMercator().rotate([-c[0], 0]);
+  return p.fitExtent(rect, geo);
+}
+const padRect = (x0, y0, x1, y1, pad) => [[x0 + pad, y0 + pad], [x1 - pad, y1 - pad]];
+/* does the drawn main shape touch box [x,y,w,h]? */
+function hits(p, m, box) {
+  const [x, y, bw, bh] = box, inB = pt => pt && pt[0] > x && pt[0] < x + bw && pt[1] > y && pt[1] < y + bh;
+  for (const k of m.kept) for (const q of k.s) if (inB(p(q))) return true;
+  for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { const ll = p.invert([x + bw * i / 4, y + bh * j / 4]); if (ll && d3.geoContains(m.geo, ll)) return true; }
+  return false;
+}
+/* lay out the main shape and any insets inside a w x h area (minus a reserved strip on the right) */
+function layout(code, w, h, right = 0, top = 0) {
+  const m = shapeModel(code); if (!m) return null;
+  const W0 = w - right, pad = Math.max(10, Math.min(W0, h) * 0.08);
+  let p = projFor(m.geo, padRect(0, top, W0, h, pad));
+  const boxes = [];
+  if (m.far.length) {
+    const n = m.far.length, g = 6, side = Math.round(Math.max(54, Math.min(104, Math.min(W0, h) * 0.26)));
+    const tw = n * side + (n - 1) * g, mg = 6;
+    const corners = [[mg, h - side - mg], [W0 - tw - mg, h - side - mg], [mg, mg], [W0 - tw - mg, mg]];
+    let at = corners.find(([x, y]) => !hits(p, m, [x, y, tw, side]));
+    if (!at) { // no free corner: give the main shape the space beside or above the insets, whichever keeps it larger
+      const a = projFor(m.geo, padRect(tw + mg + 4, top, W0, h, pad)), b = projFor(m.geo, padRect(0, top, W0, h - side - mg - 4, pad));
+      p = a.scale() >= b.scale() ? a : b; at = corners[0];
+    }
+    m.far.forEach((f, i) => boxes.push({x: at[0] + i * (side + g), y: at[1], s: side, geo: f.geo}));
+  }
+  return {m, p, boxes};
+}
+function shapeSVG(code, w, h, right = 0, cls = "", top = 0) {
+  const L = layout(code, w, h, right, top); if (!L) return "";
+  let out = `<path class="sil ${cls}" d="${d3.geoPath(L.p)(L.m.geo) || ""}"/>`;
+  L.boxes.forEach(b => {
+    const ip = projFor(b.geo, padRect(b.x, b.y, b.x + b.s, b.y + b.s, Math.max(6, b.s * 0.12)));
+    out += `<rect class="inset" x="${b.x}" y="${b.y}" width="${b.s}" height="${b.s}" rx="3"/><path class="sil ${cls}" d="${d3.geoPath(ip)(b.geo) || ""}"/>`;
+  });
+  return out;
+}
+function shapePath(code, w, h, right = 0) { const L = layout(code, w, h, right); return L ? d3.geoPath(L.p)(L.m.geo) || "" : ""; }
+
+/* ---------- rendering ---------- */
+function size() { return [Math.max(120, stage.clientWidth), Math.max(120, stage.clientHeight)]; }
+function renderStage(anim) {
+  if (!S) return;
+  const [w, h] = size(), ans = BY[S.code];
+  if (S.over && S.view === "map") { stage.innerHTML = mapView(w, h) + revealHTML(ans) + toggleBtn("Show shape"); bindToggle(); return; }
+  const showLoc = !S.over && opened() >= CLUES, lw = Math.min(230, w * 0.44);
+  const tint = S.over ? (S.won ? "won" : "lost") : "";
+  let html = `<svg class="${anim ? "in" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${S.over ? A.esc("Outline of " + ans.n) : "Outline of the mystery country"}">${shapeSVG(S.code, w, h, showLoc && w > 300 ? lw + 4 : 0, tint, S.over ? 62 : 0)}</svg>`;
+  if (S.over) html += revealHTML(ans) + toggleBtn("Show map");
+  else if (showLoc) html += `<div class="loc" aria-label="World map showing where the country is">${worldView(lw, lw / 1.9)}</div>`;
+  stage.innerHTML = html; if (S.over) bindToggle();
+}
+const toggleBtn = label => `<button class="btn small vt" type="button" data-vt>${label}</button>`;
+function bindToggle() { const b = stage.querySelector("[data-vt]"); if (b) b.onclick = () => { S.view = S.view === "map" ? "shape" : "map"; A.sound("tap"); renderStage(true); }; }
+function factHTML(c) { return `Capital: ${A.esc(c.cap || "unknown")}<br>Population: ${A.esc(fmtPop(popOf(c)))} (2018)`; }
+function revealHTML(c) {
+  return `<div class="reveal"><h2>${A.esc(c.n)}</h2><p>${factHTML(c)}</p></div>`;
+}
+function landPaths(path, skip, filter) {
+  return W.features.filter(f => f.id !== "010" && f !== skip && (!filter || filter(f))).map(f => { const d = path(f); return d ? `<path class="land" d="${d}"/>` : ""; }).join("");
+}
+function worldView(w, h) {
+  const m = mainland(S.code), land = {type: "FeatureCollection", features: W.features.filter(f => f.id !== "010")};
+  const p = d3.geoNaturalEarth1().fitExtent([[2, 2], [w - 2, h - 2]], land), path = d3.geoPath(p), f = W.byNum[BY[S.code].num];
+  const pt = p(d3.geoCentroid(m.geo));
+  return `<svg viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}">${landPaths(path, f)}<path class="hit" d="${path(f)}"/>${pt ? `<circle class="ring" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="7"/>` : ""}</svg>`;
+}
+function featInfo(f) { if (!FEAT_INFO[f.id]) { let a = d3.geoArea(f); if (a > 2 * Math.PI) a = 4 * Math.PI - a; FEAT_INFO[f.id] = {c: d3.geoCentroid(f), a: a * R * R}; } return FEAT_INFO[f.id]; }
+function mapView(w, h) {
+  const c = BY[S.code], m = mainland(S.code), f = W.byNum[c.num];
+  const p = projFor(m.geo, padRect(0, 0, w, h, 20)), zoom = m.area > 3e6 ? 1.5 : m.area > 5e5 ? 2.1 : m.area > 5e4 ? 2.8 : 3.6;
+  p.scale(p.scale() / zoom).translate([0, 0]);
+  const path = d3.geoPath(p), b = path.bounds(m.geo);
+  p.translate([w / 2 - (b[0][0] + b[1][0]) / 2, h / 2 - (b[0][1] + b[1][1]) / 2 + 14]);
+  const cen = d3.geoCentroid(m.geo);
+  const near = g => { const i = featInfo(g); return i.a > 2e6 || d3.geoDistance(i.c, cen) < 1.1; };
+  let html = `<svg class="mapv" viewBox="0 0 ${w} ${h}" role="img" aria-label="${A.esc(c.n)} on the map">${landPaths(path, f, near)}<path class="ans ${S.won ? "won" : "lost"}" d="${path(f) || ""}"/>`;
+  const cap = capitalOf(c);
+  if (cap) { const pt = p([cap.lng, cap.lat]); if (pt && pt[0] > 0 && pt[0] < w && pt[1] > 0 && pt[1] < h) {
+    const right = pt[0] < w - 90;
+    html += `<circle class="capdot" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="4.5"/><text class="caplbl" x="${(pt[0] + (right ? 8 : -8)).toFixed(1)}" y="${(pt[1] + 4).toFixed(1)}" text-anchor="${right ? "start" : "end"}">${A.esc(c.cap)}</text>`; } }
+  return html + "</svg>";
+}
+function capitalOf(c) {
+  const list = CITIES.filter(x => x.c === c.code && x.cap); if (!list.length) return null;
+  return list.find(x => A.norm(x.n) === A.norm(c.cap)) || list[0];
+}
+
+/* clues: opened one at a time through the shared hint sheet (the lightbulb, or the next clue box). Games saved before
+   hints moved to the lightbulb keep the clues they had unlocked for free (S.free). */
+const opened = () => Math.min(CLUES, (S.free || 0) + (S.h || 0));
+const hintScore = n => Math.max(5, SCORES[n - 1] - HINT_COST * (S.h || 0));
+function clues(c) { return [["Region", c.region], ["People", popBand(popOf(c))], ["Capital", `Starts with ${(c.cap || "?").charAt(0)}`], ["Map", S.over ? "Revealed" : "Shown above"]]; }
+function renderHints(fresh) {
+  const c = BY[S.code], open = S.over ? CLUES : opened();
+  hintsEl.innerHTML = clues(c).map(([k, v], i) => i < open
+    ? `<div class="hint${fresh && i === open - 1 ? " new" : ""}"><span class="k">${k}</span><span class="v" title="${A.esc(v)}">${A.esc(v)}</span></div>`
+    : i === open ? `<button type="button" class="hint locked next" data-hint><span class="k">${k}</span><span class="v">Show for &minus;${HINT_COST}</span><span class="sr">: ${A.esc(CLUE_LABEL[i])}, costs ${HINT_COST} points</span></button>`
+    : `<div class="hint locked"><span class="k">${k}</span><span class="v">After ${clues(c)[i - 1][0].toLowerCase()}</span></div>`).join("");
+  const b = hintsEl.querySelector("[data-hint]"); if (b) b.onclick = () => A.showHint();
+  offerHint();
+}
+function offerHint() {
+  if (!S || S.over) { A.hint(null); return; }
+  const i = opened();
+  if (i >= CLUES) { A.hint({label: "All four clues are open", left: 0, use: () => {}}); return; }
+  A.hint({label: CLUE_LABEL[i], cost: `Costs ${HINT_COST} points`, left: CLUES - i, counts: S.mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!S || S.over || opened() >= CLUES) return;
+  S.h = (S.h || 0) + 1; save();
+  const i = opened() - 1;
+  renderHints(true); if (i === CLUES - 1) renderStage(false);
+  A.sound("flip");
+  if (i < CLUES - 1) { const [k, v] = clues(BY[S.code])[i]; return `${k}: ${v}`; }
+}
+function save() { if (S.mode === "daily") A.saveState(SLUG, {code: S.code, g: S.g, h: S.h || 0, free: S.free || 0}); }
+function rowHTML(code, i, anim) {
+  const g = BY[code], ans = BY[S.code], cls = anim ? " flip" : "";
+  if (code === S.code) return `<li class="g right${cls}" aria-label="Guess ${i + 1}: ${A.esc(g.n)}, correct"><span class="n">${A.esc(g.n)}</span><span class="p">✓ Correct</span></li>`;
+  const km = A.km(g, ans), br = A.bearing(g, ans), pct = proximity(km), dir = DIRS[Math.round(br / 45) % 8];
+  return `<li class="g wrong${cls}" aria-label="Guess ${i + 1}: ${A.esc(g.n)}, ${A.num(km)} kilometres, head ${dir}, ${pct}% close"><span class="n">${A.esc(g.n)}</span><span class="d">${A.num(km)} km</span><span class="a" aria-hidden="true">${A.arrow(br)}</span><span class="p">${pct}%</span><span class="bar" style="width:${pct}%"></span></li>`;
+}
+const proximity = km => Math.min(99, Math.floor(Math.max(0, 1 - km / 20000) * 100));
+function renderRows(animLast) {
+  let h = "";
+  for (let i = 0; i < MAX; i++) h += i < S.g.length ? rowHTML(S.g[i], i, animLast && i === S.g.length - 1) : `<li class="g blank"><span class="n">${i + 1}</span></li>`;
+  listEl.innerHTML = h;
+}
+function renderMeta() {
+  $("mode").textContent = S.mode === "daily" ? `No. ${A.day()}` : "Practice";
+  $("count").textContent = S.over ? (S.won ? `Found in ${S.g.length}` : "Out of guesses") : `Guess ${S.g.length + 1} of ${MAX}`;
+}
+function renderEnd() {
+  form.hidden = !!S.over; endbar.hidden = !S.over;
+  if (!S.over) return;
+  endbar.innerHTML = S.mode === "daily"
+    ? `<button class="btn primary" type="button" data-res>See results</button><button class="btn" type="button" data-prac>Practice</button>`
+    : `<button class="btn primary" type="button" data-prac>Next shape</button><button class="btn" type="button" data-daily>${A.archive ? (A.result(SLUG) ? `Results for No. ${A.day()}` : `Play No. ${A.day()}`) : A.result(SLUG) ? "Today’s results" : "Play today’s"}</button>`;
+  const r = endbar.querySelector("[data-res]"); if (r) r.onclick = openResults;
+  endbar.querySelector("[data-prac]").onclick = startPractice;
+  const d = endbar.querySelector("[data-daily]"); if (d) d.onclick = () => A.result(SLUG) ? showFinished() : startDaily();
+}
+function renderAll(anim) { renderMeta(); renderStage(anim); renderHints(false); renderRows(false); renderEnd(); }
+
+/* ---------- game flow ---------- */
+function newGame(mode, code, g, h = 0, free = 0) {
+  S = {mode, code, g: g || [], over: false, won: false, view: "map", h, free};
+  const last = S.g[S.g.length - 1];
+  if (last === code) { S.over = true; S.won = true; } else if (S.g.length >= MAX) S.over = true;
+}
+function startDaily() {
+  const st = A.loadState(SLUG), mine = st && st.code === dailyCode(A.day());
+  newGame("daily", dailyCode(A.day()), mine ? st.g : [], mine ? st.h || 0 : 0, mine ? legacyFree(st) : 0);
+  if (S.h > A.hintsUsed(SLUG)) A.set("hints:" + SLUG + ":" + A.day(), S.h);
+  renderAll(true); if (!S.over) focusInput(); else if (!A.result(SLUG)) finish(false);
+}
+const legacyFree = st => st.free != null ? st.free : st.h == null ? Math.min(CLUES, st.g.length - (st.g[st.g.length - 1] === st.code ? 1 : 0)) : 0;
+function showFinished() {
+  const st = A.loadState(SLUG), rec = A.result(SLUG), code = dailyCode(A.day());
+  const mine = st && st.code === code, g = mine ? st.g : rec && rec.detail && rec.detail.g || [];
+  newGame("daily", code, g, mine ? st.h || 0 : rec && rec.detail && rec.detail.h || 0); S.over = true; S.won = rec ? rec.won : S.won;
+  renderAll(true); setTimeout(openResults, 250);
+}
+function startPractice() {
+  const today = dailyCode(A.day()), prev = S && S.mode === "practice" ? S.code : null;
+  const opts = POOL.filter(c => c !== today && c !== prev);
+  newGame("practice", A.pick(opts)); renderAll(true); focusInput(); A.sound("tap");
+}
+function focusInput() { if (matchMedia("(pointer:fine)").matches) input.focus({preventScroll: true}); }
+function guess(c) {
+  if (!S || S.over) return;
+  if (!c) { shake(); A.sound("bad"); A.toast("No country matches that. Pick one from the list."); return; }
+  if (S.g.includes(c.code)) { shake(); A.toast(`You already guessed ${c.n}`); return; }
+  S.g.push(c.code); input.value = ""; closeSug();
+  if (c.code === S.code) { S.over = true; S.won = true; A.sound("win"); }
+  else { A.sound(S.g.length >= MAX ? "bad" : "flip"); if (S.g.length >= MAX) S.over = true; }
+  save();
+  if (S.over) S.view = "shape";
+  renderMeta(); renderRows(true); renderHints(false); renderStage(S.over);
+  if (S.over) { renderEnd(); finish(true); }
+  else if (S.g.length === 3 && !S.h && S.mode === "daily" && !A.get("ol-hinttip", false)) { A.set("ol-hinttip", true); A.toast(`Stuck? Open a clue box for ${HINT_COST} points`); }
+}
+function finish(live) {
+  const G = S;
+  // the shape lights up in the answer colour, then the view pulls back to show it on the map
+  if (live) setTimeout(() => { if (S === G && S.view === "shape") { S.view = "map"; renderStage(true); } }, 1200);
+  if (S.mode === "daily") {
+    const n = S.g.length;
+    A.record(SLUG, {won: S.won, score: S.won ? hintScore(n) : 0, bucket: S.won ? String(n) : "X", detail: {g: S.g, h: S.h || 0}, hints: S.h || 0});
+    setTimeout(() => { if (S === G) openResults(); }, live ? 2300 : 300);
+  } else if (!S.won) A.sound("bad");
+}
+const square = pct => pct >= 90 ? "🟨" : pct >= 75 ? "🟧" : "⬜";
+function shareText() {
+  const ans = BY[S.code], rows = S.g.map(code => code === S.code ? "🟩" : square(proximity(A.km(BY[code], ans))));
+  return `Outline No. ${A.day()}  ${S.won ? S.g.length : "X"}/${MAX}${S.h ? `  💡${S.h}` : ""}\n` + rows.join("");
+}
+function recapHTML() {
+  const ans = BY[S.code];
+  const rows = S.g.map((code, i) => {
+    const g = BY[code];
+    if (code === S.code) return `<li class="ok"><span class="i">${i + 1}</span><span class="nm">${A.esc(g.n)}</span><span class="st">Correct</span></li>`;
+    const km = A.km(g, ans);
+    return `<li><span class="i">${i + 1}</span><span class="nm">${A.esc(g.n)}</span><span class="st">${A.num(km)} km <span aria-hidden="true">${A.arrow(A.bearing(g, ans))}</span></span></li>`;
+  }).join("");
+  return `<div class="ol-recap"><svg viewBox="0 0 150 120" role="img" aria-label="Outline of ${A.esc(ans.n)}">${shapeSVG(S.code, 150, 120, 0, S.won ? "won" : "lost")}</svg>
+    <div><p class="ol-ans">${A.esc(ans.n)}</p><p class="ol-fact">${factHTML(ans)}</p><ol>${rows}</ol></div></div>`;
+}
+function openResults() {
+  if (!S || S.mode !== "daily") return;
+  const c = BY[S.code], n = S.g.length, score = S.won ? hintScore(n) : 0;
+  A.results({
+    title: S.won ? (n === 1 ? "First try" : n <= 3 ? "Well spotted" : "Found it") : "Not this time",
+    big: S.won ? `${n}/${MAX}` : `X/${MAX}`,
+    sub: S.won ? `${score} points${S.h ? ` (${SCORES[n - 1]} less ${Math.min(SCORES[n - 1] - score, HINT_COST * S.h)} for hints)` : ""}` : `The answer was ${c.n}. 0 points.`,
+    extra: recapHTML(),
+    shareText: shareText()
+  });
+}
+function shake() { form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake"); }
+
+/* ---------- autocomplete ---------- */
+function buildNames() {
+  NAMES = [];
+  C.forEach(c => { NAMES.push({c, t: A.norm(c.n), label: null}); (A.ALIASES[c.code] || []).forEach(a => { if (a.length > 3) NAMES.push({c, t: A.norm(a), label: a}); }); });
+}
+function search(q) {
+  q = A.norm(q); if (!q) return [];
+  const best = new Map();
+  NAMES.forEach(x => {
+    if (S && S.g.includes(x.c.code)) return;
+    let s = x.t === q ? 0 : x.t.startsWith(q) ? 1 : (" " + x.t).includes(" " + q) ? 2 : (q.length > 2 && x.t.includes(q)) ? 3 : -1;
+    if (s < 0) return; if (x.label) s += 0.5;
+    const o = best.get(x.c.code); if (!o || s < o.s) best.set(x.c.code, {c: x.c, s, label: x.label});
+  });
+  return [...best.values()].sort((a, b) => a.s - b.s || a.c.n.localeCompare(b.c.n)).slice(0, 5);
+}
+function showSug() {
+  sugg = search(input.value); active = -1;
+  if (!sugg.length) return closeSug();
+  sugEl.innerHTML = sugg.map((x, i) => `<li role="option" id="sg${i}" data-i="${i}" aria-selected="false">${A.esc(x.c.n)}${x.label && x.s >= 1 ? `<small>${A.esc(x.label)}</small>` : ""}</li>`).join("");
+  sugEl.hidden = false; input.setAttribute("aria-expanded", "true");
+}
+function closeSug() { sugEl.hidden = true; sugEl.innerHTML = ""; sugg = []; active = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); }
+function setActive(i) {
+  active = i; sugEl.querySelectorAll("li").forEach((li, j) => li.setAttribute("aria-selected", j === i ? "true" : "false"));
+  if (i >= 0) input.setAttribute("aria-activedescendant", "sg" + i);
+}
+input.addEventListener("input", showSug);
+input.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && sugg.length) { e.preventDefault(); setActive((active + 1) % sugg.length); }
+  else if (e.key === "ArrowUp" && sugg.length) { e.preventDefault(); setActive(active <= 0 ? sugg.length - 1 : active - 1); }
+  else if (e.key === "Escape") closeSug();
+});
+input.addEventListener("blur", () => setTimeout(closeSug, 150));
+sugEl.addEventListener("mousedown", e => e.preventDefault());
+sugEl.addEventListener("click", e => { const li = e.target.closest("li"); if (li && sugg[+li.dataset.i]) guess(sugg[+li.dataset.i].c); });
+form.addEventListener("submit", e => {
+  e.preventDefault(); const text = input.value.trim();
+  if (!text) { shake(); return; }
+  const c = active >= 0 && sugg[active] ? sugg[active].c : A.findCountry(IDX, text) || (search(text)[0] || {}).c || null;
+  guess(c);
+});
+window.addEventListener("resize", () => { clearTimeout(resizeT); resizeT = setTimeout(() => renderStage(false), 120); });
+
+/* ---------- boot ---------- */
+Promise.all([A.data("countries.json"), A.world("50m"), A.data("cities.json")]).then(([countries, world, cities]) => {
+  C = countries; W = world; CITIES = cities;
+  W.features.forEach(f => f.id = String(f.id).padStart(3, "0"));
+  // the 50m map gives Ashmore and Cartier Islands Australia's id; keep the larger shape for any shared id
+  W.features.forEach(f => { const o = W.byNum[f.id]; if (o && o !== f && d3.geoArea(f) < 2 * Math.PI && (d3.geoArea(o) > 2 * Math.PI || d3.geoArea(f) > d3.geoArea(o))) W.byNum[f.id] = f; });
+  C.forEach(c => BY[c.code] = c); IDX = A.countryIndex(C); buildNames();
+  POOL = C.filter(c => eligible(c) && W.byNum[c.num]).map(c => c.code).sort();
+  window.__test = {answer: () => S && S.code, daily: () => dailyCode(A.day()), dailyFor: dailyCode, pool: () => POOL.slice(), state: () => S && JSON.parse(JSON.stringify(S)),
+    shapeInfo: code => { const m = shapeModel(code); return m && {n: m.n, total: m.total, far: m.far.length, area: Math.round(m.area)}; }, shapePath, shapeSVG, name: code => BY[code].n};
+  stage.innerHTML = "";
+  $("mode").textContent = `No. ${A.day()}`;
+  A.splash({onPlay: startDaily, onPractice: startPractice, onResults: showFinished});
+}).catch(err => { stage.innerHTML = `<div class="loading">Could not load the map. Please reload.</div>`; console.warn(err); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Size one shadow against another. How big is it really? A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/shadows/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Shadows · Inkling">
+<meta property="og:description" content="Size one shadow against another. How big is it really? A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Shadows · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+:root{--sil:#161616;--ghost:#8d9399}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sil:#dedfdc;--ghost:#7c8186}}
+:root[data-theme="dark"]{--sil:#dedfdc;--ghost:#7c8186}
+.alm-game.sh{height:calc(100vh - 58px);height:calc(100dvh - 58px);max-width:560px;padding:10px 14px 12px;gap:8px;overflow:hidden}
+.sh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;flex:none}
+.sh-pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.sh-pips li{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,color .25s}
+.sh-pips li.now{border:2px solid var(--ink);color:var(--ink)}
+.sh-pips li.s-good{background:var(--good);border-color:var(--good);color:#fff}
+.sh-pips li.s-near{background:var(--near);border-color:var(--near);color:#121212}
+.sh-pips li.s-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.sh-pips li.pop{animation:pop .25s}
+.sh-total{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.sh-total b{font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.sh-total .chip{margin-right:4px;background:var(--game);border-color:transparent;color:#121212}
+.sh-card{flex:none;background:var(--game);color:#121212;border-radius:8px;padding:9px 14px 10px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.sh-card .fam{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700}
+.sh-card .fam i{font-style:normal;font-weight:600;opacity:.7}
+.sh-card p{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.12;text-wrap:balance}
+.sh-card small{font-size:13px;font-weight:600;opacity:.8}
+.sh-card.in{animation:cardIn .34s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes cardIn{from{transform:translateY(-10px) rotate(-1deg);opacity:0}}
+.sh-stage{flex:1 1 auto;min-height:0;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize;outline:none;border-radius:6px}
+.sh-stage:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sh-stage.done{cursor:default}
+.sh-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.sil path{fill:var(--sil);fill-rule:evenodd}
+.sil path.cut{fill:none;stroke:var(--bg);stroke-linecap:round;stroke-linejoin:round}
+.sil.ghost path:not(.cut){fill:var(--ghost)}
+.truthfill path{fill:var(--game);fill-rule:evenodd}
+.truthfill{opacity:.5}
+.ring path{fill:#000;fill-rule:evenodd}
+.sh-ground{stroke:var(--ink);stroke-width:1.5}
+.sh-lab{font-family:var(--body);font-size:13px;font-weight:700;fill:var(--ink)}
+.sh-lab tspan.v{font-weight:600;fill:var(--muted)}
+.sh-lab.t tspan.v{fill:var(--ink)}
+.sh-handle circle{fill:var(--game);stroke:var(--ink);stroke-width:2}
+.sh-handle path{fill:none;stroke:#121212;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sh-stage:focus-visible .sh-handle circle{stroke:var(--accent);stroke-width:3}
+.sh-band line{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 4}
+.sh-band rect{fill:var(--game);opacity:.35}
+.sh-band text{font-family:var(--body);font-size:11px;font-weight:700;fill:var(--muted)}
+.sh-panel{flex:none;height:112px;display:flex;flex-direction:column;justify-content:center;gap:6px;overflow:hidden}
+.sh-read{text-align:center;font-size:15px;font-weight:600;color:var(--muted);line-height:1.2;min-height:20px}
+.sh-read b{font-family:var(--display);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sh-sl{display:flex;align-items:center;gap:10px}
+.sh-step{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:transform .08s}
+.sh-step:hover{background:var(--soft)}
+.sh-step:active{transform:scale(.94)}
+.sh-step svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.sh-range{position:relative;flex:1;height:44px;display:flex;align-items:center}
+.sh-range .hb{position:absolute;top:50%;height:12px;margin-top:-6px;background:var(--game);border:1.5px solid var(--ink);border-radius:3px;pointer-events:none;display:none}
+.sh-range.hinted .hb{display:block}
+input.sh-in{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;position:relative}
+input.sh-in::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}
+input.sh-in::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+input.sh-in::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--game);border:2px solid var(--ink);margin-top:-11px}
+input.sh-in::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--game);border:2px solid var(--ink)}
+.sh-res{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;text-align:center;line-height:1.1}
+.sh-res b{font-family:var(--display);font-size:24px}
+.sh-you{text-align:center;color:var(--muted);font-size:14px;font-weight:600;line-height:1.2}
+.sh-fact{margin:0;text-align:center;font-size:14px;line-height:1.35;color:var(--ink);text-wrap:balance}
+.tag{font-weight:800;border-radius:3px;padding:1px 7px;font-variant-numeric:tabular-nums;font-size:14px}
+.tag.s-good{background:var(--good);color:#fff}.tag.s-near{background:var(--near);color:#121212}.tag.s-bad{background:var(--bad);color:#fff}
+.sh-bar{flex:none;display:flex;gap:8px;justify-content:center}
+.sh-bar .btn{flex:1;max-width:320px}
+/* results */
+.sh-list{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.sh-list li{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sh-list svg{display:block;width:92px;height:58px}
+.sh-list .q{line-height:1.25;min-width:0}
+.sh-list .q small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sh-key{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.sh-key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+.sh-help-ex{background:var(--soft);border-radius:6px;padding:10px 12px;margin:8px 0 12px;font-size:14px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.sh-help-ex svg{width:120px;height:86px;display:block}
+.sh-help-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.sh-help-tbl td{padding:4px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sh-help-tbl td:last-child{text-align:right;font-weight:700}
+@media (max-height:680px){.sh-card{min-height:66px}.sh-card p{font-size:20px}.sh-panel{height:106px}}
+@media (min-width:700px) and (min-height:640px){
+  .alm-game.sh{max-width:680px;padding-top:16px;gap:12px}
+  .sh-card{min-height:88px;padding:12px 20px}.sh-card p{font-size:28px}
+  .sh-panel{height:118px}
+  .sh-lab{font-size:14px}
+  .sh-fact{font-size:15px}
+}
+</style>
+</head>
+<body data-game="shadows">
+<main class="alm-game sh" id="game">
+  <div class="sh-top">
+    <ol class="sh-pips" id="pips" aria-label="Rounds"></ol>
+    <div class="sh-total"><span id="mode"></span>Total <b id="total">0</b><span>/ 500</span></div>
+  </div>
+  <div class="sh-card" id="card" aria-live="polite"><div class="fam" id="fam">&nbsp;</div><p id="qq">&nbsp;</p><small id="qs">&nbsp;</small></div>
+  <div class="sh-stage" id="stage" tabindex="0" role="slider" aria-label="Size of the shadow" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg id="svg" aria-hidden="true"></svg></div>
+  <div class="sh-panel" id="panel" aria-live="polite"></div>
+  <div class="sh-bar" id="bar"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "shadows", ROUNDS = 5, SPAN = Math.log(100), HINT_COST = 25, TOL = Math.log(1.05), ZERO = Math.log(3);
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS = "http://www.w3.org/2000/svg";
+
+/* ---------- objects and their measured shapes ---------- */
+let OBJ = [], BY = {}, PAIRS = [];
+function measure() {
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("style", "position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden");
+  document.body.appendChild(svg);
+  OBJ.forEach(o => {
+    const g = document.createElementNS(NS, "g"); g.innerHTML = o.p.map(d => `<path d="${d}"/>`).join(""); svg.appendChild(g);
+    const b = g.getBBox(); o.bb = {x: b.x, y: b.y, w: b.width, h: b.height};
+    o.mu = o.mu || (o.ax === "w" ? b.width : b.height);
+    o.k = o.m / o.mu;                       /* metres per drawing unit at true size */
+    o.vis = Math.max(b.width, b.height) * o.k;
+    o.tier = o.vis < 1e-3 ? 1 : o.vis < .6 ? 2 : o.vis < 30 ? 3 : o.vis < 1500 ? 4 : 5;
+    o.svg = o.p.map(d => `<path d="${d}"/>`).join("");
+    o.cuts = o.c.map(c => `<path class="cut" d="${c.d}" stroke-width="${c.w}"/>`).join("");
+  });
+  svg.remove();
+}
+/* every pair close enough in size to share a stage (a favourite may be up to 11x apart, others 9x, so the
+   smaller shadow still reads); the more familiar object is the reference. Two plain discs (rd) of
+   near-equal size, like Uranus and Neptune, make a dull round and are skipped. */
+function makePairs(fav) {
+  const favs = new Set(fav.map(p => p.join(">")));
+  for (let i = 0; i < OBJ.length; i++) for (let j = i + 1; j < OBJ.length; j++) {
+    const a = OBJ[i], b = OBJ[j], r = Math.max(a.vis, b.vis) / Math.min(a.vis, b.vis);
+    if (r > (favs.has(a.id + ">" + b.id) || favs.has(b.id + ">" + a.id) ? 11 : 9)) continue;
+    if (a.rd && b.rd && Math.max(a.m, b.m) / Math.min(a.m, b.m) < 1.3) continue;
+    let ref = a, tg = b;
+    if (b.fam > a.fam || (b.fam === a.fam && A.hash(a.id + b.id) & 1)) { ref = b; tg = a; }
+    if (favs.has(tg.id + ">" + ref.id)) { const t = ref; ref = tg; tg = t; }
+    PAIRS.push({r: ref.id, t: tg.id, tier: ref.tier, w: favs.has(ref.id + ">" + tg.id) ? 4 : 1});
+  }
+}
+function makeSet(rng) {
+  const used = new Set(), out = [];
+  for (let tier = 1; tier <= ROUNDS; tier++) {
+    let pool = PAIRS.filter(p => p.tier === tier && !used.has(p.r) && !used.has(p.t));
+    if (!pool.length) pool = PAIRS.filter(p => p.tier === tier);
+    const tot = pool.reduce((s, p) => s + p.w, 0); let x = rng() * tot, pick = pool[0];
+    for (const p of pool) { x -= p.w; if (x < 0) { pick = p; break; } }
+    used.add(pick.r); used.add(pick.t);
+    out.push({r: pick.r, t: pick.t, p: .2 + .6 * rng(), q: .15 + .7 * rng()});
+  }
+  return out;
+}
+
+/* ---------- formatting ---------- */
+function sig(x, n) { const p = Math.floor(Math.log10(Math.abs(x))) - n + 1, f = Math.pow(10, p); return Math.round(x / f) * f; }
+function nfmt(x, n) { const r = sig(x, n); if (r >= 1000) return Math.round(r).toLocaleString("en-US"); const d = Math.max(0, n - 1 - Math.floor(Math.log10(r) + 1e-9)); return r.toFixed(Math.min(d, 6)).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ""); }
+function len(m) {
+  if (m >= 1e9) return nfmt(m / 1e9, 3) + " million km";
+  if (m >= 1e5) return nfmt(m / 1e3, 3) + " km";
+  if (m >= 1) return nfmt(m, 3) + " m";
+  if (m >= .01) return nfmt(m * 100, m >= .1 ? 2 : 3) + " cm";
+  if (m >= 1e-5) return nfmt(m * 1000, 2) + " mm";
+  return nfmt(m * 1e6, 2) + " µm";
+}
+const DIMQ = d => d.startsWith("tall") ? "How tall" : d === "long" ? "How long" : d === "thick" ? "How thick" : "How wide";
+const lc = s => s.replace(/^(A|An|The) /, m => m.toLowerCase());
+const dimShort = d => d === "tall above sea level" ? "high" : d === "tall at the shoulder" ? "at the shoulder" : d;
+
+/* ---------- scoring ---------- */
+const ptsFor = e => e <= TOL ? 100 : e >= ZERO ? 0 : Math.round(100 * (1 - (e - TOL) / (ZERO - TOL)));
+const tier = p => p >= 80 ? "good" : p >= 50 ? "near" : "bad";
+const bucketOf = t => t >= 450 ? "450-500" : t >= 400 ? "400-449" : t >= 300 ? "300-399" : t >= 200 ? "200-299" : "0-199";
+const titleOf = t => t >= 460 ? "A perfect eye for scale" : t >= 400 ? "Sharp eye" : t >= 300 ? "Well judged" : t >= 200 ? "Roughly right" : "Tricky shadows";
+
+/* ---------- state ---------- */
+let G = null; /* {mode, set, rounds:[{g, h}], cur:{g, h}, idx, phase} ; g = ln(guessed size in metres) */
+const R = k => BY[G.set[k].r], T = k => BY[G.set[k].t];
+const truthL = k => Math.log(T(k).m);
+const rangeOf = k => { const lo = truthL(k) - G.set[k].p * SPAN; return [lo, lo + SPAN]; };
+const bandOf = k => { const lo = truthL(k) - G.set[k].q * Math.log(2); return [lo, lo + Math.log(2)]; };
+function roundScore(k) { const r = G.rounds[k], e = Math.abs(r.g - truthL(k)), raw = ptsFor(e); return {e, raw, p: Math.max(0, raw - (r.h ? HINT_COST : 0))}; }
+const total = () => G.rounds.reduce((s, _, k) => s + roundScore(k).p, 0);
+function save() { if (G && G.mode === "daily") A.saveState(SLUG, {rounds: G.rounds, h: G.phase === "aim" ? G.cur.h : 0}); }
+
+/* ---------- drawing ---------- */
+function mk(tag, attrs, parent, html) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+/* lay out a reference and a target (at one or two sizes) side by side on one ground line */
+function layout(W, H, ref, tg, sizes, opt = {}) {
+  const ground = H - (opt.labels ? 40 : 3), top = opt.top || 4, gap = opt.gap != null ? opt.gap : Math.max(14, W * .06), side = opt.side || 6;
+  const rk = ref.k, rw = ref.bb.w * rk, rh = ref.bb.h * rk;
+  const tks = sizes.map(m => m / tg.mu), tw = Math.max(...tks.map(k => tg.bb.w * k)), th = Math.max(...tks.map(k => tg.bb.h * k));
+  const px = Math.min((ground - top) / Math.max(rh, th), (W - 2 * side - gap) / (rw + tw));
+  const totalW = (rw + tw) * px + gap, x0 = (W - totalW) / 2;
+  const refBox = {x: x0, w: rw * px, h: rh * px}, tcx = x0 + rw * px + gap + tw * px / 2;
+  const place = (o, k, left) => `translate(${(left - o.bb.x * k * px).toFixed(2)},${(ground - (o.bb.y + o.bb.h) * k * px).toFixed(2)}) scale(${(k * px).toPrecision(6)})`;
+  return {ground, px, refBox, refT: place(ref, rk, x0), tcx,
+    tgT: tks.map(k => place(tg, k, tcx - tg.bb.w * k * px / 2)), tgBox: tks.map(k => ({x: tcx - tg.bb.w * k * px / 2, w: tg.bb.w * k * px, h: tg.bb.h * k * px}))};
+}
+let VIEW = null; /* svg nodes for the live stage */
+function buildStage() {
+  const svg = $("svg"), st = $("stage"), W = st.clientWidth || 360, H = st.clientHeight || 300;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const k = G.idx, ref = R(k), tg = T(k);
+  const defs = mk("defs", {}, svg, `<filter id="shRing" filterUnits="userSpaceOnUse" x="-40" y="-40" width="${W + 80}" height="${H + 80}"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood id="shFlood" style="flood-color:var(--ink)"/><feComposite in2="o" operator="in"/></filter>`);
+  const band = mk("g", {class: "sh-band"}, svg);
+  mk("line", {class: "sh-ground", x1: 0, x2: W, y1: 0, y2: 0, id: "gline"}, svg);
+  const tf = mk("g", {class: "truthfill", style: "display:none"}, svg), tfi = mk("g", {}, tf, tg.svg);
+  const refG = mk("g", {class: "sil"}, svg), refI = mk("g", {}, refG, ref.svg + ref.cuts);
+  const tgG = mk("g", {class: "sil"}, svg), tgI = mk("g", {}, tgG, tg.svg + tg.cuts);
+  const ring = mk("g", {class: "ring", filter: "url(#shRing)", style: "display:none"}, svg), ringI = mk("g", {}, ring, tg.svg);
+  const handle = mk("g", {class: "sh-handle"}, svg, `<circle r="13"/><path d="M-4.5 -2l4.5 -4.5 4.5 4.5M-4.5 2l4.5 4.5 4.5 -4.5"/>`);
+  const labR = mk("text", {class: "sh-lab", "text-anchor": "middle"}, svg), labT = mk("text", {class: "sh-lab t", "text-anchor": "middle"}, svg);
+  VIEW = {W, H, svg, band, tf, tfi, refI, tgG, tgI, ring, ringI, handle, labR, labT};
+}
+function setLabel(el, x, name, val) {
+  el.innerHTML = `<tspan x="${x.toFixed(1)}" dy="0">${A.esc(name)}</tspan><tspan class="v" x="${x.toFixed(1)}" dy="16">${A.esc(val)}</tspan>`;
+}
+/* sizes: [guess] while aiming, [guess, truth] after the reveal */
+function draw(sizes, opts = {}) {
+  if (!VIEW) buildStage();
+  const V = VIEW, k = G.idx, ref = R(k), tg = T(k), rev = sizes.length > 1;
+  const L = layout(V.W, V.H, ref, tg, sizes, {labels: true, top: rev ? 6 : 34});
+  $("gline").setAttribute("y1", L.ground); $("gline").setAttribute("y2", L.ground);
+  V.refI.setAttribute("transform", L.refT); V.tgI.setAttribute("transform", L.tgT[0]);
+  V.tgG.classList.toggle("ghost", rev);
+  V.tf.style.display = V.ring.style.display = rev ? "" : "none";
+  if (rev) { V.tfi.setAttribute("transform", L.tgT[1]); V.ringI.setAttribute("transform", L.tgT[1]); }
+  const b = L.tgBox[0];
+  V.handle.style.display = rev || G.phase !== "aim" ? "none" : "";
+  V.handle.setAttribute("transform", `translate(${(b.x + b.w / 2).toFixed(1)},${Math.max(14, L.ground - b.h - 18).toFixed(1)})`);
+  /* labels under each shape, pushed apart if they would collide */
+  let xr = L.refBox.x + L.refBox.w / 2, xt = L.tcx;
+  const wr = Math.max(ref.s.length, 6) * 7.4, wt = Math.max(tg.s.length, 6) * 7.4, need = (wr + wt) / 2 + 10;
+  if (xt - xr < need) { const mid = (xr + xt) / 2; xr = mid - need / 2; xt = mid + need / 2; }
+  xr = Math.max(wr / 2 + 2, xr); xt = Math.min(V.W - wt / 2 - 2, xt);
+  if (xt - xr < need) xr = xt - need;
+  V.labR.setAttribute("y", L.ground + 17); V.labT.setAttribute("y", L.ground + 17);
+  setLabel(V.labR, xr, ref.s, ref.v);
+  setLabel(V.labT, xt, tg.s, opts.tval || len(sizes[0]));
+  /* the hint band: dashed lines at the heights the target would have at either end of the 2x range */
+  V.band.innerHTML = "";
+  if (!rev && G.cur && G.cur.h) {
+    const [lo, hi] = bandOf(k), s = Math.exp(G.cur.g), h0 = b.h * Math.exp(lo) / s, h1 = b.h * Math.exp(hi) / s;
+    const x1 = Math.max(0, b.x - 16), x2 = Math.min(V.W, b.x + b.w + 16);
+    if (L.ground - h1 > -2) mk("rect", {x: x1, y: L.ground - h1, width: x2 - x1, height: h1 - h0}, V.band);
+    [h0, h1].forEach(h => { if (L.ground - h > -2) mk("line", {x1, x2, y1: L.ground - h, y2: L.ground - h}, V.band); });
+  }
+}
+
+/* ---------- thumbnails for the recap ---------- */
+function thumb(k, w = 92, h = 58) {
+  const ref = R(k), tg = T(k), r = G.rounds[k], L = layout(w, h, ref, tg, [Math.exp(r.g), tg.m], {gap: 6, side: 3, top: 3});
+  const id = "thR" + k + Math.floor(Math.random() * 1e6);
+  return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><filter id="${id}" filterUnits="userSpaceOnUse" x="-10" y="-10" width="${w + 20}" height="${h + 20}"><feMorphology in="SourceAlpha" operator="dilate" radius="1.2" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood style="flood-color:var(--ink)"/><feComposite in2="o" operator="in"/></filter></defs>
+    <line class="sh-ground" x1="0" x2="${w}" y1="${L.ground}" y2="${L.ground}" style="stroke-width:1"/>
+    <g class="truthfill"><g transform="${L.tgT[1]}">${tg.svg}</g></g>
+    <g class="sil"><g transform="${L.refT}">${ref.svg}</g></g>
+    <g class="sil ghost"><g transform="${L.tgT[0]}">${tg.svg}</g></g>
+    <g class="ring" filter="url(#${id})"><g transform="${L.tgT[1]}">${tg.svg}</g></g></svg>`;
+}
+
+/* ---------- rounds ---------- */
+function drawPips(popAt) {
+  $("pips").innerHTML = G.set.map((_, k) => {
+    const done = k < G.rounds.length, s = done ? roundScore(k) : null, now = k === G.idx && G.phase === "aim";
+    return `<li class="${done ? "s-" + tier(s.p) : now ? "now" : ""}${k === popAt ? " pop" : ""}" aria-label="Round ${k + 1}: ${done ? s.p + " points" : now ? "current" : "not played"}">${done ? s.p : k + 1}</li>`;
+  }).join("");
+}
+function countTo(to) {
+  const el = $("total"), from = +el.textContent || 0;
+  if (reduce || from === to) { el.textContent = to; return; }
+  const t0 = performance.now(), step = now => { const f = Math.min(1, (now - t0) / 650); el.textContent = Math.round(from + (to - from) * (1 - (1 - f) ** 3)); if (f < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+}
+function setCard(animate) {
+  const ref = R(G.idx), tg = T(G.idx);
+  $("fam").innerHTML = `<span>Round ${G.idx + 1} of ${ROUNDS}</span><i>Size the shadow</i>`;
+  $("qq").textContent = `${DIMQ(tg.d)} is ${lc(tg.n)}?`;
+  $("qs").textContent = `Next to ${lc(ref.n)}, ${ref.v} ${ref.d}`;
+  const c = $("card"); c.classList.remove("in"); void c.offsetWidth; if (animate && !reduce) c.classList.add("in");
+}
+function setBar(list) {
+  const box = $("bar"); box.innerHTML = "";
+  list.forEach(b => { const e = document.createElement("button"); e.type = "button"; e.className = "btn" + (b.primary ? " primary" : ""); e.textContent = b.label; if (b.id) e.id = b.id; e.onclick = b.on; box.appendChild(e); });
+}
+const MINUS = '<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>', PLUS = '<svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg>';
+function panelAim() {
+  const tg = T(G.idx);
+  $("panel").innerHTML = `<div class="sh-read" id="read"></div>
+    <div class="sh-sl"><button class="sh-step" type="button" id="dn" aria-label="Smaller">${MINUS}</button>
+    <div class="sh-range" id="rng"><div class="hb" id="hb"></div><input class="sh-in" id="in" type="range" min="0" max="1000" step="1" aria-label="Size of the ${A.esc(tg.s.toLowerCase())}"></div>
+    <button class="sh-step" type="button" id="up" aria-label="Bigger">${PLUS}</button></div>`;
+  $("in").addEventListener("input", e => setG(rangeOf(G.idx)[0] + SPAN * e.target.value / 1000, false, true));
+  $("dn").onclick = () => nudge(-Math.log(1.03)); $("up").onclick = () => nudge(Math.log(1.03));
+}
+function setRead() {
+  const tg = T(G.idx), m = Math.exp(G.cur.g), txt = `${len(m)} ${dimShort(tg.d)}`;
+  if ($("read")) $("read").innerHTML = `Your ${A.esc(tg.s.toLowerCase().replace(/^(the|a) /, ""))}: <b>${A.esc(len(m))}</b> ${A.esc(dimShort(tg.d))}`;
+  $("stage").setAttribute("aria-valuetext", txt);
+  const [lo] = rangeOf(G.idx), v = Math.round(1000 * (G.cur.g - lo) / SPAN);
+  $("stage").setAttribute("aria-valuenow", v); $("stage").setAttribute("aria-valuemin", 0); $("stage").setAttribute("aria-valuemax", 1000);
+  const inp = $("in"); if (inp && +inp.value !== v) inp.value = v; if (inp) inp.setAttribute("aria-valuetext", txt);
+  const hb = $("hb");
+  if (hb) { const on = !!G.cur.h; $("rng").classList.toggle("hinted", on);
+    if (on) { const [a, b] = bandOf(G.idx), r = $("in").clientWidth || 200, pad = 13, x = g => pad + (r - 2 * pad) * (g - lo) / SPAN; hb.style.left = x(a).toFixed(1) + "px"; hb.style.width = (x(b) - x(a)).toFixed(1) + "px"; } }
+}
+let lastTick = 0;
+function setG(g, quiet, fromSlider) {
+  const [lo, hi] = rangeOf(G.idx); g = Math.min(hi, Math.max(lo, g));
+  const before = G.cur.g; G.cur.g = g; setRead(); draw([Math.exp(g)]);
+  if (!quiet && Math.floor((g - lo) / (SPAN / 40)) !== Math.floor((before - lo) / (SPAN / 40))) { const n = performance.now(); if (n - lastTick > 70) { lastTick = n; A.sound("flip"); } }
+}
+function nudge(d) { if (G && G.phase === "aim") { setG(G.cur.g + d, true); A.sound("tap"); } }
+
+function start(mode, saved) {
+  const rng = mode === "daily" ? A.dailyRng(SLUG, "set") : A.rng((Math.random() * 4294967296) >>> 0);
+  G = {mode, set: makeSet(rng), rounds: [], cur: {g: 0, h: 0}, idx: 0, phase: "aim"};
+  if (saved && Array.isArray(saved.rounds)) G.rounds = saved.rounds.slice(0, ROUNDS);
+  $("mode").innerHTML = mode === "practice" ? `<span class="chip">Practice</span>` : "";
+  $("total").textContent = total();
+  if (G.rounds.length >= ROUNDS) return finish(false);
+  if (mode === "daily" && A.result(SLUG)) return doneElsewhere();
+  G.idx = G.rounds.length;
+  beginRound(saved && saved.h || 0, true);
+}
+function beginRound(h, animate) {
+  G.phase = "aim"; VIEW = null;
+  const [lo] = rangeOf(G.idx);
+  G.cur = {g: lo + SPAN / 2, h: h || 0};
+  $("stage").classList.remove("done"); $("stage").tabIndex = 0;
+  setCard(animate); panelAim(); buildStage(); setRead(); draw([Math.exp(G.cur.g)]); drawPips(); setHint();
+  setBar([{label: "Lock in size", primary: true, id: "go", on: check}]);
+  if (animate && !reduce) { $("svg").animate([{opacity: 0, transform: "translateY(6px)"}, {opacity: 1, transform: "none"}], {duration: 300, easing: "ease-out"}); }
+}
+function check() {
+  if (!G || G.phase !== "aim") return;
+  G.phase = "reveal"; A.hint(null);
+  G.rounds.push({g: G.cur.g, h: G.cur.h}); save();
+  const k = G.idx, last = G.rounds.length === ROUNDS;
+  if (last && G.mode === "daily") recordDaily();
+  showResult(k, true);
+  const s = roundScore(k);
+  setTimeout(() => A.sound(s.p >= 80 ? "good" : s.p >= 50 ? "flip" : "bad"), reduce ? 0 : 650);
+  drawPips(k); countTo(total());
+  setBar([{label: last ? "See all five" : "Next shadow", primary: true, id: "go", on: () => { if (last) finish(true); else { G.idx++; beginRound(0, true); } }}]);
+  setTimeout(() => { const b = $("go"); if (b) b.focus({preventScroll: true}); }, 50);
+}
+function errText(k) {
+  const d = G.rounds[k].g - truthL(k), f = Math.exp(Math.abs(d));
+  if (f < 1.01) return "Spot on";
+  if (f >= 2) return `${nfmt(f, 2)}× too ${d > 0 ? "big" : "small"}`;
+  return d > 0 ? `${Math.round((f - 1) * 100)}% too big` : `${Math.round((1 - 1 / f) * 100)}% too small`;
+}
+function showResult(k, animate) {
+  const tg = T(k), r = G.rounds[k], s = roundScore(k), gm = Math.exp(r.g);
+  if (!VIEW || G.idx !== k) { G.idx = k; VIEW = null; buildStage(); }
+  $("stage").classList.add("done"); $("stage").tabIndex = -1;
+  const t = tier(s.p);
+  $("panel").innerHTML = `<div class="sh-res"><span><b>${A.esc(tg.v)}</b> ${A.esc(dimShort(tg.d))}</span><span class="tag s-${t}">+${s.p}</span></div><div class="sh-you">You said ${A.esc(len(gm))}: ${A.esc(errText(k).replace(/^Spot on$/, "spot on"))}${r.h ? `. Hint −${HINT_COST}` : ""}</div><p class="sh-fact">${A.esc(tg.f)}</p>`;
+  if (!animate || reduce) { draw([gm, tg.m], {tval: tg.v}); return; }
+  /* the true outline grows (or shrinks) out of your guess while the view refits */
+  const t0 = performance.now(), from = Math.log(gm), to = Math.log(tg.m);
+  const step = now => { const f = Math.min(1, (now - t0) / 750), e = 1 - Math.pow(1 - f, 3), cur = Math.exp(from + (to - from) * e);
+    if (G.phase !== "reveal" || G.idx !== k) return;
+    draw([gm, cur], {tval: f < 1 ? len(cur) : tg.v}); if (f < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function recordDaily() {
+  if (A.result(SLUG)) return;
+  const tot = total(), sc = G.rounds.map((_, k) => roundScore(k));
+  A.record(SLUG, {won: tot >= 300, score: tot, bucket: bucketOf(tot), detail: {p: sc.map(s => s.p)}});
+}
+function finish(fresh) {
+  G.phase = "end"; G.idx = ROUNDS - 1; A.hint(null); VIEW = null;
+  if (G.mode === "daily") recordDaily();
+  setCard(false); G.phase = "reveal"; showResult(ROUNDS - 1, false); G.phase = "end";
+  const tot = total(); $("total").textContent = tot; drawPips();
+  const daily = G.mode === "daily";
+  if (daily) setBar([{label: "Practice", on: () => start("practice")}, {label: "See results", primary: true, id: "go", on: showResults}]);
+  else setBar([{label: A.archive ? `Back to No. ${A.day()}` : "Daily puzzle", on: () => start("daily", A.loadState(SLUG))}, {label: "Play again", primary: true, id: "go", on: () => start("practice")}]);
+  if (fresh) A.sound(tot >= 300 ? "win" : "flip");
+  setTimeout(() => { if (G && G.phase === "end") daily ? showResults() : showPractice(); }, fresh ? 450 : 200);
+}
+
+/* ---------- results ---------- */
+function listHTML() {
+  return `<ol class="sh-list">${G.rounds.map((r, k) => { const s = roundScore(k), tg = T(k), ref = R(k);
+    return `<li>${thumb(k)}<span class="q">${A.esc(tg.s)} <span style="color:var(--muted)">next to</span> ${A.esc(ref.s)}<small>${A.esc(tg.v)} ${A.esc(dimShort(tg.d))}. You said ${A.esc(len(Math.exp(r.g)))}.</small></span><span class="tag s-${tier(s.p)}">${s.p}${r.h ? "*" : ""}</span></li>`; }).join("")}</ol>
+    <div class="sh-key"><span><i style="background:var(--ghost)"></i>Your size</span><span><i style="background:var(--game);box-shadow:inset 0 0 0 1.5px var(--ink)"></i>True size</span>${G.rounds.some(r => r.h) ? "<span>* Hint used</span>" : ""}</div>`;
+}
+function shareText() {
+  const sc = G.rounds.map((_, k) => roundScore(k)), hints = G.rounds.filter(r => r.h).length;
+  return `Shadows No. ${A.day()}  ${total()}/500\n${sc.map(s => s.p >= 80 ? "🟩" : s.p >= 50 ? "🟨" : "⬜").join("")}` + (hints ? `\n💡 ${hints}` : "");
+}
+function avgOff() { const e = G.rounds.reduce((s, r, k) => s + Math.abs(r.g - truthL(k)), 0) / G.rounds.length; return Math.round((Math.exp(e) - 1) * 100); }
+function showResults() {
+  if (!G || G.mode !== "daily") return;
+  const tot = total();
+  A.results({title: titleOf(tot), big: `${tot}/500`, sub: `On average your shadows were ${avgOff()}% off. ${tot >= 300 ? "That counts as a win." : `${300 - tot} short of the 300 points that win the day.`}`, shareText: shareText(), extra: listHTML()});
+}
+function showPractice() {
+  const tot = total();
+  const m = A.modal({title: titleOf(tot), body: `<div class="res-big">${tot}/500</div><p class="res-sub">Practice round. On average you were ${avgOff()}% off.</p>${listHTML()}<div class="row center" style="margin-top:16px"><button class="btn primary" data-again>Play again</button></div>`});
+  m.el.querySelector("h2").classList.add("res-title");
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); start("practice"); };
+}
+function doneElsewhere() {
+  const r = A.result(SLUG); G.phase = "end"; A.hint(null);
+  $("total").textContent = r.score || 0; $("panel").innerHTML = `<p class="sh-fact">You’ve finished this puzzle on another device.</p>`;
+  setBar([{label: "Practice", primary: true, on: () => start("practice")}]);
+  A.results({title: titleOf(r.score || 0), big: `${r.score || 0}/500`, sub: "Played on another device"});
+}
+
+/* ---------- hint: show a 2x range that contains the answer ---------- */
+function setHint() {
+  if (!G || G.phase !== "aim") return A.hint(null);
+  if (G.cur.h) return A.hint({label: "The range is already showing", left: 0, use: () => {}});
+  A.hint({label: "Show a 2× range that contains the true size", cost: `Costs ${HINT_COST} points this round`, left: 1, counts: G.mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!G || G.phase !== "aim" || G.cur.h) return;
+  G.cur.h = 1; save(); setRead(); draw([Math.exp(G.cur.g)]); setHint(); A.sound("flip");
+  const [a, b] = bandOf(G.idx), tg = T(G.idx);
+  return `It’s between ${len(Math.exp(a))} and ${len(Math.exp(b))} ${dimShort(tg.d)}. The band is marked on the stage and the slider.`;
+}
+
+/* ---------- input ---------- */
+let drag = null;
+const st = $("stage");
+st.addEventListener("pointerdown", e => { if (!G || G.phase !== "aim") return; drag = {y: e.clientY, g: G.cur.g, h: st.clientHeight || 300}; st.setPointerCapture(e.pointerId); e.preventDefault(); });
+st.addEventListener("pointermove", e => { if (!drag) return; setG(drag.g + (drag.y - e.clientY) * SPAN / (drag.h * 1.3)); });
+const endDrag = () => { drag = null; };
+st.addEventListener("pointerup", endDrag); st.addEventListener("pointercancel", endDrag);
+st.addEventListener("wheel", e => { if (!G || G.phase !== "aim") return; e.preventDefault(); setG(G.cur.g - Math.sign(e.deltaY) * Math.log(1.03), true); }, {passive: false});
+st.addEventListener("keydown", e => {
+  if (!G) return;
+  if (e.key === "Enter") { const b = $("go"); if (b) { b.click(); e.preventDefault(); } return; }
+  if (G.phase !== "aim") return;
+  const step = e.shiftKey ? Math.log(1.1) : Math.log(1.01);
+  const d = {ArrowUp: step, ArrowRight: step, ArrowDown: -step, ArrowLeft: -step, PageUp: Math.log(1.25), PageDown: -Math.log(1.25)}[e.key];
+  if (d) { setG(G.cur.g + d); e.preventDefault(); }
+  else if (e.key === "+" || e.key === "=") { nudge(Math.log(1.03)); e.preventDefault(); }
+  else if (e.key === "-" || e.key === "_") { nudge(-Math.log(1.03)); e.preventDefault(); }
+});
+let rz = null; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (!G || !G.set) return; VIEW = null;
+  if (G.phase === "aim") { buildStage(); setRead(); draw([Math.exp(G.cur.g)]); } else { const k = Math.min(G.idx, G.rounds.length - 1); if (k >= 0) { const ph = G.phase; G.phase = "reveal"; showResult(k, false); G.phase = ph; } } }, 80); });
+
+/* ---------- help + stats ---------- */
+A.statsOpts[SLUG] = {buckets: ["0-199", "200-299", "300-399", "400-449", "450-500"], bucketLabel: k => k.replace("-", "–"), distTitle: "Score distribution", scoreUnit: "pts", showScore: true};
+function helpHTML() {
+  let ex = "";
+  if (BY.person && BY.giraffe) {
+    const keep = G; G = {set: [{r: "person", t: "giraffe"}], rounds: [{g: Math.log(4.6), h: 0}]};
+    ex = thumb(0, 120, 86); G = keep;
+  }
+  return `<p>Each round shows two shadows on the same ground. The first is a reference with its real size. Stretch or shrink the second until it is the right size next to it.</p>
+  <div class="sh-help-ex">${ex}<div><b>A giraffe next to a person (1.7 m)</b><br>You size the giraffe to <b>4.6 m</b>. A bull giraffe is about <b>5.5 m</b>, so you were 16% too small: <b>${ptsFor(Math.log(5.5 / 4.6))}</b> points.</div></div>
+  <ul><li><b>Resize</b> by dragging up or down on the picture, with the slider, the − and + buttons, or the arrow keys (Shift for bigger steps).</li>
+  <li>The view zooms out as a shadow grows, so both always fit. Compare the shapes, not the screen.</li>
+  <li>Press <b>Lock in size</b> to see the true outline over your guess, the real figure and a fact.</li>
+  <li><b>Hint</b> (the bulb): mark a 2× range that contains the true size. It costs ${HINT_COST} points that round.</li></ul>
+  <h3>Scoring</h3>
+  <table class="sh-help-tbl">${[[1.05, "Within 5%"], [1.1, "10% off"], [1.25, "25% off"], [1.5, "1.5× off"], [2, "2× off"], [3, "3× or more off"]].map(([f, l]) => `<tr><td>${l}</td><td>${ptsFor(Math.log(f))} pts</td></tr>`).join("")}</table>
+  <p>Five rounds a day, from the microscopic to the planets: up to 500 points. Score 300 or more to win. Practice deals a random set.</p>`;
+}
+
+/* ---------- boot ---------- */
+window.__test = {get G() { return G; }, R: () => G && R(G.idx), T: () => G && T(G.idx), truth: () => G && truthL(G.idx), range: () => G && rangeOf(G.idx), band: () => G && bandOf(G.idx),
+  setG: g => setG(g, true), score: e => ptsFor(e), all: () => OBJ, pairs: () => PAIRS, makeSet: s => makeSet(A.rng(s)).map(x => x.r + ">" + x.t), len};
+fetch("objects.json").then(r => { if (!r.ok) throw new Error("load"); return r.json(); }).then(d => {
+  OBJ = d.objects; OBJ.forEach(o => BY[o.id] = o); measure(); makePairs(d.fav);
+  A.help(SLUG, helpHTML());
+  const saved = A.loadState(SLUG);
+  A.splash({onPlay: () => start("daily", saved), onPractice: () => start("practice"), onResults: () => start("daily", saved)});
+}).catch(e => { $("panel").innerHTML = `<p class="sh-fact">Could not load today’s shadows. Please reload.</p>`; console.warn(e); });
+})();
+</script>
+</body>
+</html>

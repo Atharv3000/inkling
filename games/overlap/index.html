@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Who shared the most years with a famous life? A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/overlap/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Overlap · Inkling">
+<meta property="og:description" content="Who shared the most years with a famous life? A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Overlap · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.ov{gap:10px;padding-top:12px;padding-bottom:16px}
+.ov .meta-line{align-items:center}
+.ov .meta-line .lft,.ov .meta-line .rgt{min-width:92px}
+.ov .meta-line .rgt{text-align:right;font-variant-numeric:tabular-nums}
+.ov .meta-line .rgt b{color:var(--ink);font-size:15px}
+.linkbtn{border:0;background:none;padding:0;min-height:40px;margin:-10px 0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
+.prog{display:flex;gap:4px;justify-content:center}
+.prog i{width:11px;height:11px;border:1px solid var(--line);border-radius:2px;background:var(--bg)}
+.prog i.cur{border-color:var(--ink)}
+.prog i.ok{background:var(--good);border-color:var(--good)}
+.prog i.part{background:var(--near);border-color:var(--near)}
+.prog i.miss{background:var(--line);border-color:var(--line)}
+
+/* main life */
+.main{position:relative;border:1px solid var(--line);border-radius:8px;padding:10px 14px 4px;background:var(--bg)}
+.kicker{font-size:13px;font-weight:600;color:var(--muted)}
+.mname{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.08;margin:2px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmeta{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmeta b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.ruler{position:relative;height:34px;margin-top:6px}
+.ruler .base{position:absolute;left:0;right:0;top:16px;height:1px;background:var(--line)}
+.tick{position:absolute;top:12px;width:1px;height:9px;background:var(--muted)}
+.tick.minor{top:14px;height:5px;background:var(--line)}
+.tick span{position:absolute;top:11px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mbar{position:absolute;top:4px;height:10px;background:var(--game);border-radius:1px}
+.mbar:before,.mbar:after{content:"";position:absolute;top:-3px;width:2px;height:16px;background:var(--ink)}
+.mbar:before{left:-1px}.mbar:after{right:-1px}
+
+/* options */
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.opt{position:relative;display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px 8px 50px;cursor:pointer;transition:border-color .15s,box-shadow .15s,opacity .3s,transform .08s}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt:active:not([disabled]){transform:scale(.99)}
+.opt[disabled]{cursor:default}
+.key{position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.r1{display:flex;align-items:baseline;gap:8px}
+.oname{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.15;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oyrs{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .35s}
+.r2{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--muted)}
+.odesc{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shared{white-space:nowrap;font-weight:600;opacity:0;transition:opacity .35s;font-variant-numeric:tabular-nums}
+.shared b{color:var(--ink);font-size:15px}
+.track{position:relative;height:12px;margin-top:6px}
+.track .band{position:absolute;top:-2px;bottom:-2px;background:var(--soft);border-left:1px solid var(--muted);border-right:1px solid var(--muted)}
+.track .rule{position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}
+.obar{position:absolute;top:3px;height:6px;background:var(--muted);opacity:.45;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.obar.cl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px);mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.obar.cr{-webkit-mask-image:linear-gradient(270deg,transparent,#000 14px);mask-image:linear-gradient(270deg,transparent,#000 14px)}
+.obar.cl.cr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.oov{position:absolute;top:1px;height:10px;background:var(--ink);opacity:0;transform:scaleY(.3);transition:opacity .3s,transform .3s,background .3s}
+.lbl{position:absolute;top:-9px;right:12px;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--good);color:#fff;display:none}
+.ptsb{position:absolute;top:-9px;left:12px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--ink);color:var(--bg);display:none;font-variant-numeric:tabular-nums}
+.opt.rev .oyrs,.opt.rev .shared,.opt.hinted .oyrs{opacity:1}
+.opt.hinted .oyrs{color:var(--ink)}
+.opt.hinted.flash .oyrs{animation:pop .3s}
+.hnote{display:inline-flex;align-items:center;gap:6px}
+.hnote svg{width:16px;height:16px;fill:var(--game);stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.recap .hn{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 6px;color:var(--muted);vertical-align:1px}
+.opt.rev .obar{transform:scaleX(1)}
+.opt.rev2 .oov{opacity:1;transform:scaleY(1)}
+.opt.picked{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.picked .key{background:var(--game);color:#121212}
+.opt.picked .ptsb{display:block;animation:pop .25s}
+.opt.best{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.opt.best .key{background:var(--good);border-color:var(--good);color:#fff}
+.opt.best .oov{background:var(--good)}
+.opt.best .lbl{display:block;animation:pop .25s}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.enter{animation:enter .2s ease both}
+@keyframes enter{from{opacity:0}}
+.ofoot{min-height:48px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
+.ofoot .why{margin:0;font-size:13.5px;line-height:1.3;color:var(--muted);text-align:center;max-width:340px;animation:pop .25s}
+.ofoot .note{margin:0}
+.ofoot .btn{width:100%;max-width:340px}
+.recap{list-style:none;margin:16px 0 0;padding:0;font-size:13px;line-height:1.3;border-top:1px solid var(--line)}
+.recap li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line)}
+.recap .sq{width:18px;height:18px;border-radius:3px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.recap .sq.ok{background:var(--good)}.recap .sq.part{background:var(--near);color:#121212}.recap .sq.miss{background:var(--line);color:var(--ink)}
+.recap .who{font-weight:700;display:block}
+.recap .pick{color:var(--muted);display:block}
+.recap .pick b{color:var(--ink);font-weight:600}
+.recap .pt{font-family:var(--display);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.rhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:16px}
+.demo{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;font-size:13px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.demo .track{margin-top:4px}
+.demo .obar{transform:none}
+.demo .oov{opacity:1;transform:none}
+.demo .oov.g{background:var(--good)}
+@media (min-height:780px){.opt{padding-top:11px;padding-bottom:11px}.opts{gap:10px}.ov{gap:14px}.mname{font-size:30px}}
+</style>
+</head>
+<body data-game="overlap">
+<main class="alm-game ov" id="game">
+  <div class="meta-line">
+    <span class="lft" id="lft">Round 1 of 10</span>
+    <span class="prog" id="prog" aria-hidden="true"></span>
+    <span class="rgt" id="score" aria-live="polite"><b>0</b> pts</span>
+  </div>
+  <section class="main" id="main" aria-live="polite">
+    <div class="kicker">Who shared the most years with</div>
+    <h1 class="mname" id="mname">&nbsp;</h1>
+    <div class="mmeta" id="mmeta">&nbsp;</div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+  </section>
+  <ul class="opts" id="opts"></ul>
+  <div class="ofoot" id="foot"><p class="note">Loading…</p></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "overlap";
+const $ = id => document.getElementById(id);
+
+/* ---------- people and exclusions ---------- */
+const BAN_NAMES = new Set(["Adolf Hitler","Joseph Stalin","Benito Mussolini","Mao Zedong","Saddam Hussein","Kim Il-sung","Kim Jong-il","Francisco Franco","Nicolae Ceaușescu","Heinrich Himmler","Pol Pot","Idi Amin","Caligula","Nero","Commodus","Vlad the Impaler","Ivan the Terrible","Vladimir Lenin","Fidel Castro","Josip Broz Tito","Pontius Pilate","Huang Xianfan","Homer","Aesop","Laozi","Joseph Goebbels","Hermann Göring","Rudolf Hess","Adolf Eichmann","Josef Mengele","Lavrentiy Beria","Augusto Pinochet","Muammar Gaddafi","Enver Hoxha","Hideki Tojo","Osama bin Laden","Jack the Ripper","Al Capone","Charles Manson","Ted Bundy","Lee Harvey Oswald","Gavrilo Princip","Elizabeth Báthory","Rasputin","Grigori Rasputin","Reinhard Heydrich","Martin Bormann","Ante Pavelić","Pablo Escobar"]);
+const BAN_OCC_MAIN = new Set(["Religious figure","Extremist","Mafioso","Pirate","Occultist","Companion"]);
+const BAN_OCC_OPT = new Set(["Extremist","Mafioso"]);
+/* birthplaces in the source that are wrong, unknown or cut short (display only; puzzle selection is unaffected) */
+const PLACE_FIX = {"Nebuchadnezzar II": "", "Attila": "", "Spartacus": "Thrace", "Nikita Khrushchev": "Kalinovka", "Catherine of Aragon": "Alcalá de Henares",
+  "Camille Pissarro": "Charlotte Amalie", "Mikhail Kalashnikov": "Kurya", "Abraham Lincoln": "near Hodgenville, Kentucky", "René Descartes": "La Haye en Touraine", "Virgil": "Andes, near Mantua"};
+let MAINS = [], OPTS = [], POOLS = {};
+/* v2 (playtest): only people born from 1000 CE on, whose dates are reliable, and no religious figures as options.
+   Days saved before v2 keep the legacy pools so a game in progress or a finished board is unchanged. */
+let dailyV = 2;
+function usePools(v){ MAINS = POOLS[v].M; OPTS = POOLS[v].O; }
+// difficulty ladder: [mainRank, optRank, minGapFrac, maxGapFrac]
+const TIERS = [[110,450,.5,9],[150,500,.45,9],[200,600,.35,9],[300,800,.26,.6],[300,1000,.18,.4],[300,1100,.13,.28],[300,1300,.09,.2],[300,1500,.06,.14],[300,1500,0,.09],[300,1500,0,.06]];
+
+const ov = (a, m) => Math.min(a.d, m.d) - Math.max(a.b, m.b);
+function makeRound(tier, r, used){
+  const [mr, or, fmin, fmax] = TIERS[tier];
+  const mains = MAINS.filter(p => p.i < mr && !used.has(p.i));
+  for (let att = 0; att < 300; att++){
+    const m = A.pick(mains, r), L = m.d - m.b;
+    const minG = Math.max(3, Math.ceil(fmin * L)), maxG = fmax >= 9 ? 1e9 : Math.max(minG, Math.floor(fmax * L));
+    const pool = OPTS.filter(p => p.i < or && p.i !== m.i && p.n !== m.n).map(p => ({p, v: ov(p, m)})).filter(x => x.v >= 1);
+    if (pool.length < 8) continue;
+    const bests = pool.filter(x => x.v >= minG + 1 && (tier < 6 || x.v >= L * .35));
+    if (!bests.length) continue;
+    const best = A.pick(bests, r);
+    const sec = pool.filter(x => x.p !== best.p && x.v <= best.v - minG && x.v >= best.v - maxG);
+    if (!sec.length) continue;
+    const s = A.pick(sec, r);
+    const lo = tier >= 6 ? s.v - Math.max(2 * maxG, 8) : -1e9;
+    let rest = pool.filter(x => x.p !== best.p && x.p !== s.p && x.v <= s.v && x.v >= lo);
+    if (rest.length < 2) rest = pool.filter(x => x.p !== best.p && x.p !== s.p && x.v <= s.v);
+    if (rest.length < 2) continue;
+    const t1 = A.pick(rest, r), rest2 = rest.filter(x => x.p !== t1.p && x.p.n !== t1.p.n);
+    if (!rest2.length) continue;
+    const t2 = A.pick(rest2, r);
+    const four = A.shuffle([best, s, t1, t2], r);
+    used.add(m.i);
+    return {m, opts: four.map(x => ({p: x.p, v: x.v})), best: best.v};
+  }
+  return null;
+}
+function makeSet(r, n){
+  const used = new Set(), out = [];
+  for (let k = 0; k < n; k++){ let rd = null, t = k; while (!rd){ rd = makeRound(t, r, used); if (!rd) t = Math.max(0, t - 1); } rd.tier = k; out.push(rd); }
+  return out;
+}
+const HINT_COST = 40, HINTS_PER_SET = 3;
+const pts = (o, rd, h) => Math.max(0, (o.v === rd.best ? 100 : Math.round(70 * Math.max(0, o.v) / rd.best)) - (h ? HINT_COST : 0));
+
+/* ---------- state ---------- */
+let mode = "daily", rounds = [], idx = 0, answers = [], locked = true, daily = null, hinted = new Set();
+const total = () => answers.reduce((s, a) => s + (a ? a.pts : 0), 0);
+const bestCount = () => answers.filter(a => a && a.best).length;
+const sq = a => a.best && !a.h ? "🟩" : a.best || a.pts >= 40 ? "🟨" : "⬜";
+const cls = a => a.best && !a.h ? "ok" : a.best || a.pts >= 40 ? "part" : "miss";
+const desc = p => p.o + (p.pl ? ", " + p.pl : "");
+
+/* ---------- render ---------- */
+function niceStep(range){ for (const s of [1,2,5,10,20,25,50,100,200,250,500]) if (range / s <= 6) return s; return 1000; }
+function axis(m){ const L = m.d - m.b, pad = Math.max(8, Math.round(L * .38)); return [m.b - pad, m.d + pad]; }
+function pos(y, ax){ return Math.max(0, Math.min(100, (y - ax[0]) / (ax[1] - ax[0]) * 100)); }
+
+function renderRound(){
+  const rd = rounds[idx], m = rd.m, ax = axis(m); locked = false;
+  $("mname").textContent = m.n;
+  $("mmeta").innerHTML = `<b>${A.esc(A.span(m.b, m.d))}</b>, ${m.d - m.b} years. ${A.esc(m.o)}${m.pl ? ", born in " + A.esc(m.pl) : ""}`;
+  const st = niceStep(ax[1] - ax[0]), minor = st / (st % 5 === 0 ? 5 : 2);
+  let h = `<div class="base"></div>`;
+  for (let y = Math.ceil(ax[0] / minor) * minor; y <= ax[1]; y += minor){
+    const major = y % st === 0, x = pos(y, ax);
+    if (major && x > 5 && x < 95) h += `<div class="tick" style="left:${x}%"><span>${A.esc(A.year(y))}</span></div>`;
+    else if (!major) h += `<div class="tick minor" style="left:${x}%"></div>`;
+  }
+  h += `<div class="mbar" style="left:${pos(m.b, ax)}%;width:${pos(m.d, ax) - pos(m.b, ax)}%"></div>`;
+  $("ruler").innerHTML = h;
+  const bl = pos(m.b, ax), bw = pos(m.d, ax) - bl;
+  $("opts").innerHTML = rd.opts.map((o, k) => {
+    const p = o.p, l = pos(p.b, ax), r = pos(p.d, ax), ol = pos(Math.max(p.b, m.b), ax), orr = pos(Math.min(p.d, m.d), ax);
+    const c = (p.b < ax[0] ? " cl" : "") + (p.d > ax[1] ? " cr" : "");
+    return `<li class="enter" style="animation-delay:${k * 50}ms"><button class="opt" data-k="${k}" aria-label="${"ABCD"[k]}: ${A.esc(p.n)}, ${A.esc(desc(p))}">
+      <span class="ptsb"></span><span class="lbl">Longest</span><span class="key" aria-hidden="true">${"ABCD"[k]}</span>
+      <span class="r1"><span class="oname">${A.esc(p.n)}</span><span class="oyrs">${A.esc(A.span(p.b, p.d))}</span></span>
+      <span class="r2"><span class="odesc">${A.esc(desc(p))}</span><span class="shared"><b data-n="${o.v}">0</b> yrs shared</span></span>
+      <span class="track" aria-hidden="true" style="display:block"><span class="band" style="left:${bl}%;width:${bw}%"></span><span class="rule"></span>
+        <span class="obar${c}" style="left:${l}%;width:${r - l}%;transition-delay:${k * 90}ms"></span>
+        <span class="oov" style="left:${ol}%;width:${Math.max(.6, orr - ol)}%;transition-delay:${k * 90}ms"></span></span>
+    </button></li>`;
+  }).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(+b.dataset.k)));
+  $("foot").innerHTML = `<p class="note">Pick the life that overlapped the longest</p>`;
+  renderStrip();
+  if (hinted.has(idx)) applyHint(false);
+  offerHint();
+}
+/* hint: show the four lifespans for this round; the round is then worth 40 points less */
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></svg>';
+function hintsLeft(){ return Math.max(0, HINTS_PER_SET - hinted.size); }
+function offerHint(){
+  if (locked || hinted.has(idx) || !rounds[idx]){ A.hint(null); return; }
+  A.hint({label: "Show all four lifespans", cost: `This round is then worth ${HINT_COST} points less`, left: hintsLeft(), counts: mode === "daily",
+    use: () => { if (locked || hinted.has(idx)) return; hinted.add(idx); if (mode === "daily") saveDaily(); applyHint(true); offerHint(); }});
+}
+function applyHint(anim){
+  $("opts").querySelectorAll(".opt").forEach(b => { b.classList.add("hinted"); if (anim){ b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); } });
+  if (!locked) $("foot").innerHTML = `<p class="note hnote">${BULB}Hint used: this round is worth up to ${100 - HINT_COST}</p>`;
+}
+function saveDaily(){ A.saveState(SLUG, {v: dailyV, picks: answers.filter(Boolean).map(a => a.k), hints: [...hinted]}); }
+function renderStrip(){
+  if (mode === "daily"){
+    $("lft").textContent = `Round ${idx + 1} of 10`;
+    let h = ""; for (let k = 0; k < 10; k++){ const a = answers[k]; h += `<i class="${a ? cls(a) : k === idx ? "cur" : ""}"></i>`; }
+    $("prog").innerHTML = h;
+    setScore(total(), " / 1000");
+  } else {
+    $("lft").innerHTML = `<button class="linkbtn" id="exitP">Exit practice</button>`;
+    $("exitP").onclick = () => startDaily();
+    let h = ""; for (let k = 0; k < 10; k++){ const a = answers[k]; h += `<i class="${a ? cls(a) : k === idx ? "cur" : ""}"></i>`; }
+    $("prog").innerHTML = h;
+    setScore(total(), " / " + answers.filter(Boolean).length * 100);
+  }
+}
+function countUp(el, n, from = 0){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || n === from){ el.textContent = n; return; }
+  const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 650); el.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+let shownScore = 0;
+function setScore(v, tail){
+  let b = $("score").querySelector("b");
+  if (!b || $("score").dataset.tail !== tail){ $("score").innerHTML = `<b>${shownScore}</b>${A.esc(tail)}`; $("score").dataset.tail = tail; b = $("score").querySelector("b"); }
+  if (v > shownScore){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+  countUp(b, v, Math.min(v, shownScore)); shownScore = v;
+}
+
+function choose(k, silent){
+  if (locked || !rounds[idx]) return; locked = true;
+  const rd = rounds[idx], o = rd.opts[k], h = hinted.has(idx), p = pts(o, rd, h);
+  answers[idx] = {k, pts: p, best: o.v === rd.best, h};
+  A.hint(null);
+  if (mode === "daily") saveDaily();
+  const btns = [...$("opts").querySelectorAll(".opt")];
+  btns.forEach(b => b.disabled = true);
+  btns[k].classList.add("picked");
+  btns[k].querySelector(".ptsb").textContent = "+" + p + (h ? " with hint" : "");
+  if (!silent) A.sound("tap");
+  btns.forEach(b => { b.classList.add("rev"); const s = b.querySelector(".shared b"); if (silent) s.textContent = s.dataset.n; else countUp(s, +s.dataset.n); });
+  const last = idx === 9;
+  const fin = () => {
+    btns.forEach(b => b.classList.add("rev2"));
+    rd.opts.forEach((x, j) => { if (x.v === rd.best){ btns[j].classList.add("best"); btns[j].querySelector(".key").textContent = "✓"; } else btns[j].classList.add("dim"); });
+    if (o.v !== rd.best){ btns[k].classList.add("wrong"); btns[k].classList.remove("dim"); btns[k].querySelector(".key").textContent = "✕"; if (!silent) btns[k].classList.add("shake"); }
+    if (!silent) A.sound(o.v === rd.best ? "good" : p >= 40 ? "flip" : "bad");
+    renderStrip();
+    const bo = rd.opts.find(x => x.v === rd.best), mn = rd.m.n, sn = x => x.p.n;
+    const why = o.v === rd.best ? `Right: ${A.esc(sn(bo))} shared ${bo.v} of ${A.esc(mn)}’s ${rd.m.d - rd.m.b} years.`
+      : `${A.esc(sn(bo))} shared ${bo.v} years with ${A.esc(mn)}; your pick shared ${Math.max(0, o.v)}, so ${p} points.`;
+    $("foot").innerHTML = `<p class="why">${why}</p><button class="btn primary" id="bNext">${last ? (mode === "daily" ? "See results" : "See summary") : "Next round"}</button>`;
+    $("bNext").addEventListener("click", next);
+    if (!silent) $("bNext").focus({preventScroll: true});
+    if (last && mode === "daily") finishDaily(!silent);
+    if (last && mode === "practice") setTimeout(practiceSummary, 1300);
+  };
+  if (silent) fin(); else setTimeout(fin, 800);
+}
+function next(){
+  if (idx >= 9){ if (mode === "daily") showResults(); else practiceSummary(); return; }
+  idx++; renderRound();
+}
+
+/* ---------- modes ---------- */
+function startDaily(showRes){
+  mode = "daily"; daily = daily || makeSet(A.dailyRng(SLUG, "set"), 10); rounds = daily; answers = []; idx = 0; shownScore = 0;
+  const st = A.loadState(SLUG), rec = A.result(SLUG);
+  const saved = (st && st.picks) || (rec && rec.detail && rec.detail.picks) || [];
+  hinted = new Set((st && st.hints) || (rec && rec.detail && rec.detail.hr) || []);
+  if (saved.length){
+    for (let k = 0; k < Math.min(10, saved.length); k++){ const o = rounds[k].opts[saved[k]]; if (!o) break; const h = hinted.has(k); answers[k] = {k: saved[k], pts: pts(o, rounds[k], h), best: o.v === rounds[k].best, h}; }
+    idx = Math.min(answers.length, 9);
+    const redo = answers[idx]; if (redo) answers.length = idx;
+    renderRound();
+    if (redo) choose(redo.k, true);
+    if (showRes && answers.length >= 10) setTimeout(showResults, 300);
+  } else renderRound();
+}
+function startPractice(){
+  shownScore = 0; mode = "practice"; answers = []; idx = 0; hinted = new Set();
+  usePools(2); rounds = makeSet(A.rng((Math.random() * 2 ** 32) >>> 0), 10); renderRound();
+}
+
+/* ---------- results ---------- */
+function shareText(){ const h = answers.filter(a => a && a.h).length; return `Overlap No. ${A.day()}  ${total()}/1000${h ? "  💡" + h : ""}\n` + answers.slice(0, 5).map(sq).join("") + "\n" + answers.slice(5).map(sq).join(""); }
+function rank(s){ return s >= 950 ? "Master chronologer" : s >= 800 ? "Keeper of the ages" : s >= 600 ? "Curator" : s >= 400 ? "Archivist" : "Apprentice"; }
+function finishDaily(fresh){
+  if (!A.result(SLUG)){
+    const sc = total();
+    A.record(SLUG, {won: sc >= 600, score: sc, bucket: String(bestCount()), detail: Object.assign({v: dailyV, picks: answers.map(a => a.k)}, hinted.size ? {hr: [...hinted]} : {})});
+    if (fresh) A.sound(sc >= 600 ? "win" : "flip");
+  }
+  if (fresh) setTimeout(showResults, 1500);
+}
+function showResults(){
+  if (answers.filter(Boolean).length < 10) return;
+  const sc = total(), bc = bestCount();
+  const extra = recapHTML(daily) + `<div class="row center" style="margin-top:14px"><button class="btn small" data-prac>Play a practice set</button></div>`;
+  const m = A.results({title: rank(sc), big: `${sc}/1000`, sub: `${bc} of 10 best picks. ${sc >= 600 ? "That’s a win." : "A win needs 600."}`, shareText: shareText(), extra});
+  const pb = m.body.querySelector("[data-prac]"); if (pb) pb.onclick = () => { m.close(true); startPractice(); };
+}
+function practiceSummary(){
+  if (mode !== "practice" || answers.filter(Boolean).length < 10 || document.querySelector(".alm-scrim")) return;
+  const sc = total();
+  const body = A.el(`<div><div class="res-big">${sc}/1000</div><p class="res-sub">${bestCount()} of 10 best picks. Practice sets don’t count towards your stats.</p>${recapHTML(rounds)}
+    <div class="row center" style="margin-top:16px"><button class="btn primary" data-again>Play another set</button><button class="btn" data-daily>${A.archive ? "Back to No. " + A.day() : "Back to daily"}</button></div></div>`);
+  const m = A.modal({title: "Practice set", body});
+  body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+  body.querySelector("[data-daily]").onclick = () => { m.close(true); startDaily(); };
+}
+function recapHTML(set){
+  const recap = set.map((rd, k) => {
+    const a = answers[k], b = rd.opts.find(o => o.v === rd.best), mine = rd.opts[a.k], c = cls(a);
+    const pick = a.best ? `<b>${A.esc(b.p.n)}</b>, ${rd.best} years shared`
+      : `You: <b>${A.esc(mine.p.n)}</b>, ${mine.v} yrs. Best: <b>${A.esc(b.p.n)}</b>, ${rd.best} yrs`;
+    return `<li><span class="sq ${c}" aria-label="${a.best ? "best pick" : "not the best pick"}">${a.best ? "✓" : k + 1}</span><span><span class="who">${A.esc(rd.m.n)}${a.h ? `<span class="hn">Hint</span>` : ""}</span><span class="pick">${pick}</span></span><span class="pt">${a.pts}</span></li>`;
+  }).join("");
+  return `<div class="rhead"><span>${set === daily ? `No. ${A.day()}` : "This set"}</span><span>Points</span></div><ul class="recap">${recap}</ul>`;
+}
+
+/* ---------- input ---------- */
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.querySelector(".alm-scrim, .splash")) return;
+  const k = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];
+  if (k != null && !locked){ e.preventDefault(); choose(k); return; }
+  if (e.key === "Enter" && locked && $("bNext") && document.activeElement !== $("bNext")){ e.preventDefault(); next(); }
+});
+
+/* ---------- help ---------- */
+A.help(SLUG, `<p>Each round shows a famous life and four people who were alive at some point during it. <b>Pick the one whose life overlapped it the longest.</b></p>
+  <div class="demo" aria-hidden="true">
+    <div><b>Mozart</b>, 1756–1791</div>
+    <div>Joseph Haydn, 1732–1809: <b>35</b> years shared<div class="track"><div class="band" style="left:30%;width:40%"></div><div class="rule"></div><div class="obar" style="left:0;width:68%"></div><div class="oov g" style="left:30%;width:38%"></div></div></div>
+    <div>Beethoven, 1770–1827: <b>21</b> years shared<div class="track"><div class="band" style="left:30%;width:40%"></div><div class="rule"></div><div class="obar" style="left:46%;width:54%"></div><div class="oov" style="left:46%;width:24%"></div></div></div>
+  </div>
+  <p>Haydn was already 24 when Mozart was born and outlived him, so Haydn is the answer.</p>
+  <ul><li><b>100 points</b> for the longest overlap. Other picks score up to 70, in proportion to their overlap.</li>
+  <li>Ten rounds a day, from easy to hard. Score 600 or more out of 1000 to win.</li>
+  <li>Stuck? The lightbulb shows all four lifespans for that round, but the round is then worth 40 points less. Three per set.</li>
+  <li>Practice deals a fresh set of ten that doesn’t count towards your stats.</li></ul>
+  <p class="note">Keyboard: 1–4 or A–D to choose, Enter for the next round.</p>`);
+A.statsOpts[SLUG] = {buckets: ["0","1","2","3","4","5","6","7","8","9","10"], distTitle: "Best picks per day", scoreUnit: "pts", showScore: true};
+
+/* ---------- boot ---------- */
+A.data("people.json").then(list => {
+  const P = list.map((x, i) => ({i, n: x.n, b: x.b, d: x.d, o: x.occ || "", pl: x.n in PLACE_FIX ? PLACE_FIX[x.n] : x.place || ""})).filter(p => Number.isFinite(p.b) && Number.isFinite(p.d) && p.d > p.b);
+  POOLS[1] = {M: P.filter(p => p.i < 300 && !BAN_NAMES.has(p.n) && !BAN_OCC_MAIN.has(p.o)),
+    O: P.filter(p => p.i < 1500 && !BAN_NAMES.has(p.n) && !BAN_OCC_OPT.has(p.o))};
+  const modern = p => p.b >= 1000;
+  POOLS[2] = {M: POOLS[1].M.filter(modern), O: POOLS[1].O.filter(p => modern(p) && p.o !== "Religious figure")};
+  const st0 = A.loadState(SLUG), rec0 = A.result(SLUG);
+  const old = (st0 && st0.picks && st0.picks.length && st0.v !== 2) || (rec0 && rec0.detail && rec0.detail.picks && rec0.detail.v !== 2);
+  dailyV = old ? 1 : 2;
+  usePools(dailyV); daily = makeSet(A.dailyRng(SLUG, "set"), 10);
+  usePools(2);
+  window.__test = {hinted: () => [...hinted], rounds: () => rounds, daily: () => daily, answers: () => answers, mode: () => mode, total, bestIdx: () => rounds[idx].opts.findIndex(o => o.v === rounds[idx].best), makeSet: seed => makeSet(A.rng(seed), 10)};
+  A.splash({onPlay: () => startDaily(true), onPractice: startPractice, onResults: () => startDaily(true)});
+}).catch(e => { $("foot").innerHTML = `<p class="note">Could not load the puzzle. Please reload the page.</p>`; console.warn(e); });
+})();
+</script>
+</body>
+</html>

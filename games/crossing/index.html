@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Travel between two countries by land. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/crossing/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Crossing · Inkling">
+<meta property="og:description" content="Travel between two countries by land. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Crossing · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+:root{--far:#a3a19b;--endfill:var(--ink)}
+:root[data-theme="dark"]{--far:#85858a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--far:#85858a}}
+
+.alm-game.cr{height:calc(100dvh - 58px);max-height:900px;padding:10px 14px 12px;gap:9px}
+.cr-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
+.cr-end{font-family:var(--display);font-size:25px;font-weight:700;line-height:1.1;display:inline-flex;align-items:center;gap:7px}
+.cr-end i{font-style:normal;font-family:var(--body);font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cr-arrow{font-size:20px;color:var(--muted)}
+.cr .meta-line b{color:var(--ink)}
+.cr .meta-line .mode{border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;margin-right:6px}
+.cr .meta-line button.linkish{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline}
+
+.cr .map-wrap{flex:1 1 auto;min-height:170px;border:1px solid var(--line)}
+.cr .map-wrap > svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.cr .map-wrap > svg:active{cursor:grabbing}
+.cr .land{stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .45s ease}
+.cr .land.end{fill:var(--endfill)}
+.cr .land.g-good{fill:var(--good)}
+.cr .land.g-near{fill:var(--near)}
+.cr .land.g-far{fill:var(--far)}
+.cr .land.reveal{fill:var(--good);fill-opacity:.38;stroke:var(--good);stroke-width:1.4;stroke-dasharray:3 2}
+.cr .land.flash{animation:flash .7s ease}
+.cr .land.step{animation:step .55s ease-out backwards}
+@keyframes step{from{fill-opacity:0}}
+.cr-recap{margin:14px 0 4px}
+.cr-recap .map-wrap > svg{position:static;width:100%;height:250px;cursor:default;pointer-events:none}
+.cr-recap .lbl{display:none}
+.cr-recap .chips{margin-top:8px}
+@keyframes flash{0%{fill-opacity:.2}100%{fill-opacity:1}}
+.cr .lbl{font-family:var(--body);font-weight:700;fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.cr .lbl.end-l{font-weight:800}
+.cr .map-tools svg{display:block;width:18px;height:18px;flex:none}
+.cr .map-tools{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:4px}
+.cr .map-tools button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px;line-height:1;cursor:pointer;padding:0}
+.cr .cr-legend{position:absolute;left:6px;bottom:6px;display:flex;gap:8px;font-size:11px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 7px;pointer-events:none}
+.cr .cr-legend span{display:inline-flex;align-items:center;gap:4px}
+.cr .cr-legend span:before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:28px;align-content:flex-start;justify-content:center}
+.chips:empty:before{content:"Your route will appear here";font-size:13px;color:var(--muted);align-self:center}
+.cg{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px 3px 7px;font-size:13px;font-weight:700;border:1px solid transparent;color:#121212;animation:chipIn .32s ease}
+.cg .s{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.55);display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
+.cg.good{background:var(--good);color:#fff}
+.cg.good .s{background:rgba(255,255,255,.25)}
+.cg.near{background:var(--near)}
+.cg.far{background:var(--far)}
+.cg.hint{background:transparent;border:1px dashed var(--muted);color:var(--ink)}
+.cg.hint.done{opacity:.55;text-decoration:line-through}
+@keyframes chipIn{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+
+.cr-in{position:relative;display:flex;gap:8px}
+.cr-in .field{padding:10px 12px;min-width:0}
+.cr-in .btn{min-height:46px;padding:0 18px}
+.cr-in .suggest{position:absolute;left:0;right:0;bottom:100%;margin:0 0 4px;z-index:20}
+.cr-in .suggest li{align-items:baseline}
+.cr-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cr-done{text-align:center;font-size:14px}
+.cr-done b{font-family:var(--display);font-size:17px}
+.route-line{font-family:var(--display);font-size:18px;font-weight:600;text-align:center;line-height:1.35;margin:4px 0 8px;text-wrap:balance}
+.route-line .on{color:var(--good)}
+.hx{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+@media (min-width:700px){.cr{padding-top:16px;gap:12px}.cr-end{font-size:30px}}
+@media (max-height:640px){.cr .cr-legend{display:none}}
+</style>
+</head>
+<body data-game="crossing">
+<main class="alm-game cr" id="game">
+  <div class="cr-head" id="head" aria-live="polite"></div>
+  <div class="meta-line"><span id="mleft"></span><span id="mright"></span></div>
+  <div class="map-wrap" id="map">
+    <svg id="svg" role="img" aria-label="Map of the region between the start and end countries"></svg>
+    <div class="map-tools"><button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button><button id="zre" aria-label="Reset map view"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 14.5A7.5 7.5 0 1 0 6.6 7L4 10"/></svg></button></div>
+    <div class="cr-legend" aria-hidden="true"><span style="--c:var(--good)">On route</span><span style="--c:var(--near)">Close</span><span style="--c:var(--far)">Off route</span></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Your guesses"></div>
+  <div id="controls">
+    <form class="cr-in" id="form" autocomplete="off">
+      <label class="sr" for="guess">Add a country to your route</label>
+      <input class="field" id="guess" type="text" placeholder="Type a country" autocomplete="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <button class="btn primary" id="add" type="submit">Add</button>
+      <ul class="suggest" id="sugg" role="listbox" hidden></ul>
+    </form>
+  </div>
+  <div class="cr-bar" id="bar"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "crossing";
+const $ = id => document.getElementById(id);
+let C = [], byCode = {}, adj = {}, idx = {}, world = null, entries = [];
+let G = null;            // current game
+let proj, path, zoom, gMap, gLbl, svgSel, featByCode = {}, mainByCode = {};
+
+A.help(SLUG, `<p>Travel from the first country to the second <b>over land</b>, crossing one border at a time.</p>
+<ul><li>Type any country to add it to your route. Order does not matter.</li>
+<li>Each country is coloured on the map:
+<div class="hx"><span class="cg good"><span class="s">&#10003;</span>On a shortest route</span><span class="cg near"><span class="s">~</span>Borders one</span><span class="cg far"><span class="s">&times;</span>Off route</span></div></li>
+<li>You win when your countries join the start to the end in an unbroken chain of land borders.</li>
+<li>You get the shortest number of countries plus 4 guesses.</li>
+<li><b>Hints</b> (the lightbulb at the top) name the first letter of a country on a shortest route and a country it borders. Each hint uses one guess.</li></ul>
+<p>A perfect route scores 100. Each extra guess costs 15.</p>
+<p class="note">Example: France to Poland needs one country in between: Germany.</p>`);
+A.statsOpts[SLUG] = {buckets:["0","1","2","3","4","X"], bucketLabel:k => k === "X" ? "X" : k === "0" ? "Perfect" : "+" + k, distTitle:"Extra guesses", scoreUnit:"pts", showScore:true};
+
+/* ---------------- graph ---------------- */
+function bfs(s, skip){
+  const d = {[s]:0}, q = [s];
+  for (let i = 0; i < q.length; i++){ const u = q[i]; for (const v of adj[u]){ if (skip && skip(u, v)) continue; if (d[v] == null){ d[v] = d[u] + 1; q.push(v); } } }
+  return d;
+}
+const espMar = (u, v) => (u === "ESP" && v === "MAR") || (u === "MAR" && v === "ESP");
+
+function allPairs(){
+  const el = C.filter(c => (c.pop || 0) >= 4e6 && !["RUS", "PSE", "XKX", "ESH"].includes(c.code) && adj[c.code].length && featByCode[c.code]).map(c => c.code).sort();
+  const out = {};
+  el.forEach(a => {
+    const da = bfs(a), db = bfs(a, espMar);
+    el.forEach(b => {
+      if (a >= b || da[b] == null || da[b] < 3 || da[b] > 6 || db[b] !== da[b]) return;
+      const ca = byCode[a], cb = byCode[b];
+      if (ca.region !== cb.region || A.km(ca, cb) > 4500) return;
+      ((out[ca.region] = out[ca.region] || {})[da[b]] = out[ca.region][da[b]] || []).push([a, b]);
+    });
+  });
+  return out;
+}
+function weighted(r, items){ const t = items.reduce((s, x) => s + x[1], 0); let v = r() * t; for (const x of items){ if ((v -= x[1]) < 0) return x[0]; } return items[items.length - 1][0]; }
+let PAIRS = null;
+function choosePair(r){
+  const P = PAIRS || (PAIRS = allPairs());
+  const reg = weighted(r, [["Europe", 35], ["Asia", 25], ["Africa", 25], ["Americas", 15]].filter(x => P[x[0]]));
+  const len = weighted(r, [[3, 30], [4, 35], [5, 25], [6, 10]].filter(x => P[reg][x[0]]));
+  const pr = A.pick(P[reg][len], r);
+  return r() < .5 ? pr : [pr[1], pr[0]];
+}
+
+function makeGame(a, b, mode){
+  const dA = bfs(a), dB = bfs(b), D = dA[b];
+  const on = new Set(C.map(c => c.code).filter(k => dA[k] != null && dB[k] != null && dA[k] + dB[k] === D));
+  const near = new Set();
+  on.forEach(k => adj[k].forEach(v => { if (!on.has(v)) near.add(v); }));
+  const need = D - 1;
+  return {a, b, mode, dA, dB, D, on, near, need, allowed: need + 4, ev: [], done: false, won: false};
+}
+const used = () => G.ev.length;
+const guessed = () => new Set(G.ev.filter(e => e.t === "g").map(e => e.c));
+const hinted = () => new Set(G.ev.filter(e => e.t === "h").map(e => e.c));
+const cls = k => G.on.has(k) ? "good" : G.near.has(k) ? "near" : "far";
+function connected(){
+  const ok = guessed(); ok.add(G.b);
+  const seen = new Set([G.a]), q = [G.a];
+  for (let i = 0; i < q.length; i++) for (const v of adj[q[i]]) if (ok.has(v) && !seen.has(v)){ if (v === G.b) return true; seen.add(v); q.push(v); }
+  return false;
+}
+/* the shortest route that uses as many of the player's countries as possible */
+function bestRoute(){
+  const gs = guessed(), memo = {};
+  const succ = u => adj[u].filter(v => G.on.has(v) && G.dA[v] === G.dA[u] + 1);
+  const down = u => { if (u === G.b) return 0; if (memo[u] != null) return memo[u]; let m = -1; succ(u).forEach(v => m = Math.max(m, down(v))); return memo[u] = m + (gs.has(u) ? 1 : 0); };
+  const route = [G.a]; let u = G.a;
+  while (u !== G.b){ const s = succ(u).sort((x, y) => down(y) - down(x) || byCode[x].n.localeCompare(byCode[y].n)); u = s[0]; route.push(u); }
+  return route;
+}
+
+/* ---------------- map ---------------- */
+function mainPart(f){
+  if (!f || f.geometry.type !== "MultiPolygon") return f;
+  let best = null, ba = -1;
+  f.geometry.coordinates.forEach(p => { const g = {type:"Polygon", coordinates:p}; let a = d3.geoArea(g); if (a > 2 * Math.PI) a = 4 * Math.PI - a; if (a > ba){ ba = a; best = g; } });
+  return {type:"Feature", geometry:best};
+}
+function drawMap(){
+  const wrap = $("map"), w = wrap.clientWidth || 360, h = wrap.clientHeight || 260;
+  svgSel = d3.select("#svg").attr("viewBox", `0 0 ${w} ${h}`);
+  svgSel.selectAll("*").remove();
+  const fa = mainByCode[G.a], fb = mainByCode[G.b];
+  const ca = d3.geoCentroid(fa), cb = d3.geoCentroid(fb), mid = d3.geoInterpolate(ca, cb)(.5);
+  proj = d3.geoAzimuthalEqualArea().rotate([-mid[0], -mid[1]]).clipAngle(80);
+  proj.fitExtent([[6, 6], [w - 6, h - 6]], {type:"FeatureCollection", features:[fa, fb]});
+  const k0 = .7, t0 = proj.translate();   // zoom out around the view centre so neighbours show
+  proj.scale(proj.scale() * k0).translate([w / 2 + (t0[0] - w / 2) * k0, h / 2 + (t0[1] - h / 2) * k0]);
+  const maxS = Math.min(w, h) / (16 * Math.PI / 180);   // never closer than about 16 degrees across
+  if (proj.scale() > maxS){ proj.scale(maxS).translate([w / 2, h / 2]); proj.rotate([-mid[0], -mid[1]]); }
+  path = d3.geoPath(proj);
+  const root = svgSel.append("g");
+  root.append("rect").attr("class", "ocean").attr("x", -4 * w).attr("y", -4 * h).attr("width", 9 * w).attr("height", 9 * h);
+  gMap = root.append("g");
+  world.features.forEach(f => {
+    const ct = d3.geoCentroid(f); if (d3.geoDistance(ct, mid) > 1.7) return;
+    const d = path(f); if (!d) return;
+    const num = String(f.id).padStart(3, "0"), c = C.find(x => x.num === num);
+    gMap.append("path").attr("d", d).attr("class", "land").attr("data-c", c ? c.code : "");
+  });
+  gLbl = root.append("g");
+  zoom = d3.zoom().scaleExtent([1, 12]).translateExtent([[-w, -h], [2 * w, 2 * h]]).on("zoom", e => { root.attr("transform", e.transform); gLbl.selectAll("text").attr("font-size", 11 / e.transform.k).attr("stroke-width", 3 / e.transform.k); });
+  svgSel.call(zoom).on("dblclick.zoom", null);
+  paint();
+  if (G.done) zoomToRoute(false);
+}
+function paint(flash){
+  if (!gMap) return;
+  const gs = guessed(), rev = G.done ? new Set(G.route || []) : new Set();
+  gMap.selectAll("path.land").each(function(){
+    const k = this.getAttribute("data-c"); let c = "land";
+    if (k === G.a || k === G.b) c += " end";
+    else if (gs.has(k)) c += " g-" + cls(k);
+    else if (rev.has(k)) c += " reveal";
+    if (flash && k === flash) c += " flash";
+    this.setAttribute("class", c);
+  });
+  const k = d3.zoomTransform(svgSel.node()).k;
+  const show = [G.a, G.b, ...gs, ...rev];
+  const seen = new Set();
+  gLbl.selectAll("*").remove();
+  show.forEach(code => {
+    if (seen.has(code) || !mainByCode[code]) return; seen.add(code);
+    const p = path.centroid(mainByCode[code]); if (!isFinite(p[0])) return;
+    gLbl.append("text").attr("class", "lbl" + (code === G.a || code === G.b ? " end-l" : "")).attr("x", p[0]).attr("y", p[1]).attr("font-size", 11 / k).attr("stroke-width", 3 / k).text(byCode[code].n);
+  });
+}
+
+/* at the end, frame the route and light it up from A to B */
+function zoomToRoute(animate){
+  if (!svgSel || !G.route) return;
+  const vb = svgSel.attr("viewBox").split(" ").map(Number), w = vb[2], h = vb[3];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  G.route.forEach(k => { const f = mainByCode[k]; if (!f) return; const b = path.bounds(f); if (!isFinite(b[0][0])) return; x0 = Math.min(x0, b[0][0]); y0 = Math.min(y0, b[0][1]); x1 = Math.max(x1, b[1][0]); y1 = Math.max(y1, b[1][1]); });
+  if (!isFinite(x0)) return;
+  const k = Math.max(1, Math.min(6, 0.8 / Math.max((x1 - x0) / w, (y1 - y0) / h)));
+  const t = d3.zoomIdentity.translate(w / 2 - k * (x0 + x1) / 2, h / 2 - k * (y0 + y1) / 2).scale(k);
+  (animate ? svgSel.transition().duration(800) : svgSel).call(zoom.transform, t);
+}
+function stepRoute(){
+  if (!gMap || !G.route) return;
+  G.route.slice(1, -1).forEach((k, i) => gMap.selectAll(`path.land[data-c="${k}"]`).each(function(){ this.classList.remove("step"); void this.getBBox(); this.style.animationDelay = (300 + 160 * i) + "ms"; this.classList.add("step"); }));
+}
+
+/* ---------------- ui ---------------- */
+function renderHead(){
+  $("head").innerHTML = `<span class="cr-end"><i aria-hidden="true">A</i>${A.esc(byCode[G.a].n)}</span><span class="cr-arrow" aria-label="to">&rarr;</span><span class="cr-end"><i aria-hidden="true">B</i>${A.esc(byCode[G.b].n)}</span>`;
+  const left = G.mode === "daily" ? "" : `<span class="mode">Practice</span>`;
+  $("mleft").innerHTML = `${left}Shortest route: <b>${G.need}</b> ${G.need === 1 ? "country" : "countries"} between`;
+  renderCount();
+}
+function renderCount(){ const left = G.allowed - used(); $("mright").innerHTML = G.done ? (G.won ? "Connected" : "Out of guesses") : `<b>${left}</b> ${left === 1 ? "guess" : "guesses"} left`; }
+const BULB = `<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 18h6M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 00-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const SYM = {good:"&#10003;", near:"~", far:"&times;"}, LBL = {good:"on a shortest route", near:"close to the route", far:"off route"};
+function chipHTML(e){
+  if (e.t === "h"){ return `<span class="cg hint${guessed().has(e.c) ? " done" : ""}" title="${A.esc(hintText(e.c))}" aria-label="Hint: a country starting with ${A.esc(byCode[e.c].n[0])}"><span class="s" aria-hidden="true">${BULB}</span>${A.esc(byCode[e.c].n[0])}&hellip;</span>`; }
+  const k = cls(e.c);
+  return `<span class="cg ${k}" aria-label="${A.esc(byCode[e.c].n)}, ${LBL[k]}"><span class="s" aria-hidden="true">${SYM[k]}</span>${A.esc(byCode[e.c].n)}</span>`;
+}
+function renderChips(){ $("chips").innerHTML = G.ev.map(chipHTML).join(""); }
+function renderBar(){
+  const bar = $("bar");
+  if (!G.done){
+    $("controls").hidden = false;
+    bar.innerHTML = G.mode === "practice" ? `<button class="btn small" id="newp">New pair</button>` : "";
+    if ($("newp")) $("newp").onclick = startPractice;
+  } else {
+    $("controls").hidden = true;
+    const r = G.route.map(k => `<span class="${k === G.a || k === G.b ? "" : "on"}">${A.esc(byCode[k].n)}</span>`).join(" &rarr; ");
+    bar.innerHTML = `<div class="cr-done"><p class="route-line" style="margin:0 0 6px">${r}</p><div class="row center">${G.mode === "daily" ? `<button class="btn small primary" id="resb">See results</button><button class="btn small" id="newp">Practice</button>` : `<button class="btn small primary" id="newp">New practice pair</button><button class="btn small" id="dayb">${A.archive ? `Back to No. ${A.day()}` : "Today&rsquo;s puzzle"}</button>`}</div></div>`;
+    if ($("resb")) $("resb").onclick = showResults;
+    if ($("newp")) $("newp").onclick = startPractice;
+    if ($("dayb")) $("dayb").onclick = startDaily;
+  }
+}
+function renderAll(){ renderHead(); renderChips(); renderBar(); offerHint(); requestAnimationFrame(() => { drawMap(); }); }
+function save(){ if (G.mode === "daily") A.saveState(SLUG, {a: G.a, b: G.b, ev: G.ev, done: G.done, won: G.won}); }
+
+function shake(){ const f = $("form"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); A.sound("bad"); }
+function submit(text){
+  if (G.done) return;
+  const c = A.findCountry(idx, text);
+  if (!c){ shake(); A.toast(text.trim() ? "No country matches that. Pick one from the list." : "Type a country first"); return; }
+  if (c.code === G.a || c.code === G.b){ shake(); A.toast(c.code === G.a ? `You start in ${c.n}. Add a country in between.` : `${c.n} is where you are going. Add a country in between.`); return; }
+  if (guessed().has(c.code)){ shake(); A.toast(`${c.n} is already on your route`); return; }
+  G.ev.push({t:"g", c:c.code});
+  $("guess").value = ""; hideSugg();
+  const k = cls(c.code);
+  A.sound(k === "good" ? "good" : k === "near" ? "flip" : "tap");
+  after(c.code);
+  /* say why a country is coloured the way it is, so "close" and "off route" make sense the first time */
+  if (!G.done && k !== "good") A.toast(k === "near" ? `Close: ${c.n} borders a shortest route` : `Off route: ${c.n} is too far away`);
+}
+/* hints: through the shared lightbulb. Each names the first letter of a country on a shortest route
+   (and a country it borders that the player already has) and uses one guess. */
+function hintPick(){
+  const gs = guessed(), hs = hinted(), route = bestRoute();
+  let pick = route.slice(1, -1).find(k => !gs.has(k) && !hs.has(k));
+  if (!pick) pick = [...G.on].filter(k => k !== G.a && k !== G.b && !gs.has(k) && !hs.has(k)).sort((x, y) => G.dA[x] - G.dA[y])[0];
+  return pick || null;
+}
+function hintCands(){ const gs = guessed(), hs = hinted(); return [...G.on].filter(k => k !== G.a && k !== G.b && !gs.has(k) && !hs.has(k)).length; }
+function offerHint(){
+  if (!G || G.done){ A.hint(null); return; }
+  const spare = G.allowed - used() - 1, left = Math.max(0, Math.min(hintCands(), spare));
+  A.hint({label: "Show the first letter of a country on a shortest route", cost: `Uses one guess (${G.allowed - used()} left)`, left, counts: G.mode === "daily", use: hint});
+}
+function hintText(k){
+  const known = new Set([G.a, G.b, ...guessed()]);
+  const nb = adj[k].filter(v => known.has(v)).sort((x, y) => (x === G.a || x === G.b ? 0 : 1) - (y === G.a || y === G.b ? 0 : 1))[0];
+  return `A country on a shortest route starts with “${byCode[k].n[0]}”${nb ? ` and borders ${byCode[nb].n}` : ""}.`;
+}
+function hint(){
+  if (G.done || G.allowed - used() <= 1) return;
+  const pick = hintPick();
+  if (!pick){ A.toast("No hints left: every country on the route is named"); return; }
+  G.ev.push({t:"h", c:pick});
+  after(null);
+  return hintText(pick);
+}
+function after(flash){
+  if (connected()){ G.done = true; G.won = true; }
+  else if (used() >= G.allowed){ G.done = true; G.won = false; }
+  if (G.done) G.route = bestRoute();
+  save(); renderChips(); renderCount(); renderBar(); paint(flash); offerHint();
+  if (G.done){ zoomToRoute(true); stepRoute(); finish(true); }
+  else $("guess").focus({preventScroll:true});
+}
+const extra = () => used() - G.need;
+const nHints = () => G.ev.filter(e => e.t === "h").length;
+const score = () => G.won ? Math.max(0, 100 - 15 * extra()) : 0;
+function shareText(){
+  const em = G.ev.map(e => e.t === "h" ? "💡" : {good:"🟩", near:"🟧", far:"⬜"}[cls(e.c)]).join("");
+  const tail = !G.won ? "Not connected" : extra() === 0 ? "Perfect route" : `+${extra()} ${extra() === 1 ? "guess" : "guesses"}`;
+  return `Crossing No. ${A.day()}  ${byCode[G.a].n} → ${byCode[G.b].n}\n${em}  ${tail}`;   // each hint shows as 💡 in the row
+}
+function routeHTML(){ return `<h3>A shortest route</h3><p class="route-line">${G.route.map(k => `<span class="${k === G.a || k === G.b ? "" : "on"}">${A.esc(byCode[k].n)}</span>`).join(" &rarr; ")}</p>`; }
+/* the player's map and guesses, in the order they were made */
+function recapHTML(){
+  const svg = $("svg"); let map = "";
+  if (svg && svg.childNodes.length){ const c = svg.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-label", "Your route on the map"); map = `<div class="map-wrap">${c.outerHTML}</div>`; }
+  return `<div class="cr cr-recap">${map}<div class="chips">${G.ev.map(chipHTML).join("")}</div></div>`;
+}
+function finish(live){
+  if (G.mode === "daily"){
+    A.record(SLUG, {won: G.won, score: score(), bucket: G.won ? String(Math.min(4, extra())) : "X", detail: {a: G.a, b: G.b, used: used(), need: G.need}, hints: nHints()});
+    if (live){ A.sound(G.won ? "win" : "bad"); setTimeout(showResults, 1300); }
+  } else if (live){
+    A.sound(G.won ? "win" : "bad");
+    setTimeout(() => {
+      const m = A.modal({title: G.won ? (extra() === 0 ? "Perfect route" : "Connected") : "Out of guesses",
+        body: `<div class="res-big">${score()}</div><p class="res-sub">${G.won ? subLine() : `You used all ${G.allowed} guesses`}</p>${recapHTML()}${routeHTML()}<div class="row center"><button class="btn primary" data-n>New practice pair</button></div>`});
+      m.el.querySelector("h2").classList.add("res-title");
+      m.body.querySelector("[data-n]").onclick = () => { m.close(true); startPractice(); };
+    }, 1100);
+  }
+}
+function subLine(){ const h = nHints(); return `${used()} ${used() === 1 ? "guess" : "guesses"}${h ? ` (${h} ${h === 1 ? "hint" : "hints"})` : ""} for a route with ${G.need} ${G.need === 1 ? "country" : "countries"} between`; }
+function showResults(){
+  A.results({title: G.won ? (extra() === 0 ? "Perfect route" : "Connected") : "Out of guesses", big: String(score()),
+    sub: G.won ? subLine() : `You used all ${G.allowed} guesses`,
+    shareText: shareText(), extra: recapHTML() + routeHTML()});
+}
+
+/* ---------------- autocomplete ---------------- */
+let sel = -1, cur = [];
+function hideSugg(){ $("sugg").hidden = true; $("guess").setAttribute("aria-expanded", "false"); sel = -1; cur = []; }
+function suggest(){
+  const q = A.norm($("guess").value);
+  if (!q){ hideSugg(); return; }
+  const scored = [];
+  entries.forEach(e => { let s = -1; if (e.k.startsWith(q)) s = e.alias ? 1 : 0; else if (e.k.includes(" " + q)) s = 2; else if (q.length > 2 && e.k.includes(q)) s = 3; if (s >= 0) scored.push([s, e]); });
+  scored.sort((x, y) => x[0] - y[0] || (y[1].c.pop || 0) - (x[1].c.pop || 0));
+  const seen = new Set(); cur = [];
+  for (const [, e] of scored){ if (seen.has(e.c.code)) continue; seen.add(e.c.code); cur.push(e); if (cur.length >= 5) break; }
+  if (!cur.length){ hideSugg(); return; }
+  sel = 0; drawSugg();
+}
+function drawSugg(){
+  const ul = $("sugg"), gs = guessed();
+  ul.innerHTML = cur.map((e, i) => `<li role="option" id="sg${i}" aria-selected="${i === sel}" data-i="${i}"><span>${A.esc(e.c.n)}</span><small>${e.alias ? A.esc(e.raw) : gs.has(e.c.code) ? "added" : e.c.code === G.a ? "start" : e.c.code === G.b ? "end" : ""}</small></li>`).join("");
+  ul.hidden = false; $("guess").setAttribute("aria-expanded", "true"); $("guess").setAttribute("aria-activedescendant", sel >= 0 ? "sg" + sel : "");
+  ul.querySelectorAll("li").forEach(li => li.onmousedown = ev => { ev.preventDefault(); submit(cur[+li.dataset.i].c.n); });
+}
+
+/* ---------------- modes ---------------- */
+function startDaily(){
+  const r = A.dailyRng(SLUG, "pair"), [a, b] = choosePair(r);
+  G = makeGame(a, b, "daily");
+  const st = A.loadState(SLUG);
+  if (st && st.a === a && st.b === b){ G.ev = st.ev || []; G.done = !!st.done; G.won = !!st.won; if (G.done) G.route = bestRoute();
+    // games saved before hints moved to the lightbulb: keep the shared hint count in step with the hints on the board
+    if (nHints() > A.hintsUsed(SLUG)) A.set("hints:" + SLUG + ":" + A.day(), nHints()); }
+  renderAll();
+  return G;
+}
+function startPractice(){
+  const [a, b] = choosePair(Math.random);
+  G = makeGame(a, b, "practice");
+  renderAll();
+  setTimeout(() => $("guess").focus({preventScroll:true}), 50);
+}
+
+/* ---------------- boot ---------------- */
+Promise.all([A.data("countries.json"), A.world("50m")]).then(([cs, w]) => {
+  C = cs; world = w;
+  C.forEach(c => { byCode[c.code] = c; });
+  C.forEach(c => { adj[c.code] = c.borders.filter(b => byCode[b] && byCode[b].borders.includes(c.code)); featByCode[c.code] = w.byNum[c.num] || null; mainByCode[c.code] = mainPart(featByCode[c.code]); });
+  idx = A.countryIndex(C);
+  C.forEach(c => { entries.push({k: A.norm(c.n), c, alias: false}); (A.ALIASES[c.code] || []).forEach(a => entries.push({k: A.norm(a), c, alias: true, raw: a.replace(/\b\w/g, m => m.toUpperCase())})); });
+
+  const inp = $("guess");
+  inp.addEventListener("input", suggest);
+  inp.addEventListener("keydown", e => {
+    if ($("sugg").hidden) return;
+    if (e.key === "ArrowDown"){ e.preventDefault(); sel = (sel + 1) % cur.length; drawSugg(); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); sel = (sel - 1 + cur.length) % cur.length; drawSugg(); }
+    else if (e.key === "Escape"){ hideSugg(); }
+  });
+  inp.addEventListener("blur", () => setTimeout(hideSugg, 120));
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = inp.value, exact = A.findCountry(idx, v);
+    submit(!exact && sel >= 0 && cur[sel] ? cur[sel].c.n : v);
+  });
+  $("zin").onclick = () => svgSel.transition().duration(250).call(zoom.scaleBy, 1.6);
+  $("zout").onclick = () => svgSel.transition().duration(250).call(zoom.scaleBy, 1 / 1.6);
+  $("zre").onclick = () => svgSel.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => G && drawMap(), 150); });
+
+  window.__test = {game: () => G, route: () => bestRoute(), name: k => byCode[k].n, connected};
+  startDaily();
+  A.splash({onPlay: () => $("guess").focus({preventScroll:true}), onPractice: startPractice, onResults: () => { if (G.mode !== "daily") startDaily(); showResults(); }});
+}).catch(err => { console.error(err); $("head").innerHTML = `<p class="note">Could not load the map. Please reload.</p>`; });
+})();
+</script>
+</body>
+</html>

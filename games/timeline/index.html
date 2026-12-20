@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Slot each event into your timeline. Three mistakes and you&#x27;re out. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/timeline/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Timeline · Inkling">
+<meta property="og:description" content="Slot each event into your timeline. Three mistakes and you&#x27;re out. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Timeline · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.tl{height:calc(100vh - 58px);height:calc(100dvh - 58px);max-height:860px;gap:10px;padding-top:12px;padding-bottom:14px}
+.tl-lives{display:inline-flex;align-items:center;gap:6px}
+.tl-lives i{width:18px;height:18px;border:1.5px solid var(--line);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:800;line-height:1;color:transparent;transition:background .2s,border-color .2s}
+.tl-lives i.used{background:var(--bad);border-color:var(--bad);color:#fff}
+.tl-lives i.pop{animation:pop .3s}
+.tl-score{color:var(--ink)}
+/* the card in your hand */
+.deal{position:relative;display:flex;align-items:stretch;gap:0;background:var(--game);color:#121212;border-radius:8px;min-height:92px;overflow:hidden;flex:none}
+.deal .q{flex:none;width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1.5px dashed rgba(0,0,0,.35);font-family:var(--display);font-weight:700;font-size:34px;line-height:1}
+.deal .q small{font-family:var(--body);font-size:11px;font-weight:700;margin-top:4px;text-align:center;line-height:1.15;padding:0 4px}
+.deal .t{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 14px;min-width:0}
+.deal .t p{margin:0;font-family:var(--display);font-size:19px;font-weight:600;line-height:1.2;text-wrap:balance}
+.deal .t span{font-size:12px;font-weight:700;margin-top:5px;opacity:.75}
+.deal.in{animation:dealIn .34s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes dealIn{from{transform:translateY(-14px) rotate(-1.5deg);opacity:0}}
+.deal .q.yr{font-size:25px;color:#121212}
+.deal .q.yr small{font-family:var(--display);font-size:13px;margin:2px 0 0}
+.deal .q.yr.ok{background:var(--good);color:#fff}
+.deal .q.yr.no{background:var(--bad);color:#fff}
+.deal.end{background:var(--soft);color:var(--ink)}
+.deal.end .q{border-right-color:var(--line)}
+.deal.end .t span{opacity:1;color:var(--muted)}
+#msg{margin:0;min-height:20px;font-size:14px;font-weight:600;color:var(--muted);text-align:center;flex:none}
+#msg.good{color:var(--good)}#msg.bad{color:var(--bad)}
+/* the timeline */
+.track{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-padding:8px}
+.ends{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);padding:6px 0 2px}
+.ends:after{content:"";flex:1;border-top:1px solid var(--line)}
+.tlist{list-style:none;margin:0;padding:0 0 4px;position:relative}
+.tlist:before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:var(--line)}
+.tc{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:5px 10px 5px 0}
+.tc .y{flex:none;width:74px;position:relative;z-index:1;text-align:center}
+.tc .y b{display:inline-block;background:var(--bg);font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15;padding:3px 0;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.tc .y b small{font-size:11px;font-weight:700;margin-left:2px}
+.tc .x{flex:1;min-width:0;font-size:14.5px;line-height:1.25;font-weight:500}
+.tc .m{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.tc.g .m{background:var(--good)}
+.tc.h .m{background:var(--near);color:#121212}
+.tc.b .m{background:var(--bad)}
+.tc.start .m{background:none}
+.tc.new{animation:tcIn .45s ease}
+.tc.new.g .y b{color:var(--good)}
+.tc.new.b .y b{color:var(--bad)}
+@keyframes tcIn{0%{transform:scale(.96);opacity:.2}60%{transform:scale(1.02);opacity:1}100%{transform:none}}
+.tc.hop{animation:tcHop .4s ease}
+@keyframes tcHop{40%{transform:translateY(-5px)}}
+.tc.wrongspot{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-radius:6px}
+.tc.wrongspot .y b{background:transparent;color:var(--bad)}
+.tc.wrongspot .y b{font-size:28px}
+/* gaps */
+.gap{position:relative;display:flex;align-items:center;width:100%;height:40px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);text-align:left}
+.gap .dot{flex:none;width:74px;display:flex;justify-content:center;position:relative;z-index:1}
+.gap .dot i{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--muted);background:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:16px;line-height:1;color:var(--muted);transition:transform .12s,background .12s}
+.gap .ln{flex:1;margin-left:12px;margin-right:10px;border-top:1.5px dashed var(--line);position:relative}
+.gap .lbl{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--muted);background:var(--bg);padding-right:8px;opacity:0;transition:opacity .12s}
+.gap:hover .dot i{border-color:var(--ink);color:var(--ink)}
+.gap:hover .lbl{opacity:1}
+.gap:disabled{cursor:default}
+.gap:disabled .dot i,.gap:disabled .ln{opacity:.35}
+.gap:disabled .lbl{opacity:0}
+.gap:focus-visible{outline:none}
+.gap:focus-visible .ln{border-color:var(--accent)}
+.gap:focus-visible .dot i{outline:2px solid var(--accent);outline-offset:2px}
+.gap.sel{height:52px}
+.gap.sel .dot i{background:var(--game);border:1.5px solid #121212;color:#121212;transform:scale(1.15)}
+.gap.sel .ln{border:0}
+.gap.sel .lbl{opacity:1;position:static;transform:none;display:block;background:var(--game);color:#121212;border:1.5px dashed #121212;border-radius:6px;padding:7px 10px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .18s}
+.actions{display:flex;gap:10px;flex:none}
+.actions .btn{flex:1}
+/* results */
+.sq{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:14px 0 4px}
+.sq i{width:18px;height:18px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;color:#fff}
+.sq i.g{background:var(--good)}.sq i.h{background:var(--near);color:#121212}.sq i.b{background:var(--bad)}
+.sq i.u{background:var(--soft);border:1.5px solid var(--line)}
+.recap{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.recap li{display:grid;grid-template-columns:64px 1fr 18px;gap:10px;align-items:baseline;font-size:13.5px;line-height:1.25;padding:5px 0;border-top:1px solid var(--line)}
+.recap b{font-family:var(--display);font-size:17px;text-align:right;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.recap b small{font-size:11px;margin-left:2px}
+.recap em{font-style:normal;font-weight:800;text-align:center}
+.recap li.g em{color:var(--good)}.recap li.h em{color:#9a7410}.recap li.b em{color:var(--bad)}
+.recap li.b b{color:var(--bad)}
+.recap li.s{color:var(--muted)}
+.helpdemo{border-left:2px solid var(--line);margin:10px 0 12px 8px;padding-left:12px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.helpdemo div{display:flex;gap:10px;align-items:baseline}
+.helpdemo b{font-family:var(--display);font-size:17px;width:44px;flex:none;font-variant-numeric:lining-nums}
+.helpdemo .here{background:var(--game);color:#121212;border:1.5px dashed #121212;border-radius:6px;padding:5px 9px;font-weight:700}
+@media (min-width:600px){.deal .t p{font-size:21px}.tc .x{font-size:15.5px}}
+@media (max-height:640px){.deal{min-height:78px}.deal .q{font-size:28px}.deal .t p{font-size:17px}}
+.tl-ll{font-size:12px;font-weight:600;color:var(--muted);margin-right:6px;align-self:center}
+</style>
+</head>
+<body data-game="timeline">
+<main class="alm-game tl" id="game">
+  <div class="meta-line"><span id="mNo">No.</span><span class="tl-score" id="mScore" aria-live="polite"></span><span class="tl-lives" id="lives"></span></div>
+  <div class="deal" id="deal" aria-live="polite"></div>
+  <div class="track" id="track">
+    <div class="ends" aria-hidden="true">Earlier</div>
+    <ol class="tlist" id="list" aria-label="Your timeline, earliest first"></ol>
+    <div class="ends" aria-hidden="true">Later</div>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="actions" id="actions"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "timeline", DECK = 15, LIVES = 3, HINTS = 3, WIN = 8;
+const $ = s => document.querySelector(s);
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, reduced ? Math.min(ms, 60) : ms));
+let EV = [], S = null, mode = "daily", busy = false;
+
+A.help(SLUG, `<p>Build a timeline of history, one card at a time.</p>
+<ul><li>You start with one event and its year.</li>
+<li>Each turn you are dealt a new event with its year hidden. Tap the gap where it belongs, then press <b>Place card</b> (or tap the same gap again).</li>
+<li>Right: it locks in and shows its year. Wrong: it moves to its true place and you take a mistake.</li>
+<li><b>Three mistakes</b> and the run is over. Place all ${DECK} cards to finish the deck.</li></ul>
+<p>For example, with this timeline, where does <b>“Apollo 11 lands on the Moon”</b> go?</p>
+<div class="helpdemo"><div><b>1945</b><span>World War II ends in Europe</span></div><div><span class="here">Here: after 1945, before 1989</span></div><div><b>1989</b><span>The Berlin Wall falls</span></div></div>
+<p>The Moon landing was in 1969, so it goes in that gap.</p>
+<p>Your score is the number of cards you place correctly. Place ${WIN} or more to keep your streak.</p>
+<p><b>Hints:</b> the bulb shows the century of the card in your hand. That card then scores nothing, even if you place it right. Up to ${HINTS} per game.</p>
+<p class="note" style="text-align:left">Keys: up and down arrows choose a gap, Enter places the card.</p>`);
+A.statsOpts[SLUG] = {buckets: ["0-4", "5-7", "8-9", "10-12", "13-14", "15"], distTitle: "Cards placed", scoreUnit: "cards", showScore: true};
+
+/* ---------- dates ---------- */
+const yearHTML = y => y < 0 ? `${-y}<small>BCE</small>` : String(y);
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+function centuryText(y) {
+  if (y > 0) { const c = Math.ceil(y / 100); return `the ${ord(c)} century (${c === 1 ? 1 : (c - 1) * 100 + 1}–${c * 100})`; }
+  const c = Math.ceil(-y / 100); return `the ${ord(c)} century BCE (${c * 100}–${(c - 1) * 100 + 1} BCE)`;
+}
+const centuryShort = y => y > 0 ? `${ord(Math.ceil(y / 100))} century` : `${ord(Math.ceil(-y / 100))} century BCE`;
+
+/* ---------- the deck: one easy anchor, then cards that get harder and closer together ---------- */
+const PLAN = [1, 1, 1, 2, 1, 2, 2, 2, 2, 3, 2, 3, 3, 3, 3];
+const minGap = k => k < 4 ? 30 : k < 8 ? 12 : k < 11 ? 5 : 2;
+function makeDeck(r) {
+  const ids = EV.map((_, i) => i), used = new Set(), years = [];
+  const far = (i, g) => years.every(y => Math.abs(y - EV[i].y) >= g);
+  const take = i => { used.add(i); years.push(EV[i].y); return i; };
+  let first = ids.filter(i => EV[i].w === 1 && EV[i].y >= 1400 && EV[i].y <= 1950);
+  const deck = [take(A.pick(first, r))];
+  for (let k = 0; k < DECK; k++) {
+    let c = [];
+    for (const [ws, g] of [[[PLAN[k]], minGap(k)], [[PLAN[k], PLAN[k] - 1, PLAN[k] + 1], minGap(k)], [[1, 2, 3], 1]]) {
+      c = ids.filter(i => !used.has(i) && ws.includes(EV[i].w) && far(i, g));
+      if (c.length) break;
+    }
+    deck.push(take(A.pick(c, r)));
+  }
+  return deck;
+}
+function newState(r) { const deck = makeDeck(r); return {deck, k: 1, line: [deck[0]], marks: "", hinted: false, hints: 0, sel: null, done: false}; }
+const score = st => (st.marks.match(/g/g) || []).length;
+const mistakes = st => (st.marks.match(/b/g) || []).length;
+const sortLine = line => line.slice().sort((a, b) => EV[a].y - EV[b].y);
+/* where the card truly goes: the number of cards on the line that are earlier */
+const truePos = (st, id) => st.line.filter(i => EV[i].y < EV[id].y).length;
+
+/* ---------- render ---------- */
+const list = $("#list"), track = $("#track");
+function renderMeta() {
+  const m = mistakes(S);
+  $("#lives").innerHTML = `<span class="sr">${m} of ${LIVES} mistakes</span><span class="tl-ll" aria-hidden="true">Mistakes</span>` + Array.from({length: LIVES}, (_, i) => `<i class="${i < m ? "used" : ""}" aria-hidden="true">×</i>`).join("");
+  const sc = score(S);
+  $("#mScore").textContent = S.done ? `${sc} placed` : `Card ${Math.min(S.k, DECK)} of ${DECK}`;
+}
+function renderDeal(anim) {
+  const d = $("#deal");
+  if (S.done) {
+    const sc = score(S), out = mistakes(S) >= LIVES;
+    d.className = "deal end";
+    d.innerHTML = `<div class="q">${sc}<small>placed</small></div><div class="t"><p>${out ? "Three mistakes. The run is over." : sc === DECK ? "A perfect timeline." : "You reached the end of the deck."}</p><span>${sc} right out of ${S.k - 1} played${S.marks.includes("h") ? ". Cards placed after a hint don’t score" : ""}.</span></div>`;
+    return;
+  }
+  const e = EV[S.deck[S.k]];
+  d.className = "deal";
+  d.innerHTML = `<div class="q" aria-hidden="true">?${S.hinted ? `<small>${A.esc(centuryShort(e.y))}</small>` : ""}</div><div class="t"><p>${A.esc(e.t)}</p><span>${S.hinted ? "Hint used: this card won’t score" : "Where does it fit?"}</span></div>`;
+  d.setAttribute("aria-label", `Your card: ${e.t}${S.hinted ? ", " + centuryShort(e.y) : ""}`);
+  if (anim) { void d.offsetWidth; d.classList.add("in"); }
+}
+function markOf(id) { const k = S.deck.indexOf(id); return k === 0 ? "s" : S.marks[k - 1] || ""; }
+function renderList(opts = {}) {
+  const line = S.line, playing = !S.done && !busy;
+  let h = "";
+  const gap = i => {
+    const before = i > 0 ? EV[line[i - 1]] : null, after = i < line.length ? EV[line[i]] : null;
+    const label = before && after ? `Between ${A.year(before.y)} and ${A.year(after.y)}` : before ? `After ${A.year(before.y)}` : `Before ${A.year(after.y)}`;
+    const sel = S.sel === i && !S.done;
+    return `<li><button type="button" class="gap${sel ? " sel" : ""}" data-g="${i}" ${playing || opts.keepGaps ? "" : "disabled"} aria-label="${A.esc(label)}${sel ? ", selected" : ""}" aria-pressed="${sel}"><span class="dot"><i aria-hidden="true">+</i></span><span class="ln"><span class="lbl">${sel ? "Place it here" : "Here?"}</span></span></button></li>`;
+  };
+  line.forEach((id, i) => {
+    if (!S.done) h += gap(i);
+    const e = EV[id], mk = markOf(id), cls = mk === "s" ? "start" : mk;
+    const sym = {s: "", g: "✓", h: "✓", b: "×"}[mk] || "";
+    const what = {s: "starting card", g: "placed correctly", h: "placed correctly with a hint", b: "a mistake"}[mk] || "";
+    h += `<li class="tc ${cls}${opts.fresh === id ? " new" : ""}${opts.wrong === id ? " wrongspot new" : ""}" data-id="${id}"><span class="y"><b>${yearHTML(e.y)}</b></span><span class="x">${A.esc(e.t)}</span><span class="m" aria-hidden="true">${sym}</span><span class="sr">, ${what}</span></li>`;
+  });
+  if (!S.done) h += gap(line.length);
+  list.innerHTML = h;
+  list.querySelectorAll(".gap").forEach(b => b.onclick = () => choose(+b.dataset.g, true));
+}
+function renderActions() {
+  const box = $("#actions");
+  if (!S.done) {
+    box.innerHTML = `<button class="btn primary" id="bPlace">Place card</button>`;
+    $("#bPlace").disabled = S.sel == null || busy; $("#bPlace").onclick = place;
+  } else if (mode === "daily") {
+    box.innerHTML = `<button class="btn primary" id="bRes">See results</button><button class="btn" id="bPrac">Practice</button>`;
+    $("#bRes").onclick = showResults; $("#bPrac").onclick = startPractice;
+  } else {
+    box.innerHTML = `<button class="btn primary" id="bNew">New game</button><button class="btn" id="bDaily">Daily puzzle</button>`;
+    $("#bNew").onclick = startPractice; $("#bDaily").onclick = startDaily;
+  }
+}
+function render(opts) { renderMeta(); renderDeal(opts && opts.deal); renderList(opts); renderActions(); offerHint(); }
+function scrollTo(sel, block = "nearest") { const n = list.querySelector(sel); if (n) n.scrollIntoView({block, behavior: reduced ? "auto" : "smooth"}); }
+
+/* the card in your hand turns over to show its year */
+function revealDeal(id, ok) {
+  const q = $("#deal .q"), e = EV[id]; if (!q) return;
+  q.className = "q yr " + (ok ? "ok" : "no");
+  q.innerHTML = e.y < 0 ? `${-e.y}<small>BCE</small>` : String(e.y);
+  const sp = $("#deal .t span"); if (sp) sp.textContent = ok ? "Right" : "Not quite";
+  const d = $("#deal"); d.classList.remove("in", "pop"); void d.offsetWidth; d.classList.add("pop");
+}
+/* ---------- playing ---------- */
+function choose(i, fromTap) {
+  if (S.done || busy) return;
+  if (fromTap && S.sel === i) return place();
+  S.sel = i; A.sound("tap"); save();
+  renderList(); renderActions();
+  const b = list.querySelector(`.gap[data-g="${i}"]`);
+  if (b) { b.focus({preventScroll: true}); b.scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"}); }
+}
+async function place() {
+  if (S.done || busy || S.sel == null) return;
+  busy = true;
+  const id = S.deck[S.k], at = S.sel, tp = truePos(S, id), ok = at === tp;
+  const mark = ok ? (S.hinted ? "h" : "g") : "b";
+  const msg = $("#msg");
+  revealDeal(id, ok);
+  // commit the outcome first, so a reload mid-animation keeps it
+  S.marks += mark; S.line = sortLine(S.line.concat(id)); S.k++; S.sel = null; S.hinted = false;
+  if (mistakes(S) >= LIVES || S.k > DECK) S.done = true;
+  save();
+  if (ok) {
+    A.sound("good");
+    msg.className = "good"; msg.textContent = mark === "h" ? `Right, ${A.year(EV[id].y)}. No point after a hint.` : `Right: ${A.year(EV[id].y)}.`;
+    renderList({fresh: id, keepGaps: false}); scrollTo(".tc.new", "center");
+    renderMeta();
+    await wait(650);
+  } else {
+    A.sound("bad");
+    // show it briefly where the player put it, then move it to its true place
+    const wrongLine = S.line.filter(x => x !== id); wrongLine.splice(at, 0, id);
+    const keep = S.line; S.line = wrongLine;
+    renderList({wrong: id}); scrollTo(".tc.wrongspot", "center");
+    const li = list.querySelector(".tc.wrongspot"); if (li) li.classList.add("shake");
+    const tpos = keep.indexOf(id), bef = EV[keep[tpos - 1]], aft = EV[keep[tpos + 1]];
+    msg.className = "bad"; msg.textContent = `Not quite: ${A.year(EV[id].y)}, so it goes ${bef && aft ? `between ${A.year(bef.y)} and ${A.year(aft.y)}` : bef ? `after ${A.year(bef.y)}` : `before ${A.year(aft.y)}`}.`;
+    renderMeta();
+    const pip = $("#lives").querySelectorAll("i")[mistakes(S) - 1]; if (pip) pip.classList.add("pop");
+    await wait(850);
+    S.line = keep;
+    renderList({fresh: id}); scrollTo(".tc.new", "center");
+    await wait(650);
+  }
+  busy = false;
+  if (S.done) return end(true);
+  render({deal: true});
+  $("#bPlace").disabled = true;
+}
+async function end(fresh) {
+  render();
+  const msg = $("#msg");
+  const sc = score(S);
+  msg.className = ""; msg.textContent = "";
+  if (fresh) {
+    A.sound(mistakes(S) >= LIVES ? "bad" : "win");
+    track.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    list.querySelectorAll(".tc").forEach((li, i) => setTimeout(() => { li.classList.remove("hop"); void li.offsetWidth; li.classList.add("hop"); }, 120 + i * 45));
+  }
+  if (mode === "daily") {
+    A.record(SLUG, {won: sc >= WIN, score: sc, bucket: bucketOf(sc), detail: {m: S.marks}});
+    if (fresh) setTimeout(showResults, 1500);
+  } else if (fresh) {
+    setTimeout(() => {
+      const m = A.modal({title: sc === DECK ? "Perfect timeline" : mistakes(S) >= LIVES ? "Run over" : "Deck finished", body: `<div class="res-big">${sc}/${DECK}</div><p class="res-sub">Practice game. It doesn’t count towards your stats.</p>${squaresHTML()}${recapHTML()}<div class="row center" style="margin-top:14px"><button class="btn primary" data-again>New game</button></div>`});
+      m.body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+    }, 1400);
+  }
+}
+const bucketOf = s => s <= 4 ? "0-4" : s <= 7 ? "5-7" : s <= 9 ? "8-9" : s <= 12 ? "10-12" : s <= 14 ? "13-14" : "15";
+
+/* ---------- hints ---------- */
+function offerHint() {
+  if (S.done || busy || S.hinted || mode === "none") { A.hint(null); return; }
+  const left = HINTS - S.hints;
+  A.hint({label: "Show the century of the card in your hand", cost: "That card then scores nothing, even if you place it right.", left, counts: mode === "daily",
+    use: () => { if (S.done || S.hinted) return ""; S.hinted = true; S.hints++; save(); renderDeal(); offerHint();
+      const y = EV[S.deck[S.k]].y; return `It happened in ${centuryText(y)}.`; }});
+}
+
+/* ---------- results ---------- */
+const SYM = {g: "🟩", h: "🟨", b: "🟥"};
+function shareText() {
+  const h = S.hints || 0;
+  return `Timeline No. ${A.day()}  ${score(S)}/${DECK}${h ? "  💡" + h : ""}\n${Array.from(S.marks).map(c => SYM[c]).join("")}`;
+}
+function squaresHTML() {
+  const cells = Array.from({length: DECK}, (_, i) => { const c = S.marks[i]; return c ? `<i class="${c}" title="${c === "g" ? "Right" : c === "h" ? "Right, with a hint" : "Mistake"}">${c === "b" ? "×" : "✓"}</i>` : `<i class="u" title="Not played"></i>`; });
+  return `<div class="sq" aria-label="${score(S)} right out of ${S.marks.length} played">${cells.join("")}</div>`;
+}
+function recapHTML() {
+  return `<h3>Your timeline</h3><ol class="recap">${S.line.map(id => { const mk = markOf(id); return `<li class="${mk}"><b>${yearHTML(EV[id].y)}</b><span>${A.esc(EV[id].t)}</span><em aria-label="${mk === "s" ? "Starting card" : mk === "b" ? "Mistake" : "Right"}">${{s: "", g: "✓", h: "✓", b: "×"}[mk]}</em></li>`; }).join("")}</ol>`;
+}
+function showResults() {
+  const sc = score(S), out = mistakes(S) >= LIVES;
+  const title = sc === DECK ? "Perfect timeline" : sc >= 12 ? "Superb" : sc >= WIN ? "Well placed" : out ? "Run over" : "Deck finished";
+  const sub = `${out ? `Out after ${S.marks.length} cards. ` : "Whole deck played. "}${sc >= WIN ? "Streak kept." : `Place ${WIN} or more to keep a streak.`}`;
+  A.results({title, big: `${sc}/${DECK}`, sub, shareText: shareText(), extra: squaresHTML() + recapHTML()});
+}
+
+/* ---------- modes and saving ---------- */
+function save() { if (mode === "daily") A.saveState(SLUG, S); }
+function setMode(m) { mode = m; $("#mNo").textContent = m === "daily" ? `No. ${A.day()}` : "Practice"; $("#msg").textContent = ""; $("#msg").className = ""; }
+function fromRecord(r) { // finished on another device or state cleared: replay the recorded marks
+  const st = newState(A.dailyRng(SLUG)), m = (r.detail && r.detail.m) || "";
+  st.marks = m; st.line = sortLine(st.deck.slice(0, m.length + 1)); st.k = m.length + 1; st.done = true; return st;
+}
+function valid(st) { return st && Array.isArray(st.deck) && st.deck.length === DECK + 1 && st.deck.every(i => EV[i]) && Array.isArray(st.line); }
+function startDaily() {
+  setMode("daily"); busy = false;
+  const saved = A.loadState(SLUG), rec = A.result(SLUG);
+  S = valid(saved) ? saved : rec ? fromRecord(rec) : newState(A.dailyRng(SLUG));
+  if (S.done) { end(false); return; }
+  render({deal: true});
+  if (S.marks) { $("#msg").textContent = `${score(S)} placed so far.`; scrollTo(".gap.sel") }
+  save();
+}
+function startPractice() { setMode("practice"); busy = false; S = newState(Math.random); render({deal: true}); $("#msg").textContent = "Practice game. It doesn’t count towards your stats."; track.scrollTop = 0; }
+
+document.addEventListener("keydown", e => {
+  if (!S || S.done || busy || document.querySelector(".alm-scrim, .splash")) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const n = S.line.length + 1, cur = S.sel == null ? (e.key === "ArrowDown" ? -1 : n) : S.sel;
+    choose(Math.max(0, Math.min(n - 1, cur + (e.key === "ArrowDown" ? 1 : -1))));
+  } else if (e.key === "Enter" && S.sel != null && !(e.target.closest && e.target.closest("button:not(.gap)"))) { e.preventDefault(); place(); }
+});
+
+window.__test = {
+  state: () => S, mode: () => mode, get busy() { return busy; },
+  truePos: () => S.done ? null : truePos(S, S.deck[S.k]),
+  card: () => S.done ? null : EV[S.deck[S.k]],
+  decks: (n, seed) => Array.from({length: n}, (_, k) => makeDeck(A.rng("t" + seed + ":" + k)).map(i => EV[i]))
+};
+
+A.data("events.json").then(data => {
+  EV = data;
+  mode = "none";
+  const resume = () => { startDaily(); if (S.done) setTimeout(showResults, 350); };
+  A.splash({onPlay: startDaily, onPractice: startPractice, onResults: resume});
+}).catch(err => { $("#msg").textContent = "Could not load the events. Please reload the page."; console.warn(err); });
+})();
+</script>
+</body>
+</html>

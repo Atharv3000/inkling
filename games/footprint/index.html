@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resize one country to its true size against another. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/footprint/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Footprint · Inkling">
+<meta property="og:description" content="Resize one country to its true size against another. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Footprint · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.fp [hidden]{display:none!important}
+.alm-game.fp{max-width:760px;height:calc(100vh - 58px);height:calc(100dvh - 58px);padding:10px 12px 12px;gap:8px;overflow:hidden}
+.fp-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.fp-pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.fp-pips li{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,color .25s}
+.fp-pips li.now{border:2px solid var(--ink);color:var(--ink)}
+.fp-pips li.s-good{background:var(--good);border-color:var(--good);color:#fff}
+.fp-pips li.s-near{background:var(--near);border-color:var(--near);color:#121212}
+.fp-pips li.s-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fp-pips li.pop{animation:pop .25s}
+.fp-total{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.fp-total b{font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.fp-total .mode{margin-right:6px}
+.fp-prompt{flex:none}
+.fp-k{font-size:14px;font-weight:600;color:var(--muted);line-height:1.2}
+.fp-q{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.15;text-wrap:balance}
+.fp-q b{font-weight:700}
+.fp-q .sw{display:inline-block;width:.62em;height:.62em;border-radius:2px;margin:0 .22em 0 .05em;vertical-align:.02em}
+.fp-q .sw.a{background:var(--game);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fp-q .sw.b{background:var(--ink)}
+.fp-stage{position:relative;flex:1 1 auto;min-height:150px;background:var(--soft);border-radius:8px;overflow:hidden;touch-action:none;outline:none}
+.fp-stage:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fp-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.fp-ref{fill:var(--ink)}
+.fp-sc{fill:var(--game);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round;fill-opacity:.92}
+.fp-sc.live{cursor:move}
+.fp-guess{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4;stroke-linejoin:round}
+.fp-win{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-dasharray:2 4;stroke-linecap:round;opacity:.75}
+.fp-sel{fill:transparent;stroke:var(--ink);stroke-opacity:.42;stroke-width:1;stroke-dasharray:3 3;cursor:move;pointer-events:all}
+.fp-hdl{cursor:nwse-resize}
+.fp-hdl .hit{fill:transparent}
+.fp-hdl .sq{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.fp-hdl .ar{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fp-hdl.go .sq{fill:var(--game)}
+.fp-lab{font:700 14px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.fp-lab.sub{font-weight:600;font-size:12px;fill:var(--muted)}
+.fp-tip{position:absolute;left:10px;top:8px;right:10px;font-size:12px;font-weight:600;color:var(--muted);pointer-events:none;text-align:left;transition:opacity .3s}
+.fp-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.fp-ctrl{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fp-size{flex:1 1 260px;display:flex;align-items:center;gap:8px;min-width:0}
+.fp-step{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:manipulation}
+.fp-step:hover{background:var(--soft)}
+.fp-step:active{transform:scale(.94)}
+.fp-step svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.fp-track{position:relative;flex:1;min-width:0;height:44px;display:flex;align-items:center}
+.fp-band{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:8px;background:var(--game);border:1.5px dashed var(--ink);pointer-events:none;animation:pop .3s}
+.fp-range{-webkit-appearance:none;appearance:none;position:relative;width:100%;height:44px;background:transparent;margin:0;cursor:pointer;touch-action:none}
+.fp-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+.fp-range::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+.fp-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink);margin-top:-11px}
+.fp-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.fp-range:focus-visible{outline:none}
+.fp-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px var(--accent)}
+.fp-ctrl .btn.primary{flex:1 1 160px}
+.fp-rev{flex:none;display:flex;flex-direction:column;gap:6px}
+.fp-verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fp-tag{display:inline-block;padding:3px 9px;border-radius:3px;font-weight:800;font-size:15px}
+.fp-tag.s-good{background:var(--good);color:#fff}.fp-tag.s-near{background:var(--near);color:#121212}.fp-tag.s-bad{background:var(--bad);color:#fff}
+.fp-pts{font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;line-height:1}
+.fp-pts small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.fp-leg{margin-left:auto;display:flex;gap:12px;font-size:12px;font-weight:600;color:var(--muted)}
+.fp-leg span{display:inline-flex;align-items:center;gap:5px}
+.fp-leg i{display:inline-block;width:16px;height:11px;border-radius:2px}
+.fp-leg i.t{background:var(--game);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fp-leg i.g{border:2px dashed var(--ink);height:12px}
+.fp-cmp{font-family:var(--display);font-size:19px;font-weight:600;line-height:1.2;margin:0}
+.fp-areas{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;font-variant-numeric:tabular-nums;margin:0}
+.fp-areas b{font-weight:700}
+.fp-fact{font-size:13px;color:var(--muted);line-height:1.35;margin:0}
+.fp-rev .row{margin-top:2px}
+.fp-rev .row .btn{flex:1;max-width:260px}
+@media (max-width:520px){.fp-rev .row .btn{max-width:none}}
+.fp-rev.in{animation:revIn .35s ease-out}
+@keyframes revIn{from{opacity:0;transform:translateY(6px)}}
+.fp-recap{display:flex;flex-direction:column;margin:14px 0 4px;border-top:1px solid var(--line)}
+.fp-rr{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.fp-rr svg{width:92px;height:62px;background:var(--soft);border-radius:4px;display:block}
+.fp-rr .nm{font-weight:700;font-size:14px;line-height:1.2}
+.fp-rr .nm span{font-weight:500;color:var(--muted)}
+.fp-rr .er{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fp-rr .pt{display:block;font-weight:800;font-size:14px;min-width:42px;text-align:center;border-radius:3px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.fp-rr .pt.s-good{background:var(--good);color:#fff}.fp-rr .pt.s-near{background:var(--near);color:#121212}.fp-rr .pt.s-bad{background:var(--bad);color:#fff}
+.fp-rr .hb{font-size:11px;font-weight:700;color:var(--muted);display:block;text-align:center;margin-top:2px}
+.fp-help-ex{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 4px;background:var(--soft);border-radius:6px}
+.fp-help-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.fp-help-tbl td{padding:4px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fp-help-tbl td:last-child{text-align:right;font-weight:700}
+.fp-help-cap{font-size:13px;color:var(--muted);text-align:center;margin:0 0 12px}
+@media (max-width:520px){.fp-q{font-size:21px}.fp-k{font-size:13px}.fp-cmp{font-size:17px}.fp-ctrl .btn.primary{flex-basis:100%}}
+@media (max-height:640px){.fp-q{font-size:19px}}
+</style>
+</head>
+<body data-game="footprint">
+<main class="alm-game fp" id="game">
+  <div class="fp-top">
+    <ol class="fp-pips" id="pips" aria-label="Rounds"></ol>
+    <div class="fp-total"><span class="mode" id="mode"></span>Total <b id="total">0</b><span>/ 500</span></div>
+  </div>
+  <div class="fp-prompt">
+    <div class="fp-k" id="rk">Round 1 of 5</div>
+    <div class="fp-q" id="q" aria-live="polite">&nbsp;</div>
+  </div>
+  <div class="fp-stage" id="stage" tabindex="0" role="application" aria-label="Map of the two countries. Arrow keys make the coloured country bigger or smaller, Enter locks in the size.">
+    <div class="fp-load" id="load">Loading maps…</div>
+  </div>
+  <div class="fp-ctrl" id="ctrl" hidden>
+    <div class="fp-size">
+      <button class="fp-step" type="button" id="minus" aria-label="Smaller"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <div class="fp-track"><div class="fp-band" id="band" hidden></div><input class="fp-range" id="range" type="range" min="-161" max="161" step="1" value="0" aria-label="Size of the coloured country"></div>
+      <button class="fp-step" type="button" id="plus" aria-label="Bigger"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button class="btn primary" type="button" id="lock">Lock in size</button>
+  </div>
+  <div class="fp-rev" id="rev" hidden aria-live="polite"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "footprint", ROUNDS = 5, R = 6371;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stage = $("stage"), range = $("range"), ctrl = $("ctrl"), rev = $("rev"), band = $("band");
+
+/* ---------- scoring ----------
+   q is the coloured country's drawn size relative to the reference, as a linear factor (the square root of the drawn area ratio).
+   A round is scored on how many times too big or small the guess is: within 5% is 100, a third or three times the size is 0. */
+const QMIN = 0.2, QMAX = 5, E0 = Math.log(1.05), E1 = Math.log(3), HINT_COST = 25, WINDOW = Math.log(1.6);
+const rawPoints = e => e <= E0 ? 100 : e >= E1 ? 0 : Math.round(100 * Math.pow(1 - (e - E0) / (E1 - E0), 1.25));
+const tier = p => p >= 85 ? "good" : p >= 50 ? "near" : "bad";
+const SQ = {good: "🟩", near: "🟨", bad: "⬜"};
+const bucketOf = t => t >= 450 ? "450-500" : t >= 400 ? "400-449" : t >= 300 ? "300-399" : t >= 200 ? "200-299" : "0-199";
+const errText = r => { const pc = Math.round(Math.abs(r - 1) * 100); return pc < 2 ? "Spot on" : r > 1 ? `${pc}% too big` : `${pc}% too small`; };
+
+/* ---------- data ---------- */
+let C = {}, W = null, FACTS = {}, THE = new Set(), DAILY = [], POOL = [];
+const SH = {};
+function parts(g) { return !g ? [] : g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; }
+function sample(ring, n = 90) { const step = Math.max(1, Math.ceil(ring.length / n)), out = []; for (let i = 0; i < ring.length; i += step) out.push(ring[i]); return out; }
+function gapKm(a, b) { let m = Infinity; for (const p of a.s) for (const q of b.s) { const d = d3.geoDistance(p, q); if (d < m) m = d; } return m * R; }
+function polyArea(co) { let a = d3.geoArea({type: "Polygon", coordinates: co}); if (a > 2 * Math.PI) a = 4 * Math.PI - a; return a * R * R; }
+/* The main landmass plus every piece close to it (islands, exclaves); faraway territories are left out. Same rule as Outline. */
+function landOf(code) {
+  const f = W.byNum[C[code].num]; if (!f) return null;
+  const ps = parts(f.geometry).map(co => ({co, a: polyArea(co)})).sort((x, y) => y.a - x.a);
+  if (!ps.length) return null;
+  const main = ps[0], floor = Math.max(15, main.a * 0.0005), thr = Math.max(450, 0.35 * Math.sqrt(main.a / Math.PI));
+  const cand = ps.filter(p => p === main || p.a >= floor);
+  cand.forEach(p => { p.s = sample(p.co[0]); p.c = d3.geoCentroid({type: "Polygon", coordinates: p.co}); p.r = Math.max(0, ...p.s.map(q => d3.geoDistance(p.c, q))) * R; });
+  const close = (k, p, t) => d3.geoDistance(k.c, p.c) * R - k.r - p.r <= t && gapKm(k, p) <= t;
+  const link = p => Math.min(thr, Math.max(120, 4 * Math.sqrt(p.a)));
+  main.k = true; const kept = [main];
+  for (let i = 0; i < kept.length; i++) for (const p of cand) if (!p.k && (p.a >= 0.3 * main.a || close(kept[i], p, link(p)))) { p.k = true; kept.push(p); }
+  return {type: "Feature", properties: {}, geometry: {type: "MultiPolygon", coordinates: kept.map(p => p.co)}};
+}
+/* path drawn in kilometres, dropping points closer together than tol km */
+function pathKm(proj, geo, tol) {
+  let s = "", lx = 0, ly = 0; const r = v => Math.round(v * 10) / 10;
+  const ctx = {beginPath() {}, arc() {}, moveTo(x, y) { s += "M" + r(x) + "," + r(y); lx = x; ly = y; },
+    lineTo(x, y) { if (Math.abs(x - lx) + Math.abs(y - ly) < tol) return; s += "L" + r(x) + "," + r(y); lx = x; ly = y; }, closePath() { s += "Z"; }};
+  d3.geoPath(proj, ctx)(geo); return s;
+}
+/* each country on its own Albers equal-area map, north up, 1 unit = 1 km, so any two can share a scale */
+function shape(code) {
+  if (SH[code]) return SH[code];
+  const geo = landOf(code); if (!geo) return null;
+  const b = d3.geoBounds(geo), c = d3.geoCentroid(geo), span = b[1][1] - b[0][1];
+  const proj = d3.geoConicEqualArea().rotate([-c[0], 0]).center([0, c[1]]).parallels([b[0][1] + span / 6, b[1][1] - span / 6]).scale(R).translate([0, 0]);
+  const path = d3.geoPath(proj), bb = path.bounds(geo), size = Math.max(bb[1][0] - bb[0][0], bb[1][1] - bb[0][1]);
+  const merc = d3.geoPath(d3.geoMercator().scale(R)).area(geo);
+  return SH[code] = {code, geo, bb, w: bb[1][0] - bb[0][0], h: bb[1][1] - bb[0][1], area: path.area(geo), merc,
+    d: pathKm(proj, geo, size * 0.0012), dThumb: pathKm(proj, geo, size * 0.008)};
+}
+const nameOf = code => C[code].n;
+const theName = code => (THE.has(code) ? "the " : "") + C[code].n;
+const capName = code => { const s = theName(code); return s[0].toUpperCase() + s.slice(1); };
+const sizeWords = r => r < 1.05 ? "almost exactly the same size as" : r < 1.95 || r >= 2.05 ? `${r < 10 ? r.toFixed(1) : Math.round(r)} times the size of` : "twice the size of";
+function cmpLine(a, b) {
+  const ra = C[a].area / C[b].area;
+  if (ra < 1.05 && ra > 1 / 1.05) return `${capName(a)} and ${theName(b)} are almost exactly the same size.`;
+  return ra >= 1 ? `${capName(a)} is ${sizeWords(ra)} ${theName(b)}.` : `${capName(b)} is ${sizeWords(1 / ra)} ${theName(a)}.`;
+}
+/* a line on how a Mercator world map misleads, when it does so badly; otherwise a fact about one of the two */
+function factLine(a, b) {
+  const sa = shape(a), sb = shape(b), rt = sa.area / sb.area, rm = sa.merc / sb.merc, dist = rm / rt;
+  if (dist >= 1.8 || dist <= 1 / 1.8) {
+    const big = rm >= 1 ? a : b, small = big === a ? b : a, r = rm >= 1 ? rm : 1 / rm;
+    const how = r < 1.15 ? "about the same size as" : r < 1.95 || r >= 2.05 ? `about ${r < 10 ? r.toFixed(1).replace(/\.0$/, "") : Math.round(r)} times the size of` : "about twice the size of";
+    return `On a Mercator world map, ${theName(big)} looks ${how} ${theName(small)}.`;
+  }
+  return FACTS[a] || FACTS[b] || "";
+}
+
+/* ---------- daily schedule ----------
+   One easy, two medium and two surprising pairs a day, never the same country twice in a day,
+   no pair repeated within a week and, where possible, no country from the day before. */
+const pkey = p => p[0] + "-" + p[1];
+let SCHED = [null];
+function dailyPairs(d) {
+  while (SCHED.length <= d) {
+    const i = SCHED.length, r = A.rng(SLUG + ":set:" + i);
+    const recent = new Set(SCHED.slice(Math.max(1, i - 7)).flat());
+    const lastC = new Set((SCHED[i - 1] || []).flatMap(k => k.split("-")));
+    const out = [], used = new Set();
+    [1, 2, 3, 2, 3].forEach(lvl => {
+      const ok = p => p[2] === lvl && !out.includes(p) && !used.has(p[0]) && !used.has(p[1]);
+      const tries = [p => ok(p) && !recent.has(pkey(p)) && !lastC.has(p[0]) && !lastC.has(p[1]), p => ok(p) && !recent.has(pkey(p)), ok];
+      let pool = []; for (const t of tries) { pool = DAILY.filter(t); if (pool.length) break; }
+      const p = A.pick(pool, r); out.push(p); used.add(p[0]); used.add(p[1]);
+    });
+    SCHED.push(out.map(pkey));
+  }
+  return SCHED[d].map(k => k.split("-"));
+}
+function makeRound(a, b, r) {
+  const sa = shape(a), sb = shape(b), qt = Math.sqrt(sa.area / sb.area);
+  let off = (0.28 + 0.32 * r()) * (r() < 0.5 ? -1 : 1), q0 = qt * Math.exp(off);
+  if (q0 < QMIN * 1.1 || q0 > QMAX / 1.1) q0 = qt * Math.exp(-off);
+  const u = 0.15 + 0.7 * r(), lo = Math.log(qt) - u * WINDOW;
+  return {a, b, qt, q0, win: [Math.exp(lo), Math.exp(lo + WINDOW)]};
+}
+function dailyRounds(d) { return dailyPairs(d).map(([a, b], j) => makeRound(a, b, A.rng(SLUG + ":round:" + d + ":" + j))); }
+function practiceRounds() {
+  const out = [], used = new Set(), today = new Set(dailyPairs(A.day()).map(p => p.join("-")));
+  let guard = 0;
+  while (out.length < ROUNDS && guard++ < 500) {
+    let a, b;
+    if (Math.random() < 0.4) { const p = A.pick(DAILY); [a, b] = p; }
+    else { a = A.pick(POOL); b = A.pick(POOL); }
+    if (a === b || used.has(a) || used.has(b) || today.has(a + "-" + b)) continue;
+    const sa = shape(a), sb = shape(b); if (!sa || !sb) continue;
+    if (Math.abs(Math.log(sa.area / C[a].area)) > 0.035 || Math.abs(Math.log(sb.area / C[b].area)) > 0.035) continue;
+    const ra = sa.area / sb.area; if (ra > 10 || ra < 1 / 10) continue;
+    used.add(a); used.add(b); out.push(makeRound(a, b, Math.random));
+  }
+  return out;
+}
+
+/* ---------- game state ---------- */
+let G = null;           // {mode, rounds, res:[{q, h, p}], i, q, h, revealed, over}
+let V = null;           // view of the current round: element refs, camera, anchor
+const total = () => G.res.reduce((s, x) => s + x.p, 0);
+const hintsUsedHere = () => G.res.reduce((s, x) => s + (x.h ? 1 : 0), 0) + (G.h && !G.revealed ? 1 : 0);
+function scoreOf(round, q, h) { const r = q / round.qt, raw = rawPoints(Math.abs(Math.log(r))); return {r, raw, p: Math.max(0, raw - (h ? HINT_COST : 0))}; }
+function save() {
+  if (!G || G.mode !== "daily") return;
+  A.saveState(SLUG, {v: 1, res: G.res.map(x => ({q: +x.q.toFixed(5), h: x.h ? 1 : 0})), q: +G.q.toFixed(5), h: G.h ? 1 : 0, rv: G.revealed ? 1 : 0});
+}
+let saveT = null; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 300); };
+
+/* ---------- stage ---------- */
+const PAD = {l: 14, r: 26, t: 30, b: 30};
+function stageSize() { return [Math.max(160, stage.clientWidth), Math.max(140, stage.clientHeight)]; }
+function buildStage() {
+  const rd = G.rounds[G.i], sa = shape(rd.a), sb = shape(rd.b), [w, h] = stageSize();
+  stage.innerHTML = `<svg id="svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${A.esc(nameOf(rd.a))} beside ${A.esc(nameOf(rd.b))}">
+    <defs><path id="fpA" d="${sa.d}"/><path id="fpB" d="${sb.d}"/></defs>
+    <g id="gRef" class="fp-ref"><use href="#fpB"/></g>
+    <g id="gWin" class="fp-win" style="display:none"><g id="gLo"><use href="#fpA"/></g><g id="gHi"><use href="#fpA"/></g></g>
+    <g id="gSc" class="fp-sc"><use href="#fpA"/></g>
+    <g id="gGuess" class="fp-guess" style="display:none"><use href="#fpA"/></g>
+    <rect id="sel" class="fp-sel" rx="2"/>
+    <g id="hdl" class="fp-hdl" role="presentation"><circle class="hit" r="24"/><rect class="sq" x="-8" y="-8" width="16" height="16" rx="2"/><path class="ar" d="M-3.5 -3.5L3.5 3.5M0.5 3.5h3v-3"/></g>
+    <text id="lRef" class="fp-lab" text-anchor="middle"></text><text id="lSc" class="fp-lab" text-anchor="middle"></text>
+  </svg>${G.i === 0 && G.mode === "daily" && !G.revealed ? `<div class="fp-tip" id="tip">Drag the square handle, or use the slider</div>` : ""}`;
+  const el = id => stage.querySelector("#" + id);
+  V = {w, h, sa, sb, rd, svg: el("svg"), ref: el("gRef"), sc: el("gSc"), guess: el("gGuess"), win: el("gWin"), lo: el("gLo"), hi: el("gHi"), sel: el("sel"), hdl: el("hdl"), lRef: el("lRef"), lSc: el("lSc"), tip: el("tip"), moved: false, cam: null, ax: 0, ay: 0, k: G.q / rd.qt};
+  V.lRef.textContent = nameOf(rd.b); V.lSc.textContent = nameOf(rd.a);
+  layout(); bindStage();
+}
+/* side by side or stacked, whichever lets the pair be drawn larger; the coloured country's top-left corner is its anchor */
+function layout() {
+  const {sa, sb} = V, k = V.k, rw = sb.w, rh = sb.h, sw = sa.w * k, sh = sa.h * k;
+  const opt = mode => {
+    let gap = 0, cam = null;
+    for (let it = 0; it < 3; it++) {
+      const ax = mode === "h" ? sb.bb[1][0] + gap : sb.bb[0][0] + rw / 2 - sw / 2, ay = mode === "h" ? sb.bb[0][1] + rh / 2 - sh / 2 : sb.bb[1][1] + gap;
+      cam = fitCam([refBox(), [ax, ay, ax + sw, ay + sh]]); cam.ax = ax; cam.ay = ay;
+      gap = (mode === "h" ? 34 : 40) / cam.z;
+    }
+    return cam;
+  };
+  const H = opt("h"), Vt = opt("v"), best = Vt.z > H.z * 1.08 ? Vt : H;
+  V.ax = best.ax; V.ay = best.ay; V.cam = {z: best.z, ox: best.ox, oy: best.oy};
+}
+const refBox = () => [V.sb.bb[0][0], V.sb.bb[0][1], V.sb.bb[1][0], V.sb.bb[1][1]];
+const scBox = (k = V.k) => [V.ax, V.ay, V.ax + V.sa.w * k, V.ay + V.sa.h * k];
+function fitCam(boxes) {
+  const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1])), x1 = Math.max(...boxes.map(b => b[2])), y1 = Math.max(...boxes.map(b => b[3]));
+  const aw = V.w - PAD.l - PAD.r, ah = V.h - PAD.t - PAD.b, z = Math.min(aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0));
+  return {z, ox: PAD.l + (aw - (x1 - x0) * z) / 2 - x0 * z, oy: PAD.t + (ah - (y1 - y0) * z) / 2 - y0 * z};
+}
+function viewBoxes() {
+  const b = [refBox(), scBox()];
+  if (G.revealed) b.push(scBox(G.q / V.rd.qt));
+  else if (G.h) b.push(scBox(V.rd.win[1] / V.rd.qt));
+  return b;
+}
+let camAnim = null;
+function refit(animate) {
+  const to = fitCam(viewBoxes()), from = V.cam;
+  if (camAnim) cancelAnimationFrame(camAnim), camAnim = null;
+  if (!animate || reduce) { V.cam = to; draw(); return; }
+  const t0 = performance.now(), dur = 300;
+  const step = now => { const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+    V.cam = {z: Math.exp(Math.log(from.z) + (Math.log(to.z) - Math.log(from.z)) * e), ox: from.ox + (to.ox - from.ox) * e, oy: from.oy + (to.oy - from.oy) * e};
+    draw(); camAnim = t < 1 ? requestAnimationFrame(step) : null; };
+  camAnim = requestAnimationFrame(step);
+}
+const sx = x => V.cam.ox + x * V.cam.z, sy = y => V.cam.oy + y * V.cam.z;
+/* strokes are set in the shape's own units, so widths and dashes stay the same on screen at any zoom */
+const STROKE = {sc: [1.25], guess: [2, 6, 4], win: [1.4, 2, 4]};
+function strokeFor(g, kind, s) { const [w, d, gp] = STROKE[kind]; g.style.strokeWidth = (w / s).toPrecision(4); if (d) g.style.strokeDasharray = `${(d / s).toPrecision(4)} ${(gp / s).toPrecision(4)}`; }
+function placeShape(g, k, kind) { const z = V.cam.z * k; g.setAttribute("transform", `translate(${sx(V.ax).toFixed(2)},${sy(V.ay).toFixed(2)}) scale(${z.toPrecision(6)}) translate(${-V.sa.bb[0][0]},${-V.sa.bb[0][1]})`); if (kind) strokeFor(g, kind, z); }
+function draw() {
+  if (!V) return;
+  const {cam, sb} = V;
+  V.ref.setAttribute("transform", `translate(${cam.ox.toFixed(2)},${cam.oy.toFixed(2)}) scale(${cam.z.toPrecision(6)})`);
+  placeShape(V.sc, V.k, "sc");
+  const live = !G.revealed;
+  V.sc.classList.toggle("live", live);
+  V.guess.style.display = G.revealed ? "" : "none"; if (G.revealed) placeShape(V.guess, G.q / V.rd.qt, "guess");
+  V.win.style.display = G.h && live ? "" : "none"; if (G.h && live) { placeShape(V.lo, V.rd.win[0] / V.rd.qt, "win"); placeShape(V.hi, V.rd.win[1] / V.rd.qt, "win"); }
+  const [x0, y0, x1, y1] = scBox().map((v, i) => i % 2 ? sy(v) : sx(v));
+  V.sel.style.display = V.hdl.style.display = live ? "" : "none";
+  if (live) {
+    V.sel.setAttribute("x", (x0 - 3).toFixed(1)); V.sel.setAttribute("y", (y0 - 3).toFixed(1));
+    V.sel.setAttribute("width", Math.max(6, x1 - x0 + 6).toFixed(1)); V.sel.setAttribute("height", Math.max(6, y1 - y0 + 6).toFixed(1));
+    V.hdl.setAttribute("transform", `translate(${(x1 + 3).toFixed(1)},${(y1 + 3).toFixed(1)})`);
+  }
+  // labels under each shape; the coloured one moves above its shape if they would collide
+  const rx = (sx(sb.bb[0][0]) + sx(sb.bb[1][0])) / 2, ry = sy(sb.bb[1][1]) + 19;
+  const lw = t => { try { return t.getComputedTextLength(); } catch (e) { return 60; } };
+  const clampX = (x, t) => { const hw = lw(t) / 2 + 6; return Math.max(hw, Math.min(V.w - hw, x)); };
+  const lrx = clampX(rx, V.lRef), lry = Math.min(V.h - 7, ry);
+  V.lRef.setAttribute("x", lrx.toFixed(1)); V.lRef.setAttribute("y", lry.toFixed(1));
+  let cx = clampX((x0 + x1) / 2, V.lSc), cy = y1 + 19;
+  const hit = Math.abs(cx - lrx) < (lw(V.lRef) + lw(V.lSc)) / 2 + 8 && Math.abs(cy - lry) < 18;
+  if (hit || cy > V.h - 6) cy = Math.max(16, y0 - 9);
+  if (live && cy > y1) cx = Math.min(cx, x1 - lw(V.lSc) / 2 - 18 > x0 ? x1 - lw(V.lSc) / 2 - 18 : cx);
+  V.lSc.setAttribute("x", cx.toFixed(1)); V.lSc.setAttribute("y", cy.toFixed(1));
+}
+let drawQ = false; const drawSoon = () => { if (drawQ) return; drawQ = true; requestAnimationFrame(() => { drawQ = false; draw(); }); };
+
+/* ---------- sizing ---------- */
+function setQ(q, src) {
+  if (!G || G.revealed || G.over) return;
+  q = Math.max(QMIN, Math.min(QMAX, q)); G.q = q; V.k = q / V.rd.qt;
+  if (src !== "range") range.value = Math.round(100 * Math.log(q));
+  if (V.tip) { V.tip.style.opacity = 0; }
+  // the slider, buttons and keys zoom out at once if the shape leaves the stage; everything settles after a pause
+  if (src !== "drag") { const [x0, y0, x1, y1] = scBox().map((v, i) => i % 2 ? sy(v) : sx(v)); if (x0 < 2 || y0 < 2 || x1 > V.w - 12 || y1 > V.h - 12) V.cam = fitCam(viewBoxes()); }
+  drawSoon(); saveSoon(); settleSoon();
+}
+let settleT = null; const settleSoon = () => { clearTimeout(settleT); settleT = setTimeout(() => { if (V && !drag) refit(true); }, 650); };
+const nudge = f => setQ(G.q * f);
+let drag = null;
+function bindStage() {
+  const pt = e => { const r = V.svg.getBoundingClientRect(); return [(e.clientX - r.left) * V.w / r.width, (e.clientY - r.top) * V.h / r.height]; };
+  const start = (e, mode) => {
+    if (!G || G.revealed || G.over) return;
+    e.preventDefault(); e.stopPropagation();
+    const p = pt(e); clearTimeout(settleT);
+    drag = {mode, id: e.pointerId, p0: p, last: p, k0: V.k, a: [sx(V.ax), sy(V.ay)], c0: [sx(V.ax + V.sa.w * V.k), sy(V.ay + V.sa.h * V.k)]};
+    try { V.svg.setPointerCapture(e.pointerId); } catch (x) {}
+    if (mode === "size") V.hdl.classList.add("go");
+  };
+  V.hdl.addEventListener("pointerdown", e => start(e, "size"));
+  V.sel.addEventListener("pointerdown", e => start(e, "move"));
+  V.sc.addEventListener("pointerdown", e => start(e, "move"));
+  V.svg.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const p = pt(e);
+    if (drag.mode === "size") {
+      const d0 = [drag.c0[0] - drag.a[0], drag.c0[1] - drag.a[1]], d = [p[0] - drag.p0[0] + d0[0], p[1] - drag.p0[1] + d0[1]];
+      const f = (d[0] * d0[0] + d[1] * d0[1]) / Math.max(1, d0[0] * d0[0] + d0[1] * d0[1]);
+      setQ(V.rd.qt * drag.k0 * Math.max(0.03, f), "drag");
+    } else {
+      V.ax += (p[0] - drag.last[0]) / V.cam.z; V.ay += (p[1] - drag.last[1]) / V.cam.z; V.moved = true; drawSoon();
+    }
+    drag.last = p;
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; V.hdl.classList.remove("go"); const m = drag.mode; drag = null; if (m === "size") A.sound("tap"); refit(true); };
+  V.svg.addEventListener("pointerup", end); V.svg.addEventListener("pointercancel", end);
+}
+range.addEventListener("input", () => setQ(Math.exp(+range.value / 100), "range"));
+function hold(btn, f) {
+  let t = null, iv = null;
+  const stop = () => { clearTimeout(t); clearInterval(iv); t = iv = null; };
+  btn.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); nudge(f); A.sound("tap"); stop(); t = setTimeout(() => iv = setInterval(() => nudge(f), 60), 380); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => btn.addEventListener(ev, stop));
+  btn.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nudge(f); A.sound("tap"); } });
+}
+hold($("plus"), 1.03); hold($("minus"), 1 / 1.03);
+$("lock").onclick = () => lockIn();
+document.addEventListener("keydown", e => {
+  if (!G || document.querySelector(".alm-scrim, .splash") || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tag = (e.target.tagName || "").toLowerCase();
+  if (tag === "input" && e.target !== range) return;
+  if (!G.revealed && !G.over) {
+    const big = e.shiftKey ? 1.1 : 1.02;
+    if (e.target !== range && (e.key === "ArrowRight" || e.key === "ArrowUp")) { e.preventDefault(); nudge(big); return; }
+    if (e.target !== range && (e.key === "ArrowLeft" || e.key === "ArrowDown")) { e.preventDefault(); nudge(1 / big); return; }
+    if (e.key === "+" || e.key === "=") { e.preventDefault(); nudge(1.03); return; }
+    if (e.key === "-" || e.key === "_") { e.preventDefault(); nudge(1 / 1.03); return; }
+    if (e.key === "Enter" && tag !== "button") { e.preventDefault(); lockIn(); return; }
+  } else if (G.revealed && e.key === "Enter" && tag !== "button") {
+    const b = rev.querySelector(".btn.primary"); if (b) { e.preventDefault(); b.click(); }
+  }
+});
+
+/* ---------- hints ---------- */
+function offerHint() {
+  if (!G || G.over || G.revealed) { A.hint(null); return; }
+  if (G.h) { A.hint({label: "The true size is between the dashed outlines", left: 0, use: () => {}}); return; }
+  A.hint({label: "Show a range the true size falls in", cost: `Costs ${HINT_COST} points on this pair`, left: 1, counts: G.mode === "daily", use: useHint});
+}
+function showBand() {
+  const rd = G.rounds[G.i], toPct = q => (100 * Math.log(q) + 161) / 322;
+  const lo = toPct(rd.win[0]), hi = toPct(rd.win[1]), tw = range.clientWidth || 200, th = 26;
+  band.style.left = `calc(${(lo * (tw - th) + th / 2).toFixed(1)}px - 4px)`; band.style.width = `calc(${((hi - lo) * (tw - th)).toFixed(1)}px + 8px)`;
+  band.hidden = !G.h || G.revealed;
+}
+function useHint() {
+  if (!G || G.revealed || G.h) return;
+  G.h = 1; save(); offerHint(); showBand(); refit(true); A.sound("flip");
+  A.toast("The true size is between the dashed outlines");
+}
+
+/* ---------- rounds ---------- */
+function renderTop() {
+  $("pips").innerHTML = G.rounds.map((_, j) => { const x = G.res[j]; return `<li class="${x ? "s-" + tier(x.p) : j === G.i && !G.over ? "now" : ""}" aria-label="Round ${j + 1}${x ? ": " + x.p + " points" : ""}">${j + 1}</li>`; }).join("");
+  $("total").textContent = total();
+  $("mode").textContent = G.mode === "practice" ? "Practice" : `No. ${A.day()}`;
+}
+function renderPrompt() {
+  const rd = G.rounds[G.i];
+  $("rk").textContent = G.over ? (G.mode === "daily" ? "All five pairs done" : "Practice set done") : `Pair ${G.i + 1} of ${ROUNDS}`;
+  $("q").innerHTML = `How big is <span class="sw a" aria-hidden="true"></span><b>${A.esc(theName(rd.a))}</b> next to <span class="sw b" aria-hidden="true"></span><b>${A.esc(theName(rd.b))}</b>?`;
+}
+function startRound(fresh) {
+  const rd = G.rounds[G.i];
+  if (fresh) { G.q = rd.q0; G.h = 0; G.revealed = false; }
+  renderTop(); renderPrompt();
+  ctrl.hidden = G.revealed; rev.hidden = !G.revealed;
+  buildStage();
+  range.value = Math.round(100 * Math.log(G.q));
+  showBand(); offerHint();
+  if (G.revealed) { V.k = 1; renderReveal(false); refit(false); } else draw();
+}
+function lockIn() {
+  if (!G || G.revealed || G.over) return;
+  clearTimeout(settleT); if (camAnim) cancelAnimationFrame(camAnim), camAnim = null;
+  const rd = G.rounds[G.i], s = scoreOf(rd, G.q, G.h);
+  G.res.push({q: G.q, h: G.h, p: s.p}); G.revealed = true;
+  if (G.i === ROUNDS - 1) G.over = true;
+  save(); A.hint(null); band.hidden = true;
+  ctrl.hidden = true; if (V.tip) V.tip.remove();
+  A.sound("flip");
+  // the true outline grows or shrinks from the guess to its real size while the view pulls back to fit both
+  const k0 = V.k, to = fitCam([refBox(), scBox(1), scBox(k0)]), from = V.cam, t0 = performance.now(), dur = reduce ? 0 : 900;
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    V.k = Math.exp(Math.log(k0) * (1 - e));
+    V.cam = {z: Math.exp(Math.log(from.z) + (Math.log(to.z) - Math.log(from.z)) * e), ox: from.ox + (to.ox - from.ox) * e, oy: from.oy + (to.oy - from.oy) * e};
+    draw();
+    if (t < 1) requestAnimationFrame(step);
+    else { V.k = 1; draw(); A.sound(s.p >= 85 ? "good" : s.p >= 50 ? "flip" : "bad"); }
+  };
+  requestAnimationFrame(step);
+  renderTop();
+  const pip = $("pips").children[G.i]; if (pip) pip.classList.add("pop");
+  countUp($("total"), total() - s.p, total());
+  renderReveal(true);
+  if (G.over && G.mode === "daily") finishDaily(true);
+}
+function countUp(elm, a, b) {
+  if (reduce || a === b) { elm.textContent = b; return; }
+  const t0 = performance.now(), dur = 600;
+  const f = now => { const t = Math.min(1, (now - t0) / dur); elm.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - t, 2))); if (t < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+function renderReveal(anim) {
+  const rd = G.rounds[G.i], x = G.res[G.i], s = scoreOf(rd, x.q, x.h), last = G.i === ROUNDS - 1;
+  const next = last ? (G.mode === "daily" ? `<button class="btn primary" type="button" data-res>See results</button><button class="btn" type="button" data-prac>Practice</button>`
+      : `<button class="btn primary" type="button" data-sum>See your total</button>`) : `<button class="btn primary" type="button" data-next>Next pair</button>`;
+  rev.innerHTML = `<div class="fp-verdict"><span class="fp-tag s-${tier(s.p)}">${errText(s.r)}</span><span class="fp-pts">${s.p}<small>points${x.h ? ` (${s.raw} less ${Math.min(s.raw, HINT_COST)} for the hint)` : ""}</small></span>
+      <span class="fp-leg" aria-hidden="true"><span><i class="t"></i>True size</span><span><i class="g"></i>Your guess</span></span></div>
+    <p class="fp-cmp">${A.esc(cmpLine(rd.a, rd.b))}</p>
+    <p class="fp-areas"><span><b>${A.esc(nameOf(rd.a))}</b> ${A.num(C[rd.a].area)} km²</span><span><b>${A.esc(nameOf(rd.b))}</b> ${A.num(C[rd.b].area)} km²</span></p>
+    ${factLine(rd.a, rd.b) ? `<p class="fp-fact">${A.esc(factLine(rd.a, rd.b))}</p>` : ""}
+    <div class="row">${next}</div>`;
+  rev.hidden = false; rev.classList.toggle("in", !!anim);
+  const q = s => rev.querySelector(s);
+  if (q("[data-next]")) q("[data-next]").onclick = () => { G.i++; save(); A.sound("tap"); startRound(true); };
+  if (q("[data-res]")) q("[data-res]").onclick = openResults;
+  if (q("[data-prac]")) q("[data-prac]").onclick = startPractice;
+  if (q("[data-sum]")) q("[data-sum]").onclick = practiceSummary;
+  if (G.over) { $("rk").textContent = G.mode === "daily" ? "All five pairs done" : "Practice set done"; }
+  if (anim && matchMedia("(pointer:fine)").matches) { const b = rev.querySelector(".btn.primary"); if (b) b.focus({preventScroll: true}); }
+  // the stage just got shorter: re-measure and refit once the panel is in
+  requestAnimationFrame(() => { if (!V) return; const [w, h] = stageSize(); if (w !== V.w || h !== V.h) { V.w = w; V.h = h; V.svg.setAttribute("viewBox", `0 0 ${w} ${h}`); if (!anim) refit(false); } });
+  if (anim) setTimeout(() => { if (V && G.revealed) refit(true); }, reduce ? 0 : 950);
+}
+
+/* ---------- daily ---------- */
+function newGame(mode, rounds) { G = {mode, rounds, res: [], i: 0, q: rounds[0].q0, h: 0, revealed: false, over: false}; }
+function restore() {
+  const st = A.loadState(SLUG); if (!st || st.v !== 1) return false;
+  const rounds = G.rounds;
+  G.res = (st.res || []).slice(0, ROUNDS).map((x, j) => ({q: x.q, h: !!x.h, p: scoreOf(rounds[j], x.q, x.h).p}));
+  G.revealed = !!st.rv && G.res.length > 0;
+  G.i = Math.min(ROUNDS - 1, G.revealed ? G.res.length - 1 : G.res.length);
+  G.over = G.res.length >= ROUNDS;
+  if (G.revealed) { G.q = G.res[G.i].q; G.h = G.res[G.i].h ? 1 : 0; } else { G.q = st.q || rounds[G.i].q0; G.h = st.h ? 1 : 0; }
+  const used = G.res.filter(x => x.h).length + (G.h && !G.revealed ? 1 : 0), hk = "hints:" + SLUG + ":" + (A.archive ? "a" : "") + A.day();
+  if (used > A.hintsUsed(SLUG)) A.set(hk, used);
+  return true;
+}
+function startDaily() {
+  newGame("daily", dailyRounds(A.day()));
+  const had = restore();
+  startRound(!had);
+  if (G.over && !A.result(SLUG)) finishDaily(false);
+  focusStage();
+}
+function showFinished() {
+  newGame("daily", dailyRounds(A.day()));
+  if (!restore()) {
+    const rec = A.result(SLUG), d = rec && rec.detail;
+    if (d && d.r) { G.res = d.r.map((r, j) => ({q: G.rounds[j].qt * r, h: !!(d.hh && d.hh[j]), p: d.p[j]})); }
+    G.over = true; G.revealed = true; G.i = ROUNDS - 1; if (G.res[G.i]) { G.q = G.res[G.i].q; G.h = G.res[G.i].h ? 1 : 0; }
+  }
+  if (!G.res[G.i]) { startDaily(); return; }
+  startRound(false);
+  setTimeout(openResults, 300);
+}
+function finishDaily(live) {
+  const tot = total(), h = G.res.filter(x => x.h).length;
+  A.record(SLUG, {won: tot >= 300, score: tot, bucket: bucketOf(tot),
+    detail: {p: G.res.map(x => x.p), r: G.res.map((x, j) => +(x.q / G.rounds[j].qt).toFixed(3)), hh: G.res.map(x => x.h ? 1 : 0)}, hints: h});
+  if (live) setTimeout(() => { if (G && G.mode === "daily" && G.over) { A.sound(tot >= 300 ? "win" : "flip"); openResults(); } }, reduce ? 400 : 2200);
+}
+function titleFor(t) { return t >= 450 ? "Sharp eye" : t >= 400 ? "Well judged" : t >= 300 ? "Good sense of scale" : t >= 200 ? "Maps can mislead" : "Tricky one"; }
+function shareText() {
+  const h = G.res.filter(x => x.h).length;
+  return `Footprint No. ${A.day()}  ${total()}/500${h ? `  💡${h}` : ""}\n` + G.res.map(x => SQ[tier(x.p)]).join("");
+}
+function thumb(rd, x, w = 92, h = 62, cls = "") {
+  const sa = shape(rd.a), sb = shape(rd.b), kg = x.q / rd.qt, pad = Math.round(h / 12);
+  const gap = Math.max(sb.w, sa.w) * 0.12, ax = sb.bb[1][0] + gap, ay = sb.bb[0][1] + sb.h / 2 - sa.h / 2;
+  const boxes = [[sb.bb[0][0], sb.bb[0][1], sb.bb[1][0], sb.bb[1][1]], [ax, ay, ax + sa.w, ay + sa.h], [ax, ay, ax + sa.w * kg, ay + sa.h * kg]];
+  const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1])), x1 = Math.max(...boxes.map(b => b[2])), y1 = Math.max(...boxes.map(b => b[3]));
+  const z = Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0)), ox = pad + ((w - 2 * pad) - (x1 - x0) * z) / 2 - x0 * z, oy = pad + ((h - 2 * pad) - (y1 - y0) * z) / 2 - y0 * z;
+  const at = k => `translate(${(ox + ax * z).toFixed(2)},${(oy + ay * z).toFixed(2)}) scale(${(z * k).toPrecision(5)}) translate(${-sa.bb[0][0]},${-sa.bb[0][1]})`;
+  const f = h / 62, sw = Math.sqrt(f), da = w > 200 ? sa.d : sa.dThumb, db = w > 200 ? sb.d : sb.dThumb, zg = z * kg;
+  return `<svg viewBox="0 0 ${w} ${h}"${cls ? ` class="${cls}"` : ""} aria-hidden="true"><path class="fp-ref" transform="translate(${ox.toFixed(2)},${oy.toFixed(2)}) scale(${z.toPrecision(5)})" d="${db}"/>
+    <path class="fp-sc" style="stroke-width:${(.8 * sw / z).toPrecision(4)}" transform="${at(1)}" d="${da}"/><path class="fp-guess" style="stroke-width:${(1.3 * sw / zg).toPrecision(4)};stroke-dasharray:${(3 * f / zg).toPrecision(4)} ${(2 * f / zg).toPrecision(4)}" transform="${at(kg)}" d="${sa.dThumb}"/></svg>`;
+}
+function recapHTML() {
+  return `<div class="fp-recap">${G.res.map((x, j) => { const rd = G.rounds[j], s = scoreOf(rd, x.q, x.h);
+    return `<div class="fp-rr">${thumb(rd, x)}<div><div class="nm">${A.esc(nameOf(rd.a))} <span>next to</span> ${A.esc(nameOf(rd.b))}</div><div class="er">${errText(s.r)}</div></div><div><span class="pt s-${tier(s.p)}">${s.p}</span>${x.h ? `<span class="hb">hint</span>` : ""}</div></div>`; }).join("")}</div>`;
+}
+function openResults() {
+  if (!G || G.mode !== "daily" || !G.over) return;
+  const tot = total();
+  A.results({title: titleFor(tot), big: `${tot}/500`, sub: tot >= 300 ? "300 or more counts as a win." : "300 points wins. Try again tomorrow.", shareText: shareText(), extra: recapHTML()});
+}
+function practiceSummary() {
+  const tot = total();
+  const m = A.modal({title: "Practice set", body: `<div class="res-big">${tot}/500</div><p class="res-sub">${titleFor(tot)}</p>${recapHTML()}<div class="row center" style="margin-top:16px"><button class="btn primary" data-again>New practice set</button><button class="btn" data-daily>${A.archive ? `Back to No. ${A.day()}` : "Today’s puzzle"}</button></div>`});
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+  m.body.querySelector("[data-daily]").onclick = () => { m.close(true); A.result(SLUG) ? showFinished() : startDaily(); };
+}
+function startPractice() {
+  newGame("practice", practiceRounds()); startRound(true); A.sound("tap"); focusStage();
+}
+function focusStage() { if (matchMedia("(pointer:fine)").matches) stage.focus({preventScroll: true}); }
+
+window.addEventListener("resize", () => { clearTimeout(window.__fpR); window.__fpR = setTimeout(() => { if (!G || !V) return; const [w, h] = stageSize(); V.w = w; V.h = h; V.svg.setAttribute("viewBox", `0 0 ${w} ${h}`); refit(false); showBand(); }, 120); });
+
+/* ---------- how to play ---------- */
+function helpHTML(example) {
+  const row = (r, l) => `<tr><td>${l}</td><td>${rawPoints(Math.abs(Math.log(r)))} pts</td></tr>`;
+  return `<p>Each round shows two countries. The dark one is drawn to scale. Resize the coloured one until it is drawn at the same scale, so you can see how big it really is next to the other.</p>
+  <ul><li>Drag the <b>square handle</b> at its corner, use the <b>slider</b> or the <b>&minus; and + buttons</b>, or press the <b>arrow keys</b> (Shift for bigger steps).</li>
+  <li>Drag the coloured country to lay it over the dark one if that helps.</li>
+  <li>Press <b>Lock in size</b>. The true size grows or shrinks out of your guess, with the real areas.</li></ul>
+  ${example || ""}
+  <h3>Scoring</h3>
+  <p>Five pairs a day, up to 100 points each. What counts is how many times too big or too small you drew it:</p>
+  <table class="fp-help-tbl">${row(1.05, "Within 5%")}${row(1.1, "10% off")}${row(1.2, "20% off")}${row(1.5, "50% too big")}${row(2, "Half or double the size")}${row(3, "A third or triple")}</table>
+  <p>Score 300 or more out of 500 to win.</p>
+  <p><b>Hint:</b> the lightbulb shows a range the true size falls in, as dashed outlines and a band on the slider. It costs ${HINT_COST} points on that pair.</p>
+  <h3>About the maps</h3>
+  <p>Each country is drawn on its own equal-area map, so the comparison is fair wherever it lies. Many world maps use the Mercator projection, which stretches land far from the equator: on it, Greenland looks about as big as Africa.</p>
+  <p class="note" style="text-align:left">Countries are drawn as their main land with nearby islands and exclaves. Far-flung parts, like France’s overseas regions, Spain’s Canary Islands or Norway’s Svalbard, are left out. Areas are official totals. Greenland, part of the Kingdom of Denmark, appears as its own shape.</p>`;
+}
+function helpExample() {
+  const sa = shape("GRL"), sb = shape("ESP"); if (!sa || !sb) return "";
+  const qt = Math.sqrt(sa.area / sb.area);
+  const rd = {a: "GRL", b: "ESP", qt};
+  const svg = thumb(rd, {q: qt * 1.1}, 340, 150, "fp-help-ex");
+  return `${svg}<p class="fp-help-cap">Greenland covers ${(C.GRL.area / C.ESP.area).toFixed(1)} times Spain’s area, so at true scale it is about ${qt.toFixed(1)} times as wide and tall. Draw it 10% too big (dashed) and you still score ${rawPoints(Math.log(1.1))}.</p>`;
+}
+A.help(SLUG, helpHTML(""));
+A.statsOpts[SLUG] = {buckets: ["0-199", "200-299", "300-399", "400-449", "450-500"], bucketLabel: k => k.replace("-", "–"), distTitle: "Score distribution", scoreUnit: "pts", showScore: true};
+
+/* ---------- boot ---------- */
+Promise.all([A.data("countries.json"), A.world("50m"), fetch("pairs.json").then(r => { if (!r.ok) throw new Error("pairs"); return r.json(); })]).then(([countries, world, P]) => {
+  W = world;
+  W.features.forEach(f => f.id = String(f.id).padStart(3, "0"));
+  // the 50m map gives Ashmore and Cartier Islands Australia's id; keep the larger shape for any shared id
+  W.features.forEach(f => { const o = W.byNum[f.id]; if (o && o !== f && d3.geoArea(f) < 2 * Math.PI && (d3.geoArea(o) > 2 * Math.PI || d3.geoArea(f) > d3.geoArea(o))) W.byNum[f.id] = f; });
+  countries.forEach(c => C[c.code] = c); P.extra.forEach(c => C[c.code] = Object.assign({}, c));
+  FACTS = P.facts; THE = new Set(P.the);
+  DAILY = P.daily.filter(p => C[p[0]] && C[p[1]] && W.byNum[C[p[0]].num] && W.byNum[C[p[1]].num]);
+  POOL = [...new Set(DAILY.flatMap(p => [p[0], p[1]]).concat(Object.keys(FACTS)))].filter(c => C[c] && W.byNum[C[c].num] && C[c].area).sort();
+  A.help(SLUG, helpHTML(helpExample()));
+  $("load").remove();
+  window.__test = {get G() { return G; }, get V() { return V; }, rawPoints, dailyPairs, truth: () => G.rounds[G.i].qt, setQ: q => setQ(q),
+    practiceWith: pairs => { newGame("practice", pairs.map(([x, y]) => makeRound(x, y, A.rng(x + y)))); startRound(true); },
+    shapeInfo: code => { const s = shape(code); return s && {area: Math.round(s.area), official: C[code].area, w: Math.round(s.w), h: Math.round(s.h), len: s.d.length}; }};
+  $("mode").textContent = `No. ${A.day()}`;
+  A.splash({onPlay: startDaily, onPractice: startPractice, onResults: showFinished});
+}).catch(err => { $("load").textContent = "Could not load the maps. Please reload."; console.warn(err); });
+})();
+</script>
+</body>
+</html>

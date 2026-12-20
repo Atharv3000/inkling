@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One crown in every row, column and region. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/crowns/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Crowns · Inkling">
+<meta property="og:description" content="One crown in every row, column and region. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Crowns · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.cw{height:calc(100vh - 58px);height:calc(100dvh - 58px);max-height:900px;gap:10px;padding-top:12px;padding-bottom:14px}
+.cw [hidden]{display:none!important}
+.c-time{font-variant-numeric:tabular-nums;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.c-time svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.c-time.pen{animation:pen .6s}
+@keyframes pen{30%{color:var(--bad);transform:scale(1.12)}}
+.c-lede{margin:0;font-size:14px;color:var(--muted);text-align:center;line-height:1.35;flex:none}
+.c-lede b{color:var(--ink)}
+.c-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+/* region fills: soft, distinct, readable under a black crown in both themes */
+.cw,.c-mini{--r0:#f5c6a0;--r1:#f2dd8a;--r2:#c3dc9e;--r3:#a3d6c6;--r4:#a8c9ee;--r5:#c8b7ee;--r6:#f0b3c6;--r7:#dcc8a6;--r8:#c9cfd6;--rb:#141414;--rl:rgba(20,20,20,.22)}
+:root[data-theme="dark"] .cw,:root[data-theme="dark"] .c-mini{--r0:#d29e78;--r1:#cdb764;--r2:#9bb679;--r3:#7db3a3;--r4:#84a5cb;--r5:#a291cd;--r6:#cd8ea2;--r7:#b6a37f;--r8:#a2a9b1;--rb:#050505;--rl:rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cw,:root:not([data-theme="light"]) .c-mini{--r0:#d29e78;--r1:#cdb764;--r2:#9bb679;--r3:#7db3a3;--r4:#84a5cb;--r5:#a291cd;--r6:#cd8ea2;--r7:#b6a37f;--r8:#a2a9b1;--rb:#050505;--rl:rgba(0,0,0,.35)}}
+.c-board{--n:8;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);border:3px solid var(--rb);border-radius:6px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--rb);aspect-ratio:1}
+.c-cell{position:relative;border:0;margin:0;padding:0;min-width:0;min-height:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#141414;
+  box-shadow:inset var(--bl,0) 0 0 0 var(--rb),inset calc(-1*var(--br,0)) 0 0 0 var(--rb),inset 0 var(--bt,0) 0 0 var(--rb),inset 0 calc(-1*var(--bb,0)) 0 0 var(--rb);outline:none}
+.c-cell:before{content:"";position:absolute;inset:0;border-right:1px solid var(--rl);border-bottom:1px solid var(--rl);pointer-events:none}
+.c-cell:focus-visible:after{content:"";position:absolute;inset:3px;border:2.5px solid var(--accent);border-radius:3px;pointer-events:none;z-index:2}
+.c-cell .x{width:34%;height:34%;opacity:.55}
+.c-cell .x path{stroke:#141414;stroke-width:2.6;stroke-linecap:round;fill:none}
+.c-cell .cr{width:64%;height:64%}
+.c-cell .cr path{fill:#141414;stroke:#141414;stroke-width:1;stroke-linejoin:round}
+.c-cell .cr circle{fill:#141414}
+.c-cell.put .cr{animation:cpop .28s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cpop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.c-cell.put .x{animation:cx .16s ease-out}
+@keyframes cx{0%{transform:scale(.4);opacity:0}}
+.c-cell.bad{background-image:repeating-linear-gradient(-45deg,rgba(201,72,59,.0) 0 5px,rgba(201,72,59,.42) 5px 7px)}
+.c-cell.bad .cr path,.c-cell.bad .cr circle{fill:var(--bad);stroke:var(--bad)}
+.c-cell.hinted .cr path,.c-cell.hinted .cr circle{fill:#141414}
+.c-cell.hinted:after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:50%;background:#141414;opacity:.7}
+.c-board.won .c-cell .cr{animation:cwin .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--k)*80ms)}
+@keyframes cwin{40%{transform:scale(1.3) rotate(-8deg)}100%{transform:none}}
+.c-board.won .c-cell .x{opacity:.18;transition:opacity .6s}
+.c-board.done{cursor:default}
+.c-board.done .c-cell{cursor:default}
+#msg{margin:0;min-height:20px;font-size:14px;font-weight:600;text-align:center;flex:none;color:var(--muted)}
+#msg.bad{color:var(--bad)}#msg.good{color:var(--good)}
+.c-tools{display:flex;gap:10px;justify-content:center;flex:none}
+.c-tools .btn{flex:1;max-width:170px;padding:0 14px}
+.c-sizes{display:flex;gap:6px;justify-content:center;flex:none}
+.c-sizes button{min-height:40px;min-width:64px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}
+.c-sizes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+/* mini boards for help and results */
+.c-mini{display:grid;grid-template-columns:repeat(var(--n),1fr);border:2px solid var(--rb);border-radius:4px;overflow:hidden;width:var(--w,150px);aspect-ratio:1;margin:10px auto;background:var(--rb)}
+.c-mini i{display:flex;align-items:center;justify-content:center;box-shadow:inset var(--bl,0) 0 0 0 var(--rb),inset calc(-1*var(--br,0)) 0 0 0 var(--rb),inset 0 var(--bt,0) 0 0 var(--rb),inset 0 calc(-1*var(--bb,0)) 0 0 var(--rb)}
+.c-mini svg{width:66%;height:66%}
+.c-mini svg path{fill:#141414}
+.c-mini svg circle{fill:#141414}
+.c-mini svg.x path{fill:none;stroke:#141414;stroke-width:2.6;stroke-linecap:round;opacity:.55}
+.c-res{display:flex;justify-content:center;gap:22px;margin:4px 0 2px;font-size:13px;color:var(--muted);text-align:center}
+.c-res b{display:block;font-family:var(--display);font-size:22px;color:var(--ink)}
+.c-help-row{display:flex;gap:14px;align-items:center}
+.c-help-row .c-mini{margin:6px 0;flex:none}
+.c-help-row p{margin:0;font-size:14px}
+@media (min-width:600px){.c-lede{font-size:15px}}
+</style>
+</head>
+<body data-game="crowns">
+<main class="alm-game cw" id="game">
+  <div class="meta-line"><span id="mNo">No.</span><span class="c-time" id="time" aria-label="Time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/></svg><span id="tval">0:00</span></span></div>
+  <p class="c-lede" id="lede"></p>
+  <div class="c-sizes" id="sizes" hidden role="group" aria-label="Practice board size"></div>
+  <div class="c-stage" id="stage"><div class="c-board" id="board" role="grid" aria-label="Crowns board"></div></div>
+  <p id="msg" aria-live="polite"></p>
+  <div class="c-tools" id="tools">
+    <button class="btn small" id="bUndo" disabled>Undo</button>
+    <button class="btn small" id="bClear" disabled>Clear board</button>
+  </div>
+  <div class="c-tools" id="after" hidden></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "crowns", HINTS = 3, PENALTY = 30;
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CROWN = `<svg class="cr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 18.5L3 7.6l5 4.4L12 4.8l4 7.2 5-4.4-1.2 10.9z"/><circle cx="3" cy="7" r="1.6"/><circle cx="21" cy="7" r="1.6"/><circle cx="12" cy="4.2" r="1.6"/><path d="M4.6 20h14.8v1.6H4.6z"/></svg>`;
+const XMARK = `<svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>`;
+let P = null, S = null, mode = "none", started = false, timer = null, undo = [], practiceSize = 8;
+
+A.help(SLUG, `<p>Place one crown in <b>every row</b>, <b>every column</b> and <b>every colour region</b>. Two crowns may never touch, not even at a corner.</p>
+<div class="c-help-row">${miniBoard({n: 5, r: "abcccabcccabddcaaedcaeedc", s: "41302"}, 118, true)}<p>A solved board: five crowns, one per row, column and region, none touching.</p></div>
+<ul><li>Tap a square once to mark it with an <b>×</b> (no crown here), twice for a <b>crown</b>, and again to clear it.</li>
+<li>Drag across empty squares to mark many with ×.</li>
+<li>Clashing crowns turn red.</li></ul>
+<p><b>A first step:</b> if a region fits entirely in one row, its crown must be in that row, so cross out the rest of the row. And a crown rules out all eight squares around it.</p>
+<p>Every puzzle has exactly one solution and can be solved by logic alone. Boards grow through the week: 7×7 on Monday and Tuesday, 8×8 midweek, 9×9 at the weekend.</p>
+<p>Your score is 1,000 minus the seconds you take. <b>Hints</b> (the bulb) place one correct crown, or remove a crown that can’t be right, and add ${PENALTY} seconds each. Up to ${HINTS} a puzzle.</p>
+<p class="note" style="text-align:left">Keys: arrows move, Space cycles a square, X marks, C places a crown, Backspace clears, U undoes.</p>`);
+A.statsOpts[SLUG] = {buckets: ["0", "1", "2", "3", "5", "10"], bucketLabel: k => ({"0": "Under 1 min", "1": "1–2 min", "2": "2–3 min", "3": "3–5 min", "5": "5–10 min", "10": "10 min+"})[k], distTitle: "Solve time", scoreUnit: "pts", showScore: true};
+
+/* ---------- puzzles ---------- */
+let BANK = null;
+const sizeFor = n => { const wd = A.dateOf(n).getDay(); return wd === 1 || wd === 2 ? "7" : wd === 6 || wd === 0 ? "9" : wd === 5 ? "8h" : "8"; };
+function dailyPuzzle(n) {
+  const cat = sizeFor(n); let k = 0;
+  for (let d = 1; d < n; d++) if (sizeFor(d) === cat) k++;
+  const pool = BANK.pools[cat];
+  return unpack(pool[k % pool.length], cat + ":" + (k % pool.length));
+}
+function unpack(p, id) { const r = p[0], n = Math.round(Math.sqrt(r.length)); return {id, n, r: [...r].map(c => c.charCodeAt(0) - 97), s: [...p[1]].map(Number), lvl: p[2]}; }
+
+/* ---------- board helpers ---------- */
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function edges(p, i, T = "3px") {
+  const n = p.n, r = Math.floor(i / n), c = i % n, g = p.r[i], t = "0px";
+  return {bt: r > 0 && p.r[i - n] !== g ? T : t, bb: r < n - 1 && p.r[i + n] !== g ? T : t, bl: c > 0 && p.r[i - 1] !== g ? T : t, br: c < n - 1 && p.r[i + 1] !== g ? T : t};
+}
+function fill(p, g) { return `var(--r${(g + (p.rot || 0)) % 9})`; }
+function miniBoard(p, w, crowns, marks) {
+  if (Array.isArray(p.r) === false) p = {n: Math.round(Math.sqrt(p.r.length)), r: [...p.r].map(c => c.charCodeAt(0) - 97), s: [...p.s].map(Number)};
+  const n = p.n;
+  return `<div class="c-mini" style="--n:${n};--w:${w}px" aria-hidden="true">${p.r.map((g, i) => { const e = edges(p, i, w < 140 ? "1.5px" : "2px"), r = Math.floor(i / n), c = i % n;
+    const crown = crowns && p.s[r] === c;
+    return `<i style="background:${fill(p, g)};--bt:${e.bt};--bb:${e.bb};--bl:${e.bl};--br:${e.br}">${crown ? CROWN.replace('class="cr"', "") : marks && marks[i] === "x" ? XMARK : ""}</i>`; }).join("")}</div>`;
+}
+/* conflicts: every crown that shares a row, column or region with another crown, or touches one */
+function conflicts(cells, p) {
+  const n = p.n, cr = []; cells.forEach((v, i) => { if (v === "c") cr.push(i); });
+  const bad = new Set(), why = new Set();
+  for (let a = 0; a < cr.length; a++) for (let b = a + 1; b < cr.length; b++) {
+    const i = cr[a], j = cr[b], ri = Math.floor(i / n), ci = i % n, rj = Math.floor(j / n), cj = j % n;
+    let w = null;
+    if (ri === rj) w = "row"; else if (ci === cj) w = "column"; else if (p.r[i] === p.r[j]) w = "region"; else if (Math.abs(ri - rj) <= 1 && Math.abs(ci - cj) <= 1) w = "touch";
+    if (w) { bad.add(i); bad.add(j); why.add(w); }
+  }
+  return {bad, why};
+}
+
+/* ---------- state ---------- */
+function newState(p) { return {id: p.id, cells: Array(p.n * p.n).fill(""), t: 0, h: 0, hinted: [], done: false}; }
+function save() { if (mode === "daily") A.saveState(SLUG, {id: S.id, cells: S.cells.map(v => v || ".").join(""), t: Math.round(S.t), h: S.h, hinted: S.hinted, done: S.done}); }
+function load(p) {
+  const st = A.loadState(SLUG);
+  if (!st || st.id !== p.id || typeof st.cells !== "string" || st.cells.length !== p.n * p.n) return null;
+  return {id: st.id, cells: [...st.cells].map(v => v === "." ? "" : v), t: st.t || 0, h: st.h || 0, hinted: st.hinted || [], done: !!st.done};
+}
+
+/* ---------- rendering ---------- */
+const board = $("board");
+let cellEls = [], focusI = 0;
+function build() {
+  const n = P.n;
+  board.style.setProperty("--n", n);
+  board.setAttribute("aria-label", `${n} by ${n} board`);
+  board.className = "c-board";
+  board.innerHTML = "";
+  cellEls = [];
+  for (let r = 0; r < n; r++) {
+    const row = document.createElement("div"); row.setAttribute("role", "row"); row.style.display = "contents";
+    for (let c = 0; c < n; c++) {
+      const i = r * n + c, e = edges(P, i), b = document.createElement("button");
+      b.type = "button"; b.className = "c-cell"; b.dataset.i = i; b.setAttribute("role", "gridcell"); b.tabIndex = i === focusI ? 0 : -1;
+      b.style.cssText = `background-color:${fill(P, P.r[i])};--bt:${e.bt};--bb:${e.bb};--bl:${e.bl};--br:${e.br}`;
+      row.appendChild(b); cellEls.push(b);
+    }
+    board.appendChild(row);
+  }
+  sizeBoard();
+}
+const regionName = g => ["orange", "yellow", "green", "teal", "blue", "purple", "pink", "sand", "grey"][(g + (P.rot || 0)) % 9];
+function paint(i, anim) {
+  const b = cellEls[i], v = S.cells[i], n = P.n;
+  b.innerHTML = v === "c" ? CROWN : v === "x" ? XMARK : "";
+  b.classList.toggle("hinted", S.hinted.includes(i) && v === "c");
+  b.setAttribute("aria-label", `Row ${Math.floor(i / n) + 1}, column ${i % n + 1}, ${regionName(P.r[i])} region: ${v === "c" ? "crown" : v === "x" ? "marked empty" : "blank"}`);
+  if (anim && !reduced) { b.classList.remove("put"); void b.offsetWidth; b.classList.add("put"); }
+}
+function paintAll() { cellEls.forEach((_, i) => paint(i)); check(); }
+function check() {
+  const {bad, why} = conflicts(S.cells, P);
+  cellEls.forEach((b, i) => b.classList.toggle("bad", bad.has(i)));
+  const crowns = S.cells.filter(v => v === "c").length;
+  if (!S.done) {
+    if (bad.size) msg(why.has("touch") && why.size === 1 ? "Two crowns are touching." : `Two crowns share a ${[...why].filter(w => w !== "touch")[0]}.`, "bad");
+    else msg(crowns ? `${crowns} of ${P.n} crowns placed.` : "", "");
+  }
+  $("bUndo").disabled = !undo.length || S.done;
+  $("bClear").disabled = S.done || !S.cells.some(v => v);
+  return {bad, crowns};
+}
+function msg(t, cls) { $("msg").textContent = t; $("msg").className = cls || ""; }
+function sizeBoard() {
+  const st = $("stage"), w = Math.min(st.clientWidth, st.clientHeight, 560);
+  board.style.width = board.style.height = Math.floor(w) + "px";
+}
+
+/* ---------- moves ---------- */
+function setCells(changes, anim) { // changes: [[i, value]]
+  if (!changes.length || S.done) return;
+  const batch = changes.map(([i, v]) => [i, S.cells[i], v]).filter(c => c[1] !== c[2]);
+  if (!batch.length) return;
+  batch.forEach(([i, , v]) => { S.cells[i] = v; if (v !== "c") S.hinted = S.hinted.filter(x => x !== i); paint(i, anim && v); });
+  undo.push(batch); if (undo.length > 300) undo.shift();
+  startTimer();
+  const {bad, crowns} = check();
+  save();
+  if (crowns === P.n && !bad.size) win();
+}
+function cycle(i) { const v = S.cells[i]; const next = v === "" ? "x" : v === "x" ? "c" : ""; A.sound(next === "c" ? "good" : "tap"); setCells([[i, next]], true);
+  // first-timers expect one tap to place a crown: explain the × the first time it appears
+  if (next === "x" && !A.get("crowns:xtip", false) && !S.cells.includes("c")) { A.set("crowns:xtip", true); msg("× marks a square that can’t hold a crown. Tap it again to place a crown.", ""); } }
+function doUndo() {
+  if (!undo.length || S.done) return;
+  const batch = undo.pop();
+  batch.forEach(([i, from]) => { S.cells[i] = from; paint(i, true); });
+  A.sound("flip"); check(); save();
+}
+function doClear() { if (S.done) return; setCells(S.cells.map((v, i) => [i, ""]).filter(([i]) => S.cells[i]), false); A.sound("flip"); msg("Board cleared. Undo brings it back.", ""); }
+
+/* pointer: tap cycles a square; dragging marks (or unmarks) many squares with × */
+let drag = null;
+const cellAt = (x, y) => { const el = document.elementFromPoint(x, y); const c = el && el.closest && el.closest(".c-cell"); return c && board.contains(c) ? +c.dataset.i : null; };
+board.addEventListener("pointerdown", e => {
+  if (!S || S.done || !started || e.button > 0) return;
+  const i = cellAt(e.clientX, e.clientY); if (i == null) return;
+  e.preventDefault();
+  board.setPointerCapture && board.setPointerCapture(e.pointerId);
+  drag = {start: i, moved: false, mode: S.cells[i] === "x" ? "erase" : "mark", seen: new Set([i]), batch: []};
+  focusCell(i, false);
+});
+board.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const i = cellAt(e.clientX, e.clientY); if (i == null || drag.seen.has(i)) return;
+  if (!drag.moved) { drag.moved = true; dragApply(drag.start); }
+  drag.seen.add(i); dragApply(i);
+});
+function dragApply(i) {
+  const v = S.cells[i];
+  if (drag.mode === "mark" && v === "") { S.cells[i] = "x"; drag.batch.push([i, "", "x"]); paint(i, true); A.sound("flip"); }
+  if (drag.mode === "erase" && v === "x") { S.cells[i] = ""; drag.batch.push([i, "x", ""]); paint(i); A.sound("flip"); }
+}
+function endDrag() {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.moved) { cycle(d.start); return; }
+  if (d.batch.length) { undo.push(d.batch); startTimer(); check(); save(); }
+}
+board.addEventListener("pointerup", endDrag);
+board.addEventListener("pointercancel", endDrag);
+board.addEventListener("lostpointercapture", endDrag);
+board.addEventListener("click", e => { if (e.detail !== 0 || !S || S.done || !started) return; const c = e.target.closest(".c-cell"); if (c) cycle(+c.dataset.i); }); // keyboard and assistive clicks
+function focusCell(i, move = true) { cellEls.forEach((b, k) => b.tabIndex = k === i ? 0 : -1); focusI = i; if (move) cellEls[i].focus(); }
+board.addEventListener("keydown", e => {
+  const c = e.target.closest(".c-cell"); if (!c || !S) return;
+  const i = +c.dataset.i, n = P.n, r = Math.floor(i / n), col = i % n;
+  const mv = {ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1]}[e.key];
+  if (mv) { e.preventDefault(); focusCell(Math.max(0, Math.min(n - 1, r + mv[0])) * n + Math.max(0, Math.min(n - 1, col + mv[1]))); return; }
+  if (S.done || !started) return;
+  const k = e.key.toLowerCase();
+  if (k === "x") { e.preventDefault(); A.sound("tap"); setCells([[i, S.cells[i] === "x" ? "" : "x"]], true); }
+  else if (k === "c" || k === "q") { e.preventDefault(); A.sound("good"); setCells([[i, S.cells[i] === "c" ? "" : "c"]], true); }
+  else if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); setCells([[i, ""]], false); }
+});
+document.addEventListener("keydown", e => {
+  if (!S || S.done || !started || document.querySelector(".alm-scrim, .splash")) return;
+  if ((e.key === "z" && (e.ctrlKey || e.metaKey)) || (e.key.toLowerCase() === "u" && !e.ctrlKey && !e.metaKey && !e.altKey)) { e.preventDefault(); doUndo(); }
+});
+
+/* ---------- timer ---------- */
+let last = 0;
+function startTimer() { if (timer || S.done || !started) return; last = performance.now(); timer = setInterval(tick, 250); }
+function stopTimer() { if (timer) { tick(); clearInterval(timer); timer = null; } }
+function tick() { const now = performance.now(); if (!document.hidden) S.t += (now - last) / 1000; last = now; showTime(); if (Math.floor(S.t) % 5 === 0) save(); }
+function showTime() { $("tval").textContent = fmt(S.t); $("time").setAttribute("aria-label", "Time " + fmt(S.t)); }
+document.addEventListener("visibilitychange", () => { if (timer) last = performance.now(); });
+
+/* ---------- hints: remove a crown that can't be right, or place a correct one; +30 seconds ---------- */
+function offerHint() {
+  if (!S || S.done || !started) { A.hint(null); return; }
+  if (S.h >= HINTS) { A.hint({label: "Place a correct crown", left: 0, use() {}}); return; }
+  A.hint({label: "Place one correct crown, or remove a wrong one", cost: `Adds ${PENALTY} seconds to your time`, left: HINTS - S.h, counts: mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!S || S.done) return;
+  const n = P.n;
+  S.h++; S.t += PENALTY; showTime();
+  const tm = $("time"); tm.classList.remove("pen"); void tm.offsetWidth; tm.classList.add("pen");
+  const wrong = S.cells.map((v, i) => v === "c" && P.s[Math.floor(i / n)] !== i % n ? i : -1).filter(i => i >= 0);
+  let out;
+  if (wrong.length) {
+    const i = wrong[0];
+    setCells([[i, "x"]], true);
+    out = `The crown in row ${Math.floor(i / n) + 1}, column ${i % n + 1} can’t be right, so it’s now marked ×.`;
+  } else {
+    // the region with the fewest open squares that still lacks its crown
+    let best = null;
+    for (let r = 0; r < n; r++) {
+      const i = r * n + P.s[r]; if (S.cells[i] === "c") continue;
+      const g = P.r[i], open = P.r.filter((x, k) => x === g && S.cells[k] !== "x").length;
+      if (!best || open < best.open) best = {i, open};
+    }
+    if (!best) return;
+    S.hinted.push(best.i);
+    setCells([[best.i, "c"]], true);
+    out = `A crown goes in row ${Math.floor(best.i / n) + 1}, column ${best.i % n + 1} (${regionName(P.r[best.i])} region).`;
+  }
+  save(); offerHint(); startTimer();
+  A.toast(`+${PENALTY} seconds`);
+  return out;
+}
+
+/* ---------- the end ---------- */
+function win() {
+  S.done = true; stopTimer(); save();
+  board.classList.add("won", "done");
+  let k = 0; for (let r = 0; r < P.n; r++) { const b = cellEls[r * P.n + P.s[r]]; b.style.setProperty("--k", k++); }
+  A.sound("win");
+  msg(`Solved in ${fmt(S.t)}.`, "good");
+  finish(true);
+}
+const scoreOf = () => Math.max(100, 1000 - Math.round(S.t));
+const bucketOf = t => t < 60 ? "0" : t < 120 ? "1" : t < 180 ? "2" : t < 300 ? "3" : t < 600 ? "5" : "10";
+function finish(fresh) {
+  A.hint(null); $("tools").hidden = true; $("after").hidden = false; $("sizes").hidden = true;
+  board.classList.add("done");
+  cellEls.forEach(b => b.setAttribute("aria-disabled", "true"));
+  const box = $("after");
+  if (mode === "daily") {
+    box.innerHTML = `<button class="btn primary" id="bRes">See results</button><button class="btn" id="bPrac">Practice</button>`;
+    $("bRes").onclick = showResults; $("bPrac").onclick = () => startPractice();
+    A.record(SLUG, {won: true, score: scoreOf(), bucket: bucketOf(S.t), hints: S.h, detail: {t: Math.round(S.t), n: P.n, h: S.h}});
+    if (fresh) setTimeout(showResults, 1500);
+  } else {
+    box.innerHTML = `<button class="btn primary" id="bNew">New puzzle</button><button class="btn" id="bDaily">${A.archive ? "Back to No. " + A.day() : "Daily puzzle"}</button>`;
+    $("bNew").onclick = () => startPractice(); $("bDaily").onclick = startDaily;
+    if (fresh) setTimeout(() => {
+      const m = A.modal({title: "Solved", body: `<div class="res-big">${fmt(S.t)}</div><p class="res-sub">Practice ${P.n}×${P.n}. It doesn’t count towards your stats.</p>${miniBoard(P, 170, true)}<div class="row center" style="margin-top:14px"><button class="btn primary" data-again>New puzzle</button></div>`});
+      m.body.querySelector("[data-again]").onclick = () => { m.close(true); startPractice(); };
+    }, 1400);
+  }
+}
+function shareText() { return `Crowns No. ${A.day()}  ${P.n}×${P.n}\n👑 ${fmt(S.t)}${S.h ? "  💡" + S.h : ""}`; }
+function showResults() {
+  const t = S.t, title = t < 60 ? "Lightning" : t < 150 ? "Royal pace" : t < 300 ? "Crowned" : "Solved";
+  A.results({title, big: fmt(t), sub: `${scoreOf()} points on the ${P.n}×${P.n} board${S.h ? `, including ${S.h * PENALTY} seconds for hints` : ""}`, shareText: shareText(),
+    extra: `${miniBoard(P, 180, true)}<div class="c-res"><div><b>${fmt(t)}</b>time</div><div><b>${P.n}×${P.n}</b>board</div><div><b>${S.h}</b>${S.h === 1 ? "hint" : "hints"}</div></div>`});
+}
+
+/* ---------- modes ---------- */
+function begin(p, st, m) {
+  stopTimer(); P = p; mode = m; S = st; undo = []; focusI = 0;
+  P.rot = A.hash(P.id) % 9;
+  $("mNo").textContent = m === "daily" ? `No. ${A.day()}` : "Practice";
+  $("lede").innerHTML = `Place <b>${P.n} crowns</b>: one in each row, column and colour region. Crowns can’t touch. <b>Tap twice</b> for a crown, once for ×.`;
+  $("tools").hidden = S.done; $("after").hidden = !S.done; $("sizes").hidden = m !== "practice" || S.done;
+  build(); paintAll(); showTime();
+  if (S.done) { board.classList.add("done"); msg(`Solved in ${fmt(S.t)}.`, "good"); finish(false); }
+  else { if (S.t > 0 && m === "daily") msg(`Welcome back. ${S.cells.filter(v => v === "c").length} of ${P.n} crowns placed.`, ""); if (started) startTimer(); offerHint(); }
+}
+function startDaily() {
+  started = true;
+  const p = dailyPuzzle(A.day());
+  let st = load(p);
+  const rec = A.result(SLUG);
+  if (!st && rec) { st = newState(p); st.done = true; st.t = (rec.detail && rec.detail.t) || 0; st.h = (rec.detail && rec.detail.h) || 0; st.cells = st.cells.map((_, i) => p.s[Math.floor(i / p.n)] === i % p.n ? "c" : ""); }
+  begin(p, st || newState(p), "daily");
+}
+function startPractice(size) {
+  started = true;
+  if (size) practiceSize = size;
+  const pool = BANK.all[practiceSize], j = Math.floor(Math.random() * pool.length);
+  const p = unpack(pool[j], "p" + practiceSize + ":" + j);
+  begin(p, newState(p), "practice");
+  $("sizes").innerHTML = [7, 8, 9].map(k => `<button type="button" data-k="${k}" aria-pressed="${k === practiceSize}">${k}×${k}</button>`).join("");
+  $("sizes").querySelectorAll("button").forEach(b => b.onclick = () => startPractice(+b.dataset.k));
+  msg("Practice puzzle. It doesn’t count towards your stats.", "");
+}
+
+$("bUndo").onclick = doUndo;
+$("bClear").onclick = doClear;
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => P && sizeBoard(), 80); });
+
+window.__test = {
+  state: () => S && {id: S.id, cells: S.cells.join(","), t: S.t, h: S.h, done: S.done}, mode: () => mode,
+  puzzle: () => P && {n: P.n, r: P.r.slice(), s: P.s.slice(), lvl: P.lvl, id: P.id},
+  bank: () => BANK, dailyFor: n => { const p = dailyPuzzle(n); return {id: p.id, n: p.n}; },
+  addTime: s => { S.t += s; showTime(); }
+};
+
+fetch("puzzles.json").then(r => { if (!r.ok) throw new Error("Could not load puzzles"); return r.json(); }).then(data => {
+  const pk = x => [x.r, x.s, x.l];
+  BANK = {all: {7: data["7"].map(pk), 8: data["8"].map(pk), 9: data["9"].map(pk)}};
+  BANK.pools = {"7": BANK.all[7], "8": data["8"].filter(x => x.l < 3).map(pk), "8h": data["8"].filter(x => x.l >= 3).map(pk), "9": BANK.all[9]};
+  const p = dailyPuzzle(A.day()), st = load(p);
+  /* show today's board behind the title card */
+  started = false; begin(p, st || newState(p), "daily");
+  A.splash({onPlay: () => { startDaily(); focusCell(focusI, false); }, onPractice: () => startPractice(), onResults: () => { startDaily(); setTimeout(showResults, 350); },
+    subtitle: `One crown in every row, column and region. This one is ${p.n}×${p.n}.`});
+}).catch(err => { msg("Sorry, the puzzle could not be loaded. Please reload the page.", "bad"); console.warn(err); });
+})();
+</script>
+</body>
+</html>

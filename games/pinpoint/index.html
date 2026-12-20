@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Drop five cities on a blank map. A free daily puzzle on Inkling.">
+<link rel="icon" href="../../assets/brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atharv3000.github.io/inkling/games/pinpoint/">
+<meta property="og:site_name" content="Inkling">
+<meta property="og:title" content="Pinpoint · Inkling">
+<meta property="og:description" content="Drop five cities on a blank map. A free daily puzzle on Inkling.">
+<meta property="og:image" content="https://atharv3000.github.io/inkling/assets/brand/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<title>Pinpoint · Inkling</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<style>
+.alm-game.pp{max-width:980px;height:calc(100vh - 58px);height:calc(100dvh - 58px);padding:10px 12px 12px;gap:8px;overflow:hidden}
+.pp-top,.pp-prompt{flex:none}
+.pp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.pp-pips{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.pp-pips li{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,color .25s}
+.pp-pips li.now{border:2px solid var(--ink);color:var(--ink)}
+.pp-pips li.s-good{background:var(--good);border-color:var(--good);color:#fff}
+.pp-pips li.s-near{background:var(--near);border-color:var(--near);color:#121212}
+.pp-pips li.s-bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.pp-pips li.pop{animation:pop .25s}
+.pp-total{display:flex;align-items:baseline;gap:6px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pp-total b{font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.pp-total .chip{margin-right:4px;color:var(--ink);background:var(--game);border-color:transparent;color:#121212}
+.pp-prompt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px}
+.pp-pq{min-width:0;flex:1}
+.pp-k{font-size:14px;font-weight:600;color:var(--muted);line-height:1.2}
+.pp-city{font-family:var(--display);font-size:27px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-city.long{font-size:22px}
+.pp-city .cty{font-family:var(--body);font-size:16px;font-weight:600;color:var(--muted);margin-left:8px}
+.pp-city .cty:empty{margin:0}
+.pp-city .cty.hinted:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--game);border:1.5px solid var(--ink);margin-right:6px;vertical-align:2px}
+.pp-map{flex:0 1 auto;aspect-ratio:1.3;width:100%;min-height:0;border:1px solid var(--line);background:var(--bg);cursor:crosshair;outline:none}
+.pp-map:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pp-map svg{width:100%;height:100%;user-select:none;-webkit-user-select:none}
+.pp-map.grab{cursor:grabbing}
+.pp-sea{fill:var(--soft)}
+@supports (color:color-mix(in srgb,red,blue)){.pp-sea{fill:color-mix(in srgb,var(--game) 28%,var(--bg))}}
+.pp-out{fill:none;stroke:var(--line);vector-effect:non-scaling-stroke}
+.pp-grat{fill:none;stroke:var(--bg);stroke-opacity:.55;stroke-width:.6;vector-effect:non-scaling-stroke}
+.pp-map .land{vector-effect:non-scaling-stroke;stroke-width:.6}
+.pp-line{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4;stroke-linecap:round}
+.pp-pin .ring{fill:none;stroke:var(--ink);stroke-width:2}
+.pp-pin .hair{stroke:var(--ink);stroke-width:1.5}
+.pp-pin .dot{fill:var(--ink)}
+.pp-pin .halo{fill:none;stroke:var(--bg);stroke-width:5;stroke-opacity:.8}
+.pp-pin .halo2{stroke:var(--bg);stroke-width:4;stroke-opacity:.8}
+.pp-guess circle{fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.pp-ans .star{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.pp-ans.s-good .star{fill:var(--good)}
+.pp-ans.s-near .star{fill:var(--near)}
+.pp-ans.s-bad .star{fill:var(--bad)}
+.pp-lab{font-family:var(--body);font-weight:700;font-size:13px;fill:var(--ink);stroke:var(--bg);stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.pp-lab.small{font-size:11px}
+.pp-recap{display:block;width:100%;height:auto;margin:12px 0 2px}
+.pp-ans.s-good .pp-num,.pp-ans.s-bad .pp-num{fill:#fff}
+.pp-num{font-family:var(--body);font-weight:800;font-size:9px;fill:#121212;text-anchor:middle;pointer-events:none}
+.pp-pop{animation:ppPop .32s cubic-bezier(.3,1.6,.6,1)}
+.pp-pop>*{transform-box:fill-box}
+@keyframes ppPop{0%{opacity:0}100%{opacity:1}}
+.pp-in{transform-origin:center;transform-box:fill-box;animation:ppGrow .32s cubic-bezier(.3,1.6,.6,1)}
+@keyframes ppGrow{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+.pp-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:var(--bg);overflow:hidden}
+.pp-zoom button{width:36px;height:34px;border:0;background:var(--bg);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pp-zoom button+button{border-top:1px solid var(--line)}
+.pp-zoom button:hover{background:var(--soft)}
+.pp-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pp-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;flex:none}
+.pp-log{flex:1 1 0;min-height:0;overflow:hidden}
+.pp-log .pp-list{margin:0;border-top:0}
+.pp-log .pp-list li{padding:4px 0;font-size:13px}
+.pp-log li.fresh{animation:ppRow .35s ease-out}
+@keyframes ppRow{from{background:var(--game)}}
+.pp-info{min-width:0;flex:1;line-height:1.25}
+.pp-info .hint{font-size:14px;color:var(--muted)}
+.pp-info .pp-dist{font-family:var(--display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp-info .pp-dist small{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
+.pp-info .pp-pts{font-size:14px;font-weight:700;white-space:nowrap}
+.pp-info .pp-pts .tag{display:inline-block;padding:1px 7px;border-radius:3px;margin-right:6px}
+.tag.s-good{background:var(--good);color:#fff}.tag.s-near{background:var(--near);color:#121212}.tag.s-bad{background:var(--bad);color:#fff}
+.pp-btns{display:flex;gap:8px;flex:none}
+.pp-btns .btn{padding:0 20px}
+.pp-list{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.pp-list li{display:grid;grid-template-columns:22px 1fr auto 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pp-list .n{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.pp-list .c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-list .c small{color:var(--muted);margin-left:6px}
+.pp-list .k{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.pp-list .p{font-weight:800;text-align:center;border-radius:3px;font-variant-numeric:tabular-nums;padding:1px 0}
+.pp-help-tbl{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.pp-help-tbl td{padding:4px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pp-help-tbl td:last-child{text-align:right;font-weight:700}
+@media (max-width:420px){.pp-btns .btn{padding:0 16px}.pp-info .pp-dist{font-size:22px}}
+@media (min-width:700px){.pp-city{font-size:30px}}
+</style>
+</head>
+<body data-game="pinpoint">
+<main class="alm-game pp" id="game">
+  <div class="pp-top">
+    <ol class="pp-pips" id="pips" aria-label="Rounds"></ol>
+    <div class="pp-total"><span id="mode"></span>Total <b id="total">0</b><span>/ 500</span></div>
+  </div>
+  <div class="pp-prompt">
+    <div class="pp-pq">
+      <div class="pp-k" id="rk">Round 1 of 5</div>
+      <div class="pp-city" id="city" aria-live="polite">&nbsp;</div>
+    </div>
+  </div>
+  <div class="map-wrap pp-map" id="map" tabindex="0" role="application" aria-label="Blank world map. Click or tap to place your pin. Arrow keys move the pin, plus and minus zoom, Enter confirms.">
+    <svg id="svg" aria-hidden="true"><g id="land"></g><g id="ov"></g></svg>
+    <div class="pp-zoom">
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+      <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zfit" aria-label="Show whole world"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div class="pp-load" id="load">Loading map…</div>
+  </div>
+  <div class="pp-bar">
+    <div class="pp-info" id="info" aria-live="polite"></div>
+    <div class="pp-btns" id="btns"></div>
+  </div>
+  <div class="pp-log" id="log" role="group" aria-label="Your rounds"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const A = window.Inkling, SLUG = "pinpoint", ROUNDS = 5;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- scoring ---------- */
+const E = Math.exp(-2975 / 700);
+const points = d => d <= 25 ? 100 : d >= 3000 ? 0 : Math.max(0, Math.round(100 * (Math.exp(-(d - 25) / 700) - E) / (1 - E)));
+const tier = p => p >= 70 ? "good" : p >= 30 ? "near" : "bad";
+const SQ = {good: "🟩", near: "🟨", bad: "⬜"};
+const HINT_COST = 20;
+const fmtKm = d => d < 10 ? d.toFixed(1) : A.num(d);
+const bucketOf = t => t >= 400 ? "400-500" : (Math.floor(t / 100) * 100) + "-" + (Math.floor(t / 100) * 100 + 99);
+
+/* ---------- content ---------- */
+/* suburbs, districts and prefecture-sized entries that are not what people think of as a city, plus contested capitals */
+const SKIP = new Set(["Brooklyn","Queens","Manhattan","The Bronx","Iztapalapa","Ecatepec de Morelos","Gustavo Adolfo Madero","Ciudad Nezahualcoyotl","Zapopan","Soweto",
+  "Navi Mumbai","Najafgarh","Pimpri","Kalyān","Thāne","Dombivli","Shivaji Nagar","Hāora","Ghāziābād","Faridabad","Teni","Nowrangapur","Tirunelveli","Allahābād",
+  "Al Mawşil al Jadīdah","Al Başrah al Qadīmah","Dadonghai","Camayenne","Caloocan City","Quezon City","Budta","Malingao","Bekasi","Depok","Tangerang","South Tangerang",
+  "Guarulhos","Nova Iguaçu","Giza","Ra’s Bayrūt","Guankou","Yono","Goyang-si","Seongnam-si","Suwon","Kawasaki","Saitama","Changshu City","Zhu Cheng City","Kunshan",
+  "Tongshan","Lijiang","Yunfu","Puyang","Shiyan","Tianshui","Bayan Nur","Ordos","Nanchong","Tai’an","Xinyang","Xuchang","Yueyang","Jieyang","Huainan","Xianyang",
+  "Kota Bharu","Donetsk","Jerusalem","Ramallah","Lobamba","Zibo","Datong","Anshan","Handan","Fushun","Baotou","Luoyang"]);
+const RENAME = {"Nur-Sultan":"Astana","Panamá":"Panama City","Palikir - National Government Center":"Palikir","Ulan Bator":"Ulaanbaatar","Nizhniy Novgorod":"Nizhny Novgorod",
+  "Rostov-na-Donu":"Rostov-on-Don","León de los Aldama":"León","Sūrat":"Surat","Ludhiāna":"Ludhiana","Rājkot":"Rajkot","Nay Pyi Taw":"Naypyidaw"};
+/* round 1: a city almost everyone has heard of */
+const EASY = ["London","Paris","Rome","Berlin","Madrid","Washington, D.C.","Ottawa","Canberra","Wellington","Athens","Lisbon","Vienna","Amsterdam","Stockholm","Oslo",
+  "Copenhagen","Dublin","Brussels","Prague","Warsaw","Budapest","Moscow","Helsinki","Reykjavík","Cairo","Nairobi","Addis Ababa","Buenos Aires","Santiago","Lima","Bogotá",
+  "Havana","Mexico City","Tokyo","Beijing","Seoul","Bangkok","Singapore","Manila","Hanoi","Jakarta","Kuala Lumpur","New Delhi","Tehran","Riyadh","Ankara","Baghdad",
+  "Shanghai","Istanbul","Mumbai","São Paulo","Lagos","New York City","Rio de Janeiro","Sydney","Melbourne","Los Angeles","Chicago","Toronto","Cape Town","Dubai",
+  "Karachi","Saint Petersburg","Barcelona","Osaka","Casablanca","Johannesburg","Ho Chi Minh City","Kolkata","Brasília"];
+const CONTS = ["NA","SA","Europe","Africa","Asia","Oceania"];
+const WINDOWS = [[0, .3], [.1, .55], [.25, .8], [.4, 1]];
+
+let COUNTRY = {}, POOL = [], BYCONT = {}, EASYPOOL = [], DUP = {};
+function prepData(cities, countries) {
+  countries.forEach(c => COUNTRY[c.code] = c);
+  const cont = c => { const k = COUNTRY[c.c]; if (!k) return null; if (k.region === "Americas") return k.sub === "South America" ? "SA" : "NA"; return k.region; };
+  cities.forEach(c => { const nm = A.norm(RENAME[c.n] || c.n); DUP[nm] = (DUP[nm] || 0) + 1; });
+  POOL = cities.filter(c => (c.cap || c.pop >= 1e6) && !SKIP.has(c.n) && COUNTRY[c.c]).map((c, i) => ({
+    id: cities.indexOf(c), name: RENAME[c.n] || c.n, c: c.c, lat: c.lat, lng: c.lng, cont: cont(c), pop: c.pop, fame: c.pop * (c.cap ? 4 : 1)}))
+    .filter(c => !(c.cont === "Oceania" && c.pop < 30000)); /* atoll capitals too small to see on the map */
+  CONTS.forEach(k => BYCONT[k] = POOL.filter(c => c.cont === k).sort((a, b) => b.fame - a.fame));
+  EASYPOOL = EASY.map(n => POOL.find(c => c.name === n)).filter(Boolean);
+}
+function makeSet(r) {
+  const first = A.pick(EASYPOOL, r), used = new Set([first.c]), out = [first];
+  const conts = A.shuffle(CONTS.filter(k => k !== first.cont), r).slice(0, 4);
+  conts.forEach((k, i) => {
+    const list = BYCONT[k].filter(c => !used.has(c.c)), n = list.length, [w0, w1] = WINDOWS[i];
+    const a = Math.min(n - 1, Math.floor(w0 * n)), b = Math.max(a + 1, Math.ceil(w1 * n));
+    const c = A.pick(list.slice(a, b), r); used.add(c.c); out.push(c);
+  });
+  return out;
+}
+const byId = id => POOL.find(c => c.id === id);
+const cname = c => COUNTRY[c.c].n;
+const promptName = c => DUP[A.norm(c.name)] > 1 ? c.name + ", " + cname(c) : c.name;
+
+/* ---------- game state ---------- */
+let G = null; /* {mode, set, guesses:[{lat,lng}], round, phase} */
+let pending = null; /* [lng, lat] of the pin being placed */
+
+/* ---------- map ---------- */
+let W = 0, H = 0, proj, world, zoom, T = null, marks = [];
+const svg = () => d3.select("#svg");
+function fit() {
+  const el = $("map"); const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h || (Math.abs(w - W) < 2 && Math.abs(h - H) < 2)) return;
+  const keepC = proj && T && T.k > 1.01 ? screenToLL(W / 2, H / 2) : null, keepK = T ? T.k : 1;
+  W = w; H = h; $("svg").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  proj = d3.geoEqualEarth().fitExtent([[8, 8], [W - 8, H - 8]], {type: "Sphere"});
+  const p = d3.geoPath(proj), land = d3.select("#land");
+  land.selectAll("*").remove();
+  land.append("path").attr("class", "pp-sea").attr("d", p({type: "Sphere"}));
+  land.append("path").attr("class", "pp-grat").attr("d", p(d3.geoGraticule10()));
+  land.append("path").attr("class", "land").attr("d", p({type: "FeatureCollection", features: world.features}));
+  land.append("path").attr("class", "pp-out").attr("d", p({type: "Sphere"}));
+  zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
+  svg().interrupt();
+  if (keepC) { const p = proj(keepC); svg().call(zoom.transform, clampT(d3.zoomIdentity.translate(W / 2, H / 2).scale(keepK).translate(-p[0], -p[1]))); }
+  else svg().call(zoom.transform, d3.zoomIdentity);
+}
+function clampT(t) {
+  const k = Math.max(1, Math.min(24, t.k)), x = Math.min(0, Math.max(W - W * k, t.x)), y = Math.min(0, Math.max(H - H * k, t.y));
+  return d3.zoomIdentity.translate(x, y).scale(k);
+}
+function zproj() { const t = T || d3.zoomIdentity, tr = proj.translate(); return d3.geoEqualEarth().scale(proj.scale() * t.k).translate([tr[0] * t.k + t.x, tr[1] * t.k + t.y]); }
+function render() {
+  if (!proj) return;
+  const zp = zproj(), path = d3.geoPath(zp);
+  marks.forEach(m => {
+    if (m.kind === "line") {
+      const n = Math.max(2, Math.ceil(80 * m.prog)), ip = d3.geoInterpolate(m.from, m.to);
+      const coords = d3.range(n + 1).map(i => ip(m.prog * i / n));
+      m.el.setAttribute("d", m.prog > 0 ? (path({type: "LineString", coordinates: coords}) || "") : "");
+    } else { const p = zp(m.ll); m.el.setAttribute("transform", `translate(${p[0].toFixed(1)},${p[1].toFixed(1)})`); }
+  });
+}
+const NS = "http://www.w3.org/2000/svg";
+function mk(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function addMark(m) { marks.push(m); $("ov").appendChild(m.el); render(); return m; }
+function clearMarks() { marks = []; $("ov").innerHTML = ""; }
+function pinEl() {
+  const g = mk("g", {class: "pp-pin"}), i = mk("g", {class: "pp-in"}, g);
+  mk("path", {class: "halo2", d: "M0-20V-6M0 6V20M-20 0H-6M6 0H20"}, i);
+  mk("circle", {class: "halo", r: 11}, i);
+  mk("path", {class: "hair", d: "M0-20V-6M0 6V20M-20 0H-6M6 0H20"}, i);
+  mk("circle", {class: "ring", r: 11}, i);
+  mk("circle", {class: "dot", r: 2.2}, i);
+  return g;
+}
+function guessEl() { const g = mk("g", {class: "pp-guess"}); mk("circle", {r: 5.5}, g); return g; }
+function starPath(r) { let d = ""; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? r * .45 : r; d += (i ? "L" : "M") + (Math.cos(a) * rr).toFixed(2) + " " + (Math.sin(a) * rr).toFixed(2); } return d + "Z"; }
+function ansEl(label, t, small) {
+  const g = mk("g", {class: "pp-ans s-" + t}), i = mk("g", {class: "pp-in"}, g);
+  mk("path", {class: "star", d: starPath(small ? 8 : 10)}, i);
+  if (label) { const tx = mk("text", {class: "pp-lab" + (small ? " small" : ""), x: small ? 9 : 12, y: 4}, g); tx.textContent = label; }
+  return g;
+}
+/* keep labels inside the map */
+function fixLabels() {
+  marks.forEach(m => { if (m.kind !== "ans") return; const tx = m.el.querySelector("text"); if (!tx) return;
+    const p = zproj()(m.ll), w = tx.getComputedTextLength ? tx.getComputedTextLength() : 60, off = m.small ? 9 : 12;
+    if (p[0] + off + w > W - 50) { tx.setAttribute("text-anchor", "end"); tx.setAttribute("x", -off); } else { tx.setAttribute("text-anchor", "start"); tx.setAttribute("x", off); } });
+}
+function zoomTo(t, ms = 650) { return new Promise(res => { const s = svg(); if (reduce || !ms) { s.call(zoom.transform, clampT(t)); res(); } else s.transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform, clampT(t)).on("end interrupt", res); }); }
+function fitPoints(lls, ms) {
+  const ps = lls.map(ll => proj(ll)), xs = ps.map(p => p[0]), ys = ps.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = Math.max(1, Math.min(8, Math.min(W / (x1 - x0 + 170), H / (y1 - y0 + 150))));
+  return zoomTo(d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2), ms);
+}
+function zoomBy(f) { const s = svg(); if (reduce) zoom.scaleBy(s, f); else s.transition().duration(250).call(zoom.scaleBy, f); }
+
+function initMap() {
+  zoom = d3.zoom().scaleExtent([1, 24]).clickDistance(5)
+    .on("start", e => { if (e.sourceEvent && e.sourceEvent.type !== "wheel") $("map").classList.add("grab"); })
+    .on("zoom", e => { T = e.transform; d3.select("#land").attr("transform", T); render(); fixLabels(); })
+    .on("end", () => $("map").classList.remove("grab"));
+  svg().call(zoom).on("dblclick.zoom", null);
+  svg().on("click", e => { if (!G || G.phase !== "place") return; const [x, y] = d3.pointer(e, $("svg")); place(x, y); });
+  $("zin").onclick = () => zoomBy(1.8); $("zout").onclick = () => zoomBy(1 / 1.8); $("zfit").onclick = () => zoomTo(d3.zoomIdentity, 450);
+  $("map").addEventListener("keydown", onKey);
+  new ResizeObserver(() => { fit(); render(); fixLabels(); }).observe($("map"));
+  fit();
+}
+function screenToLL(x, y) {
+  const t = T || d3.zoomIdentity, p = t.invert([x, y]), ll = proj.invert(p);
+  if (!ll || !isFinite(ll[0]) || Math.abs(ll[0]) > 180 || Math.abs(ll[1]) > 90) return null;
+  const back = proj(ll); if (!back || Math.hypot(back[0] - p[0], back[1] - p[1]) > 1) return null;
+  return ll;
+}
+function place(x, y) {
+  const ll = screenToLL(x, y); if (!ll) return;
+  pending = ll; A.sound("tap");
+  marks = marks.filter(m => m.kind !== "pin"); $("ov").querySelectorAll(".pp-pin").forEach(e => e.remove());
+  addMark({kind: "pin", ll, el: pinEl()});
+  const b = $("confirm"); if (b) b.disabled = false;
+  /* on a small map a fingertip covers hundreds of km: the first tap zooms in around the pin so a second tap can fine-tune it */
+  const k = T ? T.k : 1;
+  if (W < 640 && k < 2.5) {
+    const p = proj(ll); zoomTo(d3.zoomIdentity.translate(W / 2, H / 2).scale(3.2).translate(-p[0], -p[1]), 450);
+    setInfo(`<span class="hint">Zoomed in. Tap again to fine-tune, then confirm.</span>`); place.told = 1;
+  } else if (!place.told) { place.told = 1; setInfo(`<span class="hint">Happy with it? Confirm, or tap again to move the pin.</span>`); }
+}
+function onKey(e) {
+  if (!G) return;
+  const k = e.key;
+  if (k === "+" || k === "=") { zoomBy(1.8); e.preventDefault(); return; }
+  if (k === "-" || k === "_") { zoomBy(1 / 1.8); e.preventDefault(); return; }
+  if (k === "Enter" || k === " ") { const b = $("btns").querySelector(".btn.primary"); if (b && !b.disabled) { b.click(); e.preventDefault(); } return; }
+  const d = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[k];
+  if (!d || G.phase !== "place") return;
+  e.preventDefault();
+  const step = e.shiftKey ? 40 : 8, z = zproj();
+  let p = pending ? z(pending) : [W / 2, H / 2];
+  if (pending) p = [p[0] + d[0] * step, p[1] + d[1] * step];
+  p = [Math.max(4, Math.min(W - 4, p[0])), Math.max(4, Math.min(H - 4, p[1]))];
+  place(p[0], p[1]);
+}
+
+/* ---------- UI ---------- */
+function setInfo(h) { $("info").innerHTML = h; }
+function setBtns(list) {
+  const box = $("btns"); box.innerHTML = "";
+  list.forEach(b => { const e = document.createElement("button"); e.type = "button"; e.className = "btn" + (b.primary ? " primary" : ""); e.textContent = b.label; if (b.id) e.id = b.id; e.disabled = !!b.disabled; e.onclick = b.on; box.appendChild(e); });
+}
+const hinted = i => G.hints.includes(i);
+function results() { return G.guesses.map((g, i) => { const c = G.set[i], d = A.km(g, c), raw = points(d), h = hinted(i); return {c, g, d, raw, h, p: Math.max(0, raw - (h ? HINT_COST : 0))}; }); }
+function total() { return results().reduce((s, r) => s + r.p, 0); }
+function drawPips(popAt) {
+  const res = results();
+  $("pips").innerHTML = G.set.map((c, i) => {
+    const r = res[i], now = i === G.round && G.phase !== "end" && !r;
+    return `<li class="${r ? "s-" + tier(r.p) : now ? "now" : ""}${i === popAt ? " pop" : ""}" aria-label="Round ${i + 1}: ${r ? r.p + " points" : now ? "current" : "not played"}">${r ? r.p : i + 1}</li>`;
+  }).join("");
+  drawLog(popAt);
+}
+function rowHTML(r, i, fresh) {
+  return `<li${fresh ? ' class="fresh"' : ""}><span class="n">${i + 1}</span><span class="c">${A.esc(r.c.name)}<small>${A.esc(cname(r.c))}</small></span><span class="k">${fmtKm(r.d)} km</span><span class="p tag s-${tier(r.p)}" title="${r.h ? "Country hint used" : ""}">${r.p}${r.h ? "*" : ""}</span></li>`;
+}
+function drawLog(freshAt) {
+  const res = results();
+  $("log").innerHTML = res.length ? `<ol class="pp-list">${res.map((r, i) => rowHTML(r, i, i === freshAt)).join("")}</ol>` : "";
+}
+function countTo(to) {
+  const el = $("total"), from = +el.textContent || 0;
+  if (reduce || from === to) { el.textContent = to; return; }
+  const t0 = performance.now(); const step = now => { const f = Math.min(1, (now - t0) / 600); el.textContent = Math.round(from + (to - from) * (1 - (1 - f) ** 3)); if (f < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+}
+function save() { if (G.mode === "daily") A.saveState(SLUG, {guesses: G.guesses.map(g => ({lat: +g.lat.toFixed(4), lng: +g.lng.toFixed(4)})), hints: G.hints.slice()}); }
+const placeWord = c => (c.cap ? "Capital of " : "") + cname(c);
+
+function start(mode, saved) {
+  const r = mode === "daily" ? A.dailyRng(SLUG, "set") : A.rng((Math.random() * 4294967296) >>> 0);
+  G = {mode, set: makeSet(r), guesses: [], hints: [], round: 0, phase: "place"};
+  if (saved && saved.guesses) G.guesses = saved.guesses.slice(0, ROUNDS);
+  if (saved && Array.isArray(saved.hints)) G.hints = saved.hints.filter(i => i >= 0 && i < ROUNDS);
+  /* the header hides the archive number on phones, so show it here */
+  $("mode").innerHTML = mode === "practice" ? `<span class="chip">Practice</span>` : A.archive ? `<span class="chip">No. ${A.day()}</span>` : "";
+  $("total").textContent = total();
+  if (G.guesses.length >= ROUNDS) return finish(false);
+  if (mode === "daily" && A.result(SLUG)) return doneElsewhere();
+  G.round = G.guesses.length; beginRound();
+}
+function beginRound() {
+  G.phase = "place"; pending = null; clearMarks();
+  const c = G.set[G.round];
+  $("rk").textContent = `Round ${G.round + 1} of ${ROUNDS}`;
+  $("city").innerHTML = `<span class="pop" style="display:inline-block">${A.esc(promptName(c))}</span><span class="cty">${hinted(G.round) ? A.esc(cname(c)) : ""}</span>`;
+  $("city").classList.toggle("long", promptName(c).length > 13 && innerWidth < 480);
+  if (hinted(G.round)) $("city").querySelector(".cty").classList.add("hinted");
+  offerHint();
+  drawPips();
+  setInfo(`<span class="hint">${G.round === 0 && !G.guesses.length ? "Tap the map to drop your pin. Pinch or scroll to zoom." : "Tap the map to drop your pin."}</span>`);
+  setBtns([{label: "Confirm pin", primary: true, id: "confirm", disabled: true, on: confirm}]);
+  if (T && T.k !== 1) zoomTo(d3.zoomIdentity, 450);
+}
+/* the shared hint button names the country of the current city, for HINT_COST points off that round */
+function offerHint() {
+  if (!G || G.phase !== "place") return A.hint(null);
+  const c = G.set[G.round];
+  if (hinted(G.round) || DUP[A.norm(c.name)] > 1) return A.hint(null); /* the prompt already names the country */
+  A.hint({label: "Show which country this city is in", cost: `Costs ${HINT_COST} points on this city`, counts: G.mode === "daily", use: useHint});
+}
+function useHint() {
+  if (!G || G.phase !== "place" || hinted(G.round)) return;
+  G.hints.push(G.round); save(); A.sound("flip"); A.hint(null);
+  const el = $("city").querySelector(".cty"); el.textContent = cname(G.set[G.round]); el.classList.add("hinted", "pop");
+  setTimeout(() => { if (pending && $("confirm")) $("confirm").focus({preventScroll: true}); else $("map").focus({preventScroll: true}); }, 60);
+}
+async function confirm() {
+  if (!G || G.phase !== "place" || !pending) { $("map").classList.add("shake"); setTimeout(() => $("map").classList.remove("shake"), 400); return; }
+  G.phase = "reveal"; A.hint(null);
+  const c = G.set[G.round], g = {lat: pending[1], lng: pending[0]};
+  G.guesses.push(g); save();
+  const res = results()[G.round], d = res.d, p = res.p, t = tier(p), last = G.guesses.length === ROUNDS;
+  if (last && G.mode === "daily") recordDaily();
+  setBtns([{label: last ? "See all five" : "Next city", primary: true, disabled: true, on: () => {}}]);
+  setInfo(`<span class="hint">Measuring…</span>`);
+  marks = marks.filter(m => m.kind !== "pin"); $("ov").innerHTML = "";
+  const ans = [c.lng, c.lat], gl = [g.lng, g.lat];
+  const line = addMark({kind: "line", from: gl, to: ans, prog: 0, el: mk("path", {class: "pp-line"})});
+  addMark({kind: "guess", ll: gl, el: guessEl()});
+  await fitPoints([gl, ans], 600);
+  await drawLine(line, Math.min(1100, 450 + d / 6));
+  addMark({kind: "ans", ll: ans, el: ansEl(c.name, t), small: false}); fixLabels();
+  A.sound(p >= 70 ? "good" : p >= 30 ? "flip" : "bad");
+  const cty = $("city").querySelector(".cty"); cty.textContent = placeWord(c); cty.classList.remove("hinted");
+  const verdict = res.raw === 100 ? "Bullseye" : res.raw >= 70 ? "Great guess" : res.raw >= 30 ? "Close" : res.raw > 0 ? "Far off" : "Way off";
+  setInfo(`<div class="pp-dist">${fmtKm(d)} km<small>${fmtKm(d * 0.621371)} mi</small></div><div class="pp-pts"><span class="tag s-${t}">+${p}</span>${verdict}${res.h ? `<span style="color:var(--muted);font-weight:600">, hint −${HINT_COST}</span>` : ""}</div>`);
+  drawPips(G.round); countTo(total());
+  setBtns([{label: last ? "See all five" : "Next city", primary: true, on: () => { if (last) finish(true); else { G.round++; beginRound(); } }}]);
+  $("btns").querySelector(".btn").focus({preventScroll: true});
+}
+function drawLine(line, dur) {
+  return new Promise(res => {
+    if (reduce) { line.prog = 1; render(); return res(); }
+    const t0 = performance.now();
+    const step = now => { const f = Math.min(1, (now - t0) / dur); line.prog = 1 - (1 - f) ** 2; render(); if (f < 1) requestAnimationFrame(step); else res(); };
+    requestAnimationFrame(step);
+  });
+}
+function recordDaily() {
+  const res = results(), tot = res.reduce((s, r) => s + r.p, 0), km = res.reduce((s, r) => s + r.d, 0);
+  A.record(SLUG, {won: tot >= 300, score: tot, bucket: bucketOf(tot), detail: {p: res.map(r => r.p), km: Math.round(km), h: G.hints.length}});
+}
+async function finish(fresh) {
+  G.phase = "end"; G.round = ROUNDS; pending = null; clearMarks(); A.hint(null);
+  const res = results(), tot = total(), km = res.reduce((s, r) => s + r.d, 0);
+  if (G.mode === "daily" && !A.result(SLUG)) recordDaily();
+  $("rk").textContent = G.mode === "daily" ? `Pinpoint No. ${A.day()}` : "Practice";
+  $("city").innerHTML = `${A.esc(title(tot))}<span class="cty"></span>`; $("city").classList.remove("long");
+  $("total").textContent = tot; drawPips();
+  setInfo(`<div class="pp-dist">${tot}<small>/ 500</small></div>`);
+  const daily = G.mode === "daily", me = G;
+  if (daily) setBtns([{label: "Practice", on: () => start("practice")}, {label: "See results", primary: true, on: showResults}]);
+  else setBtns([{label: A.archive ? `No. ${A.day()}` : "Today’s puzzle", on: () => start("daily", A.loadState(SLUG))}, {label: "Play again", primary: true, on: () => start("practice")}]);
+  const anim = fresh && !reduce;
+  if (fresh) zoomTo(d3.zoomIdentity, 500); else zoomTo(d3.zoomIdentity, 0);
+  /* replay the five lines one after another, then open the card */
+  const lines = res.map(r => addMark({kind: "line", from: [r.g.lng, r.g.lat], to: [r.c.lng, r.c.lat], prog: anim ? 0 : 1, el: mk("path", {class: "pp-line"})}));
+  res.forEach(r => addMark({kind: "guess", ll: [r.g.lng, r.g.lat], el: guessEl()}));
+  if (anim) await new Promise(r => setTimeout(r, 520));
+  for (let i = 0; i < res.length; i++) {
+    if (G !== me) return;
+    const r = res[i];
+    if (anim) { await drawLine(lines[i], 380); A.sound("tap"); }
+    addMark({kind: "ans", ll: [r.c.lng, r.c.lat], small: true, el: ansEl(r.c.name, tier(r.p), true)});
+  }
+  fixLabels();
+  if (G !== me) return;
+  if (fresh) A.sound(tot >= 300 ? "win" : "flip");
+  setTimeout(() => { if (G === me) daily ? showResults() : showPractice(); }, fresh ? 700 : (daily ? 250 : 0));
+}
+function listHTML(res) { return `<ol class="pp-list">${res.map((r, i) => rowHTML(r, i)).join("")}</ol>${res.some(r => r.h) ? `<p class="note" style="text-align:left;margin-top:6px">* Country hint used (−${HINT_COST})</p>` : ""}`; }
+/* a small world map of the whole game for the results card */
+let world110 = null;
+function recapMap(res) {
+  if (!world110) return "";
+  const w = 600, h = 300, pj = d3.geoEqualEarth().fitExtent([[4, 4], [w - 4, h - 4]], {type: "Sphere"}), p = d3.geoPath(pj);
+  const land = recapMap.land || (recapMap.land = p({type: "FeatureCollection", features: world110.features}));
+  const sea = p({type: "Sphere"});
+  const lines = res.map(r => `<path class="pp-line" style="stroke-width:1.5;stroke-dasharray:3 3" d="${p({type: "LineString", coordinates: [[r.g.lng, r.g.lat], [r.c.lng, r.c.lat]]})}"/>`).join("");
+  const pins = res.map((r, i) => { const a = pj([r.g.lng, r.g.lat]), b = pj([r.c.lng, r.c.lat]);
+    return `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="3.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:1.8"/><g class="pp-ans s-${tier(r.p)}" transform="translate(${b[0].toFixed(1)},${b[1].toFixed(1)})"><circle r="7.5" class="star" style="stroke-width:1.5"/><text class="pp-num" y="3">${i + 1}</text></g>`; }).join("");
+  return `<svg class="pp-recap" viewBox="0 0 ${w} ${h}" role="img" aria-label="Map of your five pins and the real cities"><path class="pp-sea" d="${sea}"/><path class="land" style="stroke-width:.4" d="${land}"/><path d="${sea}" class="pp-out" style="stroke-width:1"/>${lines}${pins}</svg>`;
+}
+/* hinted rounds are marked with a bulb after the squares, e.g. "🟩🟨⬜🟩🟩 💡1" */
+function shareText(res, tot) { const h = res.filter(r => r.h).length; return `Pinpoint No. ${A.day()}  ${tot}/500\n${res.map(r => SQ[tier(r.p)]).join("")}${h ? " 💡" + h : ""}`; }
+function title(t) { return t >= 450 ? "Superb" : t >= 375 ? "Excellent" : t >= 300 ? "Well placed" : t >= 200 ? "Not bad" : "Off the map"; }
+function doneElsewhere() {
+  /* today's daily was finished on another device: show the score, offer practice */
+  const r = A.result(SLUG); G.phase = "end"; clearMarks(); $("pips").innerHTML = ""; $("log").innerHTML = ""; A.hint(null);
+  $("rk").textContent = `Pinpoint No. ${A.day()}`; $("city").innerHTML = `Already played<span class="cty"></span>`;
+  $("total").textContent = r.score == null ? 0 : r.score;
+  setInfo(`<span class="hint">${A.archive ? "Pick another day from the archive, or practise." : "Come back tomorrow for five new cities."}</span>`);
+  setBtns([{label: "Practice", primary: true, on: () => start("practice")}]);
+  A.results({title: title(r.score || 0), big: `${r.score || 0}/500`, sub: A.archive ? "Played earlier on this device" : "Played on another device"});
+}
+function showResults() {
+  if (!G || G.mode !== "daily") return;
+  const res = results(), tot = total(), km = res.reduce((s, r) => s + r.d, 0);
+  A.results({title: title(tot), big: `${tot}/500`, sub: `${A.num(km)} km off in total. ${tot >= 300 ? "That counts as a win." : "300 points wins."}`, shareText: shareText(res, tot), extra: recapMap(res) + listHTML(res)});
+}
+function showPractice() {
+  const res = results(), tot = total(), km = res.reduce((s, r) => s + r.d, 0);
+  const m = A.modal({title: "Practice round", body: `<div class="res-big">${tot}/500</div><p class="res-sub">${A.num(km)} km off in total</p>${recapMap(res)}${listHTML(res)}<div class="row center" style="margin-top:16px"><button class="btn primary" data-again>Play again</button></div>`});
+  m.body.querySelector("[data-again]").onclick = () => { m.close(true); start("practice"); };
+}
+
+/* ---------- help + stats ---------- */
+A.statsOpts[SLUG] = {buckets: ["0-99", "100-199", "200-299", "300-399", "400-500"], bucketLabel: k => k.replace("-", "–"), distTitle: "Score distribution", scoreUnit: "pts", showScore: true};
+A.help(SLUG, `<p>Five cities, one blank world map. Drop a pin where you think each city is.</p>
+  <ul><li><b>Tap or click</b> the map to place your pin, then press <b>Confirm pin</b>. Tap again first if you want to move it.</li>
+  <li><b>Pinch or scroll</b> to zoom, <b>drag</b> to pan. On a keyboard, arrows move the pin, + and − zoom, Enter confirms.</li>
+  <li>A line then runs to the real spot and shows how far off you were.</li>
+  <li><b>Hint:</b> the lightbulb at the top names the city’s country. It costs ${HINT_COST} points on that city, and your shared result notes how many hints you used.</li></ul>
+  <h3>Scoring</h3>
+  <table class="pp-help-tbl">${[[25, "Within 25 km"], [250, "250 km"], [500, "500 km"], [1000, "1,000 km"], [2000, "2,000 km"], [3000, "3,000 km or more"]].map(([d, l]) => `<tr><td>${l}</td><td>${points(d)} pts</td></tr>`).join("")}</table>
+  <p>Score 300 or more out of 500 to win. The first city is a famous one. All five come from different continents, and they get harder.</p>
+  <p class="note" style="text-align:left">Cities are national capitals and cities of a million or more people. A new set every day. Practice deals a random set.</p>`);
+
+/* ---------- boot ---------- */
+window.__test = {get G() { return G; }, points, makeSet: seed => makeSet(A.rng(seed)).map(c => promptName(c) + " (" + c.c + ")"), get pending() { return pending; },
+  screenOf(lat, lng) { const p = zproj()([lng, lat]), r = $("svg").getBoundingClientRect(); return [r.left + p[0] * r.width / W, r.top + p[1] * r.height / H]; }};
+Promise.all([A.data("cities.json"), A.data("countries.json"), A.world("50m")]).then(([cities, countries, w]) => {
+  world = w; prepData(cities, countries); initMap(); $("load").remove();
+  A.world("110m").then(x => world110 = x).catch(() => {});
+  const saved = A.loadState(SLUG);
+  A.splash({
+    onPlay: () => start("daily", saved),
+    onPractice: () => start("practice"),
+    onResults: () => start("daily", saved),
+    playLabel: "Play"
+  });
+}).catch(e => { $("load").textContent = "Could not load the map. Please reload."; console.warn(e); });
+})();
+</script>
+</body>
+</html>
