@@ -300,6 +300,7 @@ svg.gi .t.inv{fill:#fff}
 .gbtn{gap:12px;border-color:#8a8a8a}
 .gbtn svg{flex:none}
 .gsi{display:flex;justify-content:center;min-height:44px;width:100%}
+.gsialt{align-self:center;font-size:13px;color:var(--muted)}
 .gsi[aria-busy]{border:1px solid var(--line);border-radius:999px}
 .linkbtn{border:0;background:none;padding:4px;font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;color:var(--ink);align-self:center}
 .auth{max-width:440px;margin:0 auto;padding:40px 18px 70px}
