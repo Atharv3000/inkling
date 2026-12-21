@@ -49,6 +49,7 @@ You need a Google Cloud project to get a login key (an OAuth client).
    - Create, then copy the **Client ID** and **Client secret**.
 6. Open **Audience** and press **Publish app** so anyone (not just test users) can sign in. Inkling only asks for name and email, so Google doesn't require a review.
 7. Back in Supabase (**Authentication > Sign In / Providers > Google**): switch it on, paste the Client ID and Client secret, and save.
+8. Paste the same Client ID into `assets/config.js` as `googleClientId`. The Account page then uses Google's own button, which signs players in without leaving your site, so Google's screen names your site instead of the Supabase project address. (Google only shows your app's *name* once it passes Google's brand verification; until then it shows the domain.) Leave `googleClientId` empty to use the plain redirect sign-in.
 
 Try it: open your site's Account page and press **Continue with Google**. New Google players get a username like `player_1a2b3c4d`, which they can change on the Account page.
 

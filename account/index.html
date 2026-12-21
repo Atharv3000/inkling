@@ -46,6 +46,43 @@
   const busy = (btn, label) => { btn.disabled = true; btn.dataset.l = btn.textContent; btn.textContent = label; };
   const free = btn => { btn.disabled = false; btn.textContent = btn.dataset.l || btn.textContent; };
 
+  /* ---------------- Google sign-in on this page ----------------
+     Google's own button (Google Identity Services) signs in without leaving the site, so Google's screen
+     names this site rather than the Supabase project. If Google's script can't load, the plain button
+     falls back to Supabase's redirect sign-in. */
+  const gsiOn = !!(CFG.googleSignIn && CFG.googleClientId && A.cloud && window.crypto && crypto.subtle);
+  let gsiReady = null, rawNonce = "", gsiMode = "in";
+  const loadGsi = () => gsiReady || (gsiReady = new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.id) return res();
+    const sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+    sc.onload = () => window.google && google.accounts ? res() : rej(new Error("no gsi"));
+    sc.onerror = () => rej(new Error("no gsi")); document.head.appendChild(sc);
+    setTimeout(() => rej(new Error("slow gsi")), 8000);
+  }).then(async () => {
+    rawNonce = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, "0")).join("");
+    const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawNonce));
+    google.accounts.id.initialize({
+      client_id: CFG.googleClientId, nonce: Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join(""),
+      ux_mode: "popup", auto_select: false, itp_support: true, use_fedcm_for_button: true,
+      callback: async r => {
+        const box = page.querySelector("#gsi"); if (box) box.outerHTML = `<p class="note" role="status">Logging you in…</p>`;
+        try {
+          const {error} = await A.sb.auth.signInWithIdToken({provider: "google", token: r.credential, nonce: rawNonce});
+          if (error) signedOut(gsiMode, /not enabled|unsupported provider/i.test(error.message) ? "Google sign-in isn’t switched on for this site yet. Use your email for now." : plain(error.message));
+        } catch (e) { signedOut(gsiMode, "We couldn’t reach the server. Check your connection and try again."); }
+      }
+    });
+  }));
+  const isDark = () => { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  function mountGsi(mode) {
+    gsiMode = mode;
+    loadGsi().then(() => {
+      const box = page.querySelector("#gsi"); if (!box) return;
+      box.innerHTML = ""; box.removeAttribute("aria-busy");
+      google.accounts.id.renderButton(box, {type: "standard", theme: isDark() ? "filled_black" : "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width: Math.max(200, Math.min(400, Math.round(box.getBoundingClientRect().width || 320)))});
+    }).catch(() => { const box = page.querySelector("#gsi"), b = page.querySelector("#google"); if (box) box.remove(); if (b) b.hidden = false; });
+  }
+
   /* ---------------- signed out ---------------- */
   function signedOut(mode = location.hash === "#create" ? "up" : "in", msg = "", kind = "err", keep = {}) {
     const up = mode === "up";
@@ -59,7 +96,7 @@
       <div class="seg" role="tablist" aria-label="Log in or create an account"><button role="tab" data-m="in" aria-selected="${!up}">Log in</button><button role="tab" data-m="up" aria-selected="${up}">Create account</button></div>
       ${note(msg, kind)}
       <form class="form" id="f" novalidate>
-        ${CFG.googleSignIn ? `<button class="btn block gbtn" type="button" id="google"${A.cloud ? "" : " disabled"}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><p class="divider">or use your email</p>` : ""}
+        ${CFG.googleSignIn ? `${gsiOn ? `<div class="gsi" id="gsi" aria-busy="true"></div>` : ""}<button class="btn block gbtn" type="button" id="google"${A.cloud ? "" : " disabled"}${gsiOn ? " hidden" : ""}><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button><p class="divider">or use your email</p>` : ""}
         ${up ? `<label>Username<input class="field" id="u" autocomplete="username" maxlength="20" spellcheck="false" autocapitalize="off" value="${A.esc(keep.u || "")}" aria-describedby="uh"><span class="note" id="uh" style="text-align:left;font-weight:400">Shown on leaderboards. 3 to 20 letters, numbers or underscores.</span></label>` : ""}
         <label>Email<input class="field" id="e" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" value="${A.esc(keep.e || "")}"></label>
         <label>Password<span class="pwbox"><input class="field" id="p" type="password" autocomplete="${up ? "new-password" : "current-password"}" minlength="8"><button type="button" id="show" aria-label="Show password">Show</button></span></label>
@@ -74,6 +111,7 @@
     page.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.m === "up" ? "#create" : location.pathname); signedOut(b.dataset.m, "", "err", kept()); });
     $("show").onclick = () => { const p = $("p"), sh = p.type === "password"; p.type = sh ? "text" : "password"; $("show").textContent = sh ? "Hide" : "Show"; $("show").setAttribute("aria-label", sh ? "Hide password" : "Show password"); };
     if ($("google") && A.cloud) $("google").onclick = async () => { busy($("google"), "Opening Google…"); const {error} = await A.sb.auth.signInWithOAuth({provider: "google", options: {redirectTo: location.href.split("#")[0]}}); if (error) signedOut(mode, /not enabled|unsupported provider/i.test(error.message) ? "Google sign-in isn’t switched on for this site yet. Use your email for now." : plain(error.message), "err", kept()); };
+    if ($("gsi")) mountGsi(mode);
     (up ? $("u") : $("e")).focus({preventScroll: true});
     if (!A.cloud) return;
     $("f").onsubmit = async e => {
