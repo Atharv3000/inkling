@@ -1,7 +1,7 @@
 /* Inkling offline support.
    Pages, scripts and styles: network first, so updates show up straight away; the cached copy is used offline.
    Fonts, data, maps, icons and libraries: cache first, since they rarely change (bump VERSION when they do). */
-const VERSION = "inkling-v2";
+const VERSION = "inkling-v3";
 const SLOW = /\/assets\/(fonts|data|vendor|brand)\/|\/games\/[^/]+\/[^/]+\.json$/;
 
 self.addEventListener("install", e => { self.skipWaiting(); });
